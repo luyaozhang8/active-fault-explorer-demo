@@ -562,3 +562,17 @@
   margin: 0;
   cursor: pointer;
 }
+/* 地震点弹窗：生成情景链接 */
+.popup-scenario-link{
+  display: inline-block;
+  margin: 6px 8px 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: #fff;
+  background: #1F60A7;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.popup-scenario-link:hover{
+  background: #195392;
+}

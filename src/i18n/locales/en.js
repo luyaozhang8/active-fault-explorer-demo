@@ -533,7 +533,8 @@ export default {
     tabs: {
       site: 'Site check',
       activity: 'Fault activity',
-      map: 'Map'
+      map: 'Map',
+      scenario: 'Scenario'
     },
     loading: 'Loading fault and earthquake data…',
     loadError: 'The data could not be loaded. Please reload the page.',
@@ -604,6 +605,59 @@ export default {
       italy: 'Central Italy 2016–17 sequence',
       corinth: 'Gulf of Corinth',
       murcia: 'Murcia'
+    },
+    simulate: 'Simulate an earthquake on this fault',
+    popup: {
+      depth: 'Depth',
+      toScenario: 'Generate scenario from this earthquake',
+      toScenarioShort: '→ scenario',
+      checkHere: 'Check this site'
+    }
+  },
+  scenario: {
+    title: 'Earthquake scenario',
+    empty: 'Start a scenario from a real earthquake (click an earthquake on the site-check or fault-activity map) or from a fault ("Simulate an earthquake on this fault"). Or try an example:',
+    notFound: 'This scenario could not be found in the data. Try an example:',
+    exampleQuake: 'Real earthquake: Norcia 2016-10-30 M6.5',
+    exampleFault: 'Fault scenario: ITCF00Q (Central Apennines)',
+    real: 'Real earthquake (EMSC catalogue)',
+    hypothetical: 'Hypothetical scenario — not a prediction',
+    faultName: 'Scenario on fault {fault}, Mw {mw}',
+    magnitude: 'Magnitude',
+    depth: 'Depth',
+    epicentre: 'Epicentre',
+    time: 'Origin time',
+    model: 'Model',
+    modelRhyp: 'Allen et al. (2012) IPE, R_hyp',
+    modelRrup: 'Allen et al. (2012) IPE, R_rup',
+    magTypeNote: 'EMSC reports this magnitude as {t}, not Mw. It is treated as approximately Mw.',
+    faultDefaults: 'Defaults: Mw {mw} from the EFSM20 maximum magnitude of the fault; depth {depth} km, midway between the top and bottom of the fault plane; epicentre at the middle of the trace.',
+    mwClamped: 'The model maximum (Mw {mw}) lies outside the formula\'s range, so the default is limited to Mw 7.9.',
+    outOfRange: 'Mw {mw} is outside the range of the intensity prediction equation (Mw {min}–{max}). No intensities are computed.',
+    computing: 'Computing intensity grid…',
+    maxMMI: 'Highest predicted intensity',
+    shaking: 'Perceived shaking',
+    area: 'Area',
+    mmiSource: 'Colours and shaking descriptions follow the USGS ShakeMap legend. MMI = Modified Mercalli Intensity.',
+    sigma: 'Uncertainty: the equation\'s standard deviation is σ ≈ {s} intensity units (near the source and at 100 km). About two in three observed intensities fall within ±1σ of the prediction.',
+    gridInfo: '{n} grid points at 2.5 km spacing within 300 km, computed in {ms} ms',
+    legendTitle: 'Predicted intensity (MMI)',
+    faultTrace: 'Fault trace (rupture approximation)',
+    copyLink: 'Copy link to this scenario',
+    copied: 'Link copied',
+    disclaimerTitle: 'Disclaimer',
+    disclaimer: 'A demonstration based on public data, for demonstration and training only. It is not a substitute for a professional seismic hazard assessment or for official emergency information.',
+    limits: {
+      site: 'The intensity prediction equation (IPE) does not include site amplification (soft soils, basins).',
+      trace: 'In fault scenarios the rupture is approximated by the mapped fault trace; R_rup ≈ √(distance to trace² + depth²).',
+      magType: 'EMSC magnitudes are not always Mw (e.g. mb, ML); they are treated as approximately Mw.'
+    },
+    mmi: {
+      violent: 'Violent or stronger',
+      severe: 'Severe',
+      veryStrong: 'Very strong',
+      strong: 'Strong',
+      moderate: 'Moderate'
     }
   }
 }

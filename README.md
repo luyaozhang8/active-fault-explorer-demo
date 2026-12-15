@@ -24,6 +24,24 @@ its own: it overlays the fault database with the earthquake catalogue.
 Everything runs in the browser (`src/utils/faultAnalysis.js`): point-to-polyline distances in a
 local equirectangular projection, a 0.5° grid index for the catalogue, and a jsts buffer for display.
 
+## Earthquake scenario (`/scenario`)
+
+A scenario starts from a real EMSC earthquake (click it on any map) or from an EFSM20 fault
+("Simulate an earthquake on this fault"). Its state is in the URL, e.g.
+`#/scenario?src=emsc&id=20161030_0000029` or `#/scenario?src=fault&fault=ITCF00Q&mw=6.66`.
+
+- Intensity: the Allen, Wald & Worden (2012) intensity prediction equation for active crustal
+  regions (J. Seismol. 16, 409–433), valid for Mw 5.0–7.9 within 300 km. Real earthquakes use the
+  hypocentral-distance version. Fault scenarios use the rupture-distance version, with the rupture
+  approximated by the fault trace: R_rup ≈ √(distance to trace² + depth²).
+- Fault defaults: Mw is the EFSM20 maximum magnitude (`mwmaxavg`). Depth is the midpoint of the
+  fault plane's top and bottom depth (`mindepth`/`maxdepth`). The epicentre is the middle of the trace.
+- Computation: a 2.5 km grid (~58,000 points) in a Web Worker, contoured with `@turf/isobands`
+  into MMI V–IX+ bands. Colours and descriptions follow the USGS ShakeMap legend.
+- Tests: `npm test` checks `src/utils/ipe.js` against all 84 reference values in OpenQuake's
+  verification tables for this equation (`tests/gsim/data/a12ipe`). The code is an independent
+  implementation, not taken from OpenQuake.
+
 **Limitations.** This is a demonstration based on public data and no substitute for a
 professional site-specific seismic hazard assessment.
 - Fault traces are regional-scale; EFSM20 lines are the upper edge of the modelled fault plane.

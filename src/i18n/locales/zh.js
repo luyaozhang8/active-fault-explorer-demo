@@ -533,7 +533,8 @@ export default {
     tabs: {
       site: '场地查询',
       activity: '断层活动性',
-      map: '地图'
+      map: '地图',
+      scenario: '地震情景'
     },
     loading: '正在加载断层与地震数据…',
     loadError: '数据加载失败，请刷新页面。',
@@ -604,6 +605,59 @@ export default {
       italy: '意大利中部 2016–17 地震序列',
       corinth: '科林斯湾',
       murcia: '穆尔西亚'
+    },
+    simulate: '在此断层上模拟地震',
+    popup: {
+      depth: '深度',
+      toScenario: '以此地震生成情景',
+      toScenarioShort: '→ 生成情景',
+      checkHere: '查询此位置'
+    }
+  },
+  scenario: {
+    title: '地震情景',
+    empty: '可以从真实地震发起情景（在场地查询或断层活动性地图上点击地震），也可以从断层发起（“在此断层上模拟地震”）。或者试试示例：',
+    notFound: '数据中找不到这个情景。试试示例：',
+    exampleQuake: '真实地震：诺尔恰 2016-10-30 M6.5',
+    exampleFault: '断层情景：ITCF00Q（亚平宁山脉中部）',
+    real: '真实地震（EMSC 目录）',
+    hypothetical: '假设情景，并非预测',
+    faultName: '断层 {fault} 情景，Mw {mw}',
+    magnitude: '震级',
+    depth: '深度',
+    epicentre: '震中',
+    time: '发震时刻',
+    model: '模型',
+    modelRhyp: 'Allen et al. (2012) 烈度预测方程，R_hyp',
+    modelRrup: 'Allen et al. (2012) 烈度预测方程，R_rup',
+    magTypeNote: 'EMSC 给出的震级类型为 {t}，不是矩震级 Mw，这里按 Mw 近似处理。',
+    faultDefaults: '默认值：Mw {mw} 取自 EFSM20 中该断层的模型最大震级；深度 {depth} km，取断层面上、下边缘深度的中间值；震中位于断层迹线中点。',
+    mwClamped: '模型最大震级（Mw {mw}）超出公式适用范围，默认值限制为 Mw 7.9。',
+    outOfRange: 'Mw {mw} 超出烈度预测方程的适用范围（Mw {min}–{max}），不进行计算。',
+    computing: '正在计算烈度网格…',
+    maxMMI: '最高预测烈度',
+    shaking: '震感描述',
+    area: '面积',
+    mmiSource: '配色和震感描述采用 USGS ShakeMap 图例。MMI = 修正麦加利烈度。',
+    sigma: '不确定性：该方程的标准差 σ ≈ {s} 个烈度单位（震源附近与 100 km 处）。约三分之二的实测烈度落在预测值 ±1σ 范围内。',
+    gridInfo: '300 km 范围内 2.5 km 间距共 {n} 个网格点，计算用时 {ms} 毫秒',
+    legendTitle: '预测烈度（MMI）',
+    faultTrace: '断层迹线（近似破裂面）',
+    copyLink: '复制此情景链接',
+    copied: '已复制链接',
+    disclaimerTitle: '免责声明',
+    disclaimer: '基于公开数据的演示，仅用于演示和培训；不能替代专业的地震危险性评估和官方应急信息。',
+    limits: {
+      site: '烈度预测方程（IPE）不考虑场地放大效应（软土、盆地等）。',
+      trace: '断层情景用已知断层迹线近似破裂面：R_rup ≈ √(到迹线距离² + 深度²)。',
+      magType: 'EMSC 的震级类型不一定是 Mw（如 mb、ML），这里按 Mw 近似处理。'
+    },
+    mmi: {
+      violent: '猛烈及以上',
+      severe: '严重',
+      veryStrong: '很强',
+      strong: '强',
+      moderate: '中等'
     }
   }
 }

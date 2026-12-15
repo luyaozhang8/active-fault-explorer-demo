@@ -533,7 +533,8 @@ export default {
     tabs: {
       site: 'Standortcheck',
       activity: 'Störungsaktivität',
-      map: 'Karte'
+      map: 'Karte',
+      scenario: 'Szenario'
     },
     loading: 'Störungs- und Erdbebendaten werden geladen …',
     loadError: 'Die Daten konnten nicht geladen werden. Bitte laden Sie die Seite neu.',
@@ -604,6 +605,59 @@ export default {
       italy: 'Mittelitalien, Sequenz 2016–17',
       corinth: 'Golf von Korinth',
       murcia: 'Murcia'
+    },
+    simulate: 'Erdbeben an dieser Störung simulieren',
+    popup: {
+      depth: 'Tiefe',
+      toScenario: 'Szenario aus diesem Erdbeben erstellen',
+      toScenarioShort: '→ Szenario',
+      checkHere: 'Diesen Standort prüfen'
+    }
+  },
+  scenario: {
+    title: 'Erdbebenszenario',
+    empty: 'Starten Sie ein Szenario aus einem realen Erdbeben (Erdbeben in der Karte von Standortcheck oder Störungsaktivität anklicken) oder aus einer Störung („Erdbeben an dieser Störung simulieren“). Oder ein Beispiel:',
+    notFound: 'Dieses Szenario wurde in den Daten nicht gefunden. Versuchen Sie ein Beispiel:',
+    exampleQuake: 'Reales Erdbeben: Norcia 30.10.2016, M6,5',
+    exampleFault: 'Störungsszenario: ITCF00Q (Zentralapennin)',
+    real: 'Reales Erdbeben (EMSC-Katalog)',
+    hypothetical: 'Hypothetisches Szenario – keine Vorhersage',
+    faultName: 'Szenario an Störung {fault}, Mw {mw}',
+    magnitude: 'Magnitude',
+    depth: 'Tiefe',
+    epicentre: 'Epizentrum',
+    time: 'Herdzeit',
+    model: 'Modell',
+    modelRhyp: 'Allen et al. (2012), IPE, R_hyp',
+    modelRrup: 'Allen et al. (2012), IPE, R_rup',
+    magTypeNote: 'EMSC gibt diese Magnitude als {t} an, nicht als Mw. Sie wird näherungsweise als Mw behandelt.',
+    faultDefaults: 'Standardwerte: Mw {mw} aus der EFSM20-Maximalmagnitude der Störung; Tiefe {depth} km, mittig zwischen Ober- und Unterkante der Störungsfläche; Epizentrum in der Mitte der Störungsspur.',
+    mwClamped: 'Die Modell-Maximalmagnitude (Mw {mw}) liegt außerhalb des Gültigkeitsbereichs der Formel; der Standardwert ist daher auf Mw 7,9 begrenzt.',
+    outOfRange: 'Mw {mw} liegt außerhalb des Gültigkeitsbereichs der Intensitätsgleichung (Mw {min}–{max}). Es werden keine Intensitäten berechnet.',
+    computing: 'Intensitätsraster wird berechnet …',
+    maxMMI: 'Höchste vorhergesagte Intensität',
+    shaking: 'Wahrgenommene Erschütterung',
+    area: 'Fläche',
+    mmiSource: 'Farben und Beschreibungen nach der Legende der USGS ShakeMap. MMI = Modifizierte Mercalli-Intensität.',
+    sigma: 'Unsicherheit: Die Standardabweichung der Gleichung beträgt σ ≈ {s} Intensitätsstufen (nahe der Quelle bzw. in 100 km). Etwa zwei von drei beobachteten Intensitäten liegen innerhalb von ±1σ um die Vorhersage.',
+    gridInfo: '{n} Rasterpunkte im Abstand von 2,5 km innerhalb von 300 km, berechnet in {ms} ms',
+    legendTitle: 'Vorhergesagte Intensität (MMI)',
+    faultTrace: 'Störungsspur (Näherung der Bruchfläche)',
+    copyLink: 'Link zu diesem Szenario kopieren',
+    copied: 'Link kopiert',
+    disclaimerTitle: 'Hinweis',
+    disclaimer: 'Eine Demonstration auf Basis öffentlicher Daten, nur für Demonstrations- und Schulungszwecke. Kein Ersatz für eine fachliche Erdbebengefährdungsanalyse oder für amtliche Notfallinformationen.',
+    limits: {
+      site: 'Die Intensitätsgleichung (IPE) berücksichtigt keine Standortverstärkung (weiche Böden, Becken).',
+      trace: 'Bei Störungsszenarien wird die Bruchfläche durch die kartierte Störungsspur angenähert; R_rup ≈ √(Abstand zur Spur² + Tiefe²).',
+      magType: 'EMSC-Magnituden sind nicht immer Mw (z. B. mb, ML); sie werden näherungsweise als Mw behandelt.'
+    },
+    mmi: {
+      violent: 'Heftig oder stärker',
+      severe: 'Schwer',
+      veryStrong: 'Sehr stark',
+      strong: 'Stark',
+      moderate: 'Mäßig'
     }
   }
 }

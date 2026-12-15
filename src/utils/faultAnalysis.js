@@ -311,3 +311,45 @@ export function rankFaults(data, rKm, extent = null) {
   }
   return rows.sort((a, b) => b.count - a.count || b.maxMag - a.maxMag)
 }
+
+/* ---------------- 情景用到的辅助函数 ---------------- */
+
+// 页面之间共用一份数据，避免重复下载
+let cachedLoad = null
+export function loadAnalysisDataCached(baseUrl) {
+  if (!cachedLoad) cachedLoad = loadAnalysisData(baseUrl).catch(e => { cachedLoad = null; throw e })
+  return cachedLoad
+}
+
+// 按 EMSC 事件编号查找（先查全欧目录，再查各案例区目录）
+export function findQuake(data, eventId) {
+  return data.quakes.find(q => q.id === eventId) ||
+    data.areas.map(a => a.quakes.find(q => q.id === eventId)).find(Boolean) || null
+}
+
+// 按断层编号查找（优先 EFSM20）
+export function findFault(data, code) {
+  return data.efsmFaults.find(f => f.props.code === code) ||
+    data.faults.find(f => f.props.code === code) || null
+}
+
+// 断层迹线沿长度方向的中点（多段线取最长的一段）
+export function traceMidpoint(fault) {
+  let part = fault.parts[0]
+  let best = -1
+  const lenOf = p => p.slice(1).reduce((s, c, i) => s + haversineKm(p[i][0], p[i][1], c[0], c[1]), 0)
+  for (const p of fault.parts) {
+    const L = lenOf(p)
+    if (L > best) { best = L; part = p }
+  }
+  let half = best / 2
+  for (let i = 1; i < part.length; i++) {
+    const d = haversineKm(part[i - 1][0], part[i - 1][1], part[i][0], part[i][1])
+    if (d >= half) {
+      const t = d > 0 ? half / d : 0
+      return [part[i - 1][0] + t * (part[i][0] - part[i - 1][0]), part[i - 1][1] + t * (part[i][1] - part[i - 1][1])]
+    }
+    half -= d
+  }
+  return part[part.length - 1]
+}

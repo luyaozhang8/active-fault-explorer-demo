@@ -5,9 +5,12 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint"
+    "lint": "vue-cli-service lint",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test_ipe.js"
   },
   "dependencies": {
+    "@turf/helpers": "^7.5.1",
+    "@turf/isobands": "^7.5.1",
     "axios": "^1.6.7",
     "core-js": "^3.8.3",
     "echarts": "^5.5.0",

@@ -879,6 +879,15 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
     parent: html,
     className: 'popup-footer'
   });
+  // EMSC 地震点：提供“以此地震生成情景”入口
+  if (feature.get('eventId') && feature.get('source') === 'EMSC') {
+    ol_ext_element.create('A', {
+      className: 'popup-scenario-link',
+      href: '#/scenario?src=emsc&id=' + encodeURIComponent(feature.get('eventId')),
+      text: i18n.t('site.popup.toScenario'),
+      parent: footerDIV
+    });
+  }
   if (template.buttons) {
     console.log(123);
     template.buttons.forEach(btn => {

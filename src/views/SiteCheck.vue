@@ -1,19 +1,7 @@
 <!-- 场地查询 / 断层活动性分析：把断层数据与地震目录叠加做空间分析 -->
 <template>
   <div class="sc-page">
-    <header class="sc-header">
-      <div class="sc-brand" @click="$router.push('/')">
-        <img src="@/assets/logos/logo.png" alt="">
-        <span>{{ $t('app.title') }}</span>
-      </div>
-      <nav class="sc-nav">
-        <div class="menu" :class="{ active: tab === 'site' }" @click="setTab('site')">{{ $t('site.tabs.site') }}</div>
-        <div class="menu" :class="{ active: tab === 'activity' }" @click="setTab('activity')">{{ $t('site.tabs.activity') }}</div>
-        <div class="menu" @click="goMap">{{ $t('site.tabs.map') }}</div>
-        <div class="menu" @click="$router.push('/')"><i class="el-icon-s-home"></i>{{ $t('header.home') }}</div>
-        <LangSwitch class="lang"></LangSwitch>
-      </nav>
-    </header>
+    <AnalysisHeader :active="tab"></AnalysisHeader>
 
     <div class="sc-body">
       <aside class="sc-panel">
@@ -57,6 +45,8 @@
                   <span v-if="report.nearest.slipRate && report.nearest.mwMax"> · </span>
                   <span v-if="report.nearest.mwMax">{{ $t('site.site.mwMax') }}: Mw {{ report.nearest.mwMax }}</span>
                 </div>
+                <el-button v-if="report.nearest.code && report.nearest.mwMax" type="warning" plain size="mini" icon="el-icon-aim" class="sim-btn"
+                  @click="toScenario({ src: 'fault', fault: report.nearest.code })">{{ $t('site.simulate') }}</el-button>
               </template>
               <div v-else class="muted">{{ $t('site.site.none') }}</div>
             </section>
@@ -76,7 +66,8 @@
               <h3>{{ $t('site.site.quakesWithin', { r: quakeRadius }) }}</h3>
               <div class="muted small">{{ $t('site.site.catalogue', { m: '4.5', from: span[0], to: span[1] }) }}</div>
               <div class="big">{{ report.stats.count }}</div>
-              <div v-if="report.stats.largest">{{ $t('site.site.largest') }}: {{ fmtQuake(report.stats.largest) }}</div>
+              <div v-if="report.stats.largest">{{ $t('site.site.largest') }}: {{ fmtQuake(report.stats.largest) }}
+                <a class="link" @click="toScenario({ src: 'emsc', id: report.stats.largest.id })">{{ $t('site.popup.toScenarioShort') }}</a></div>
               <div v-if="report.stats.latest">{{ $t('site.site.latest') }}: {{ fmtQuake(report.stats.latest) }}</div>
             </section>
 
@@ -127,6 +118,8 @@
             </div>
             <div v-show="selected.count" ref="chart" class="chart"></div>
             <p v-if="!selected.count" class="muted small">{{ $t('site.activity.noEvents', { r: radius }) }}</p>
+            <el-button v-if="selected.code && selected.mwMax" type="warning" plain size="mini" icon="el-icon-aim"
+              @click="toScenario({ src: 'fault', fault: selected.code })">{{ $t('site.simulate') }}</el-button>
           </div>
 
           <div class="muted small rank-info">{{ $t('site.activity.count', { n: ranking.length }) }} · {{ $t('site.activity.clickHint') }}</div>
@@ -156,6 +149,18 @@
 
       <div class="sc-map">
         <div ref="map" class="map"></div>
+        <!-- 地震点弹窗：可由此地震生成情景 -->
+        <div ref="popup" class="qpopup" v-show="popup">
+          <template v-if="popup">
+            <i class="el-icon-close" @click="closePopup"></i>
+            <b>M{{ popup.mag }} <span class="muted">{{ popup.magType }}</span></b>
+            <div>{{ popup.time }}</div>
+            <div class="muted">{{ $t('site.popup.depth') }}: {{ popup.depthKm }} km · {{ popup.region }}</div>
+            <div class="muted small">EMSC {{ popup.id }}</div>
+            <el-button type="primary" size="mini" @click="toScenario({ src: 'emsc', id: popup.id })">{{ $t('site.popup.toScenario') }}</el-button>
+            <el-button v-if="tab === 'site'" size="mini" @click="checkHere">{{ $t('site.popup.checkHere') }}</el-button>
+          </template>
+        </div>
         <div class="legend">
           <template v-if="tab === 'activity'">
             <b>{{ $t('site.legend.activity', { r: radius }) }}</b>
@@ -197,8 +202,9 @@ import { defaults as defaultControls, ScaleLine } from 'ol/control'
 import OL3Parser from 'jsts/org/locationtech/jts/io/OL3Parser.js'
 import 'jsts/org/locationtech/jts/monkey.js'
 import * as echarts from 'echarts'
-import LangSwitch from '@/components/LangSwitch.vue'
-import { loadAnalysisData, siteReport, rankFaults, faultQuakes, annualCounts, faultRegion } from '@/utils/faultAnalysis'
+import AnalysisHeader from '@/components/AnalysisHeader.vue'
+import Overlay from 'ol/Overlay'
+import { loadAnalysisDataCached, siteReport, rankFaults, faultQuakes, annualCounts, faultRegion } from '@/utils/faultAnalysis'
 
 const ESRI_ATTR = 'Tiles © <a href="https://www.esri.com" target="_blank">Esri</a>'
 const DATA_ATTR = 'Faults: <a href="https://doi.org/10.13127/efsm20" target="_blank">EFSM20</a>, NOAFaults, QAFI · Earthquakes: <a href="https://www.emsc-csem.org" target="_blank">EMSC</a>'
@@ -229,7 +235,7 @@ function quakeStyle(mag, color) {
 
 export default {
   name: 'SiteCheck',
-  components: { LangSwitch },
+  components: { AnalysisHeader },
   data() {
     return {
       tab: this.$route.query.tab === 'activity' ? 'activity' : 'site',
@@ -256,6 +262,7 @@ export default {
       viewOnly: false,
       ranking: [],
       selected: null,
+      popup: null,
       activityClasses: CLASSES
     }
   },
@@ -292,7 +299,7 @@ export default {
     this.olFaults = {}
     this.initMap()
     try {
-      this.ad = await loadAnalysisData(process.env.BASE_URL + 'data/')
+      this.ad = await loadAnalysisDataCached(process.env.BASE_URL + 'data/')
       this.span = this.ad.span
       this.addDataLayers()
       this.loading = false
@@ -333,6 +340,8 @@ export default {
         controls: defaultControls({ attributionOptions: { collapsible: false } }).extend([new ScaleLine()]),
         view: new View({ center: fromLonLat([15, 47]), zoom: 4, minZoom: 3, maxZoom: 15 })
       })
+      this.popupOverlay = new Overlay({ element: this.$refs.popup, positioning: 'bottom-center', offset: [0, -10], autoPan: { animation: { duration: 250 } } })
+      this.map.addOverlay(this.popupOverlay)
       this.map.on('singleclick', e => this.onMapClick(e))
       this.map.on('pointermove', e => {
         if (e.dragging || this.tab !== 'activity') { this.$refs.map.style.cursor = this.tab === 'site' ? 'crosshair' : ''; return }
@@ -355,8 +364,25 @@ export default {
         return of
       })
       this.faultSource.addFeatures(feats)
-      this.quakeSource.addFeatures(this.ad.quakes.map(q => new Feature({ geometry: new Point(fromLonLat([q.lon, q.lat])), mag: q.mag })))
+      this.quakeSource.addFeatures(this.ad.quakes.map(q => this.quakeFeature(q)))
       this.map.getLayers().item(0).getSource().setAttributions([ESRI_ATTR, DATA_ATTR])
+    },
+    quakeFeature(q) {
+      const f = new Feature({ geometry: new Point(fromLonLat([q.lon, q.lat])), mag: q.mag })
+      f.set('quake', { id: q.id, mag: q.mag, magType: q.magType, time: q.time, depthKm: q.depthKm, region: q.region, lon: q.lon, lat: q.lat })
+      return f
+    },
+    closePopup() {
+      this.popup = null
+      this.popupOverlay.setPosition(undefined)
+    },
+    checkHere() {
+      const q = this.popup
+      this.closePopup()
+      this.runSite(q.lon, q.lat)
+    },
+    toScenario(query) {
+      this.$router.push({ path: '/scenario', query })
     },
     faultStyle(f) {
       if (this.tab === 'activity') {
@@ -369,6 +395,15 @@ export default {
     },
     onMapClick(e) {
       if (this.loading || this.loadError) return
+      let quake = null
+      this.map.forEachFeatureAtPixel(e.pixel, f => { quake = f.get('quake'); return !!quake },
+        { layerFilter: l => l === this.quakeLayer || l === this.hlLayer, hitTolerance: 3 })
+      if (quake) {
+        this.popup = quake
+        this.popupOverlay.setPosition(fromLonLat([quake.lon, quake.lat]))
+        return
+      }
+      this.closePopup()
       if (this.tab === 'site') {
         const [lon, lat] = toLonLat(e.coordinate)
         this.runSite(lon, lat)
@@ -380,22 +415,14 @@ export default {
     },
 
     /* ---------- 页签 ---------- */
-    setTab(t) {
-      if (t === this.tab) return
-      this.$router.replace({ path: '/siteCheck', query: { tab: t } })
-      this.applyTab(t)
-    },
     applyTab(t) {
       this.tab = t
+      this.closePopup()
       this.hlSource.clear()
       this.report = null
       this.selected = null
       if (t === 'activity' && this.ad) this.rerank()
       this.faultLayer.changed()
-    },
-    goMap() {
-      this.$store.dispatch('page/changepage0', 1)
-      this.$router.push('/projectBrowse')
     },
 
     /* ---------- 场地查询 ---------- */
@@ -441,6 +468,7 @@ export default {
         nearest: r.nearest && {
           ...light(r.nearest),
           db: r.nearest.fault.db,
+          code: r.nearest.fault.db === 'EFSM20' ? r.nearest.fault.props.code : null,
           type: this.faultType(r.nearest.fault.props),
           // 区域数据库有断层名，EFSM20 只有编号，补充地区名
           region: r.nearest.fault.db === 'EFSM20' ? faultRegion(this.ad, r.nearest.fault) : null,
@@ -464,7 +492,7 @@ export default {
       ring.setStyle(new Style({ stroke: new Stroke({ color: '#1F60A7', width: 1.5, lineDash: [6, 4] }), fill: new Fill({ color: 'rgba(31,96,167,0.06)' }) }))
       src.addFeature(ring)
       r.quakes.forEach(q => {
-        const f = new Feature(new Point(fromLonLat([q.lon, q.lat])))
+        const f = this.quakeFeature(q)
         f.setStyle(quakeStyle(q.mag, 'rgba(230,92,0,0.9)'))
         src.addFeature(f)
       })
@@ -510,6 +538,7 @@ export default {
       const p = fault.props
       this.selected = {
         uid,
+        code: fault.db === 'EFSM20' ? p.code : null,
         label: fault.label,
         region: faultRegion(this.ad, fault),
         type: this.faultType(p),
@@ -543,7 +572,7 @@ export default {
       bf.setStyle(new Style({ stroke: new Stroke({ color: '#1F60A7', width: 1.2, lineDash: [6, 4] }), fill: new Fill({ color: 'rgba(31,96,167,0.08)' }) }))
       src.addFeature(bf)
       qs.forEach(q => {
-        const f = new Feature(new Point(fromLonLat([q.lon, q.lat])))
+        const f = this.quakeFeature(q)
         f.setStyle(quakeStyle(q.mag, 'rgba(230,92,0,0.9)'))
         src.addFeature(f)
       })
@@ -596,50 +625,6 @@ export default {
   flex-direction: column;
   background: #f4f6f9;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-}
-.sc-header {
-  height: 60px;
-  flex-shrink: 0;
-  background: #1F60A7;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-left: 16px;
-}
-.sc-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 19px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.sc-brand img {
-  width: 32px;
-  height: 32px;
-}
-.sc-nav {
-  display: flex;
-  align-items: center;
-  height: 100%;
-}
-.sc-nav .menu {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 18px;
-  font-size: 15px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.sc-nav .menu:hover,
-.sc-nav .menu.active {
-  background: #195392;
-}
-.sc-nav .lang {
-  margin: 0 12px;
 }
 .sc-body {
   flex: 1;
@@ -868,6 +853,48 @@ export default {
 .map {
   position: absolute;
   inset: 0;
+}
+.qpopup {
+  position: relative;
+  min-width: 210px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 10px 12px 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.qpopup b {
+  font-size: 15px;
+}
+.qpopup .el-icon-close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  cursor: pointer;
+  color: #909399;
+}
+.qpopup .el-button {
+  margin-top: 8px;
+}
+.qpopup::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-bottom: 0;
+  border-top-color: #fff;
+}
+.sim-btn {
+  margin-top: 8px;
+}
+.link {
+  color: #1F60A7;
+  cursor: pointer;
+  margin-left: 4px;
+  white-space: nowrap;
 }
 .legend {
   position: absolute;
