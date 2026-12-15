@@ -6,7 +6,7 @@
         <DataServe v-if="page6 == 1"></DataServe>
         <ThematicBrowse v-if="page5 == 1"></ThematicBrowse>
         <div v-if="page4 == 1" style="display: flex;justify-content: space-between">
-            <side-bar class="side-bar" @layer-toggle="handleLayerToggle" />
+            <side-bar class="side-bar" @layer-toggle="handleLayerToggle" @focus-view="handleFocusView" />
             <div>
                 <mapview class="mapview" ref="mapview">
                     <div class='map-tool'>
@@ -152,6 +152,13 @@ export default{
             changepage5: "page/changepage5",
             changepage6: "page/changepage6"
         }),
+
+        // 侧边栏点击项目：地图定位到研究区
+        handleFocusView(view) {
+          if (this.$refs.mapview) {
+              this.$refs.mapview.focusView(view);
+          }
+        },
 
         //侧边栏监听事件
         handleLayerToggle(payload) {

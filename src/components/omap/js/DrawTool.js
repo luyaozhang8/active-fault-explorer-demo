@@ -1,3 +1,4 @@
+import i18n from '@/i18n'
 import 'ol/ol.css';
 import {
     Circle as CircleStyle,
@@ -74,7 +75,7 @@ const modifyStyle = new Style({
         }),
     }),
     text: new Text({
-        text: '拖动修改',
+        text: i18n.t('tools.dragToModify'),
         font: '12px Calibri,sans-serif',
         fill: new Fill({
             color: 'rgba(255, 255, 255, 1)',
@@ -225,8 +226,8 @@ export function DrawTool(map) {
     }
 
     var addDrawInteraction = function (type = "LineString", isFreehand = false, resultCallback) {
-        const activeTip = '双击结束绘制';
-        const idleTip = '点击开始绘制';
+        const activeTip = i18n.t('tools.tipDoubleClickFinish');
+        const idleTip = i18n.t('tools.tipClickStart');
         tip = idleTip;
         let geometryFunction;
 
@@ -304,27 +305,27 @@ export function DrawTool(map) {
         const type = geom.getType();
         if (geom instanceof Polygon) {
             if (isFreehand) {
-                tip = '松开结束绘制'
+                tip = i18n.t('tools.tipReleaseFinish')
             } else if (drawPointCount >= 3) {
-                tip = "单击继续绘制线,双击结束绘制"
+                tip = i18n.t('tools.tipContinueLine')
             } else if (drawType == 'Box' && drawPointCount >= 1) {
-                tip = '单击结束绘制'
+                tip = i18n.t('tools.tipClickFinish')
             } else if (drawPointCount >= 1) {
-                tip = '继续点击绘制多边形'
+                tip = i18n.t('tools.tipContinuePolygon')
             }
         } else if (geom instanceof LineString) {
             if (drawPointCount >= 1) {
                 if (isFreehand) {
-                    tip = '松开结束绘制'
+                    tip = i18n.t('tools.tipReleaseFinish')
                 } else {
-                    tip = "点击继续绘制线,双击结束绘制"
+                    tip = i18n.t('tools.tipContinueLine')
                 }
             }
         } else if (geom instanceof Point) {
             tip =""
         } else if (geom instanceof Circle) {
             if (drawPointCount >= 1) {
-                tip = '单击结束绘制'
+                tip = i18n.t('tools.tipClickFinish')
             }
         }
         if (tip && type === 'Point' && !modify.getOverlay().getSource().getFeatures().length) {

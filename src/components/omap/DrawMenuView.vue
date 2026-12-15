@@ -5,46 +5,46 @@
           @click.native="drawShape('Point')"
           :select="drawMode == 'Point'"
           :icon="icons.point"
-          text="标绘"
+          :text="$t('tools.point')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="drawShape('LineString')"
           :select="drawMode == 'LineString'"
           :icon="icons.line"
-          text="折线"
+          :text="$t('tools.line')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="drawShape('Box')"
           :select="drawMode == 'Box'"
           :icon="icons.square"
-          text="矩形"
+          :text="$t('tools.rectangle')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="drawShape('Circle')"
           :select="drawMode == 'Circle'"
           :icon="icons.circle"
-          text="圆"
+          :text="$t('tools.circle')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="drawShape('Polygon')"
           :select="drawMode == 'Polygon'"
           :icon="icons.polygon"
-          text="多边形"
+          :text="$t('tools.polygon')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="clearPre()"
           :icon="icons.clearPre"
-          text="删除上一个"
+          :text="$t('tools.undo')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="clearDraw()"
           :icon="icons.clear"
-          text="清空"
+          :text="$t('tools.clear')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="closeDraw()"
           :icon="icons.close"
-          text="关闭"
+          :text="$t('tools.close')"
       ></menu-item-btn>
     </div>
   </div>

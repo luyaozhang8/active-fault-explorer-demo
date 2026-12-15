@@ -1,12 +1,12 @@
 <template>
   <div class="side-bar">
     <div class="bar-top">
-      <span class="title">图层目录</span>
-      <el-select v-model="viewType" placeholder="请选择" @change="handleViewChange" size="small">
+      <span class="title">{{ $t('catalog.title') }}</span>
+      <el-select v-model="viewType" @change="handleViewChange" size="small">
         <el-option
           v-for="item in options"
           :key="item.value"
-          :label="item.label"
+          :label="$t(item.labelKey)"
           :value="item.value">
         </el-option>
       </el-select>
@@ -21,13 +21,14 @@
         :props="defaultProps"
         show-checkbox
         node-key="id"
-        :default-expanded-keys="['p1']"
+        :default-expanded-keys="['eu_overview']"
         @check="handleCheck"
+        @node-click="handleNodeClick"
         ref="tree">
-        <!-- 自定义内容：渲染图层颜色小圆点 -->
-        <span class="custom-tree-node" slot-scope="{ node, data }">
+        <!-- 自定义内容：渲染图层颜色小圆点；名称用 $t 渲染，切换语言即时生效 -->
+        <span class="custom-tree-node" slot-scope="{ data }">
           <i v-if="data.type === 'layer'" class="dot" :style="{ backgroundColor: data.color }"></i>
-          <span>{{ node.label }}</span>
+          <span>{{ nodeLabel(data) }}</span>
         </span>
       </el-tree>
     </div>
@@ -35,19 +36,19 @@
 </template>
 
 <script>
-import { PROJECTS_TREE } from '@/public/data/sidebardata.js';
+import { PROJECTS_TREE, THEMES } from '@/public/data/sidebardata.js';
 
 export default {
   data() {
     return {
-      viewType: '选项1', // 默认按项目展示
+      viewType: 'project', // 默认按项目展示
       options: [
-        { value: '选项1', label: '按项目' },
-        { value: '选项2', label: '按专题' }
+        { value: 'project', labelKey: 'catalog.byProject' },
+        { value: 'theme', labelKey: 'catalog.byTheme' }
       ],
       defaultProps: {
         children: 'children',
-        label: 'label'
+        label: 'id'
       },
       treeData: [],
       rawProjectData: PROJECTS_TREE
@@ -60,37 +61,43 @@ export default {
     initData() {
       this.treeData = JSON.parse(JSON.stringify(this.rawProjectData));
     },
+    // 节点名称：专题视图下图层名前加项目名
+    nodeLabel(data) {
+      const label = this.$t(data.labelKey);
+      return data.projectKey ? `${this.$t(data.projectKey)} – ${label}` : label;
+    },
     handleViewChange(val) {
-      if (val === '选项1') {
+      if (val === 'project') {
         this.treeData = JSON.parse(JSON.stringify(this.rawProjectData));
       } else {
         this.treeData = this.rebuildByThematic();
       }
     },
     rebuildByThematic() {
-      const thematicMap = {
-        '遥感': [],
-        '地震地质调查': [],
-        '钻探': [],
-        '微地貌': []
-      };
+      const thematicMap = {};
+      THEMES.forEach(theme => { thematicMap[theme] = []; });
 
       this.rawProjectData.forEach(project => {
         project.children.forEach(layer => {
-          if (thematicMap[layer.label]) {
-            thematicMap[layer.label].push({
-              ...layer,
-              label: `${project.label.substring(0,3)}... - ${layer.label}`
-            });
+          if (thematicMap[layer.theme]) {
+            thematicMap[layer.theme].push({ ...layer, projectKey: project.labelKey });
           }
         });
       });
 
-      return Object.keys(thematicMap).map(key => ({
-        id: `group_${key}`,
-        label: key,
-        children: thematicMap[key]
+      return THEMES.filter(theme => thematicMap[theme].length).map(theme => ({
+        id: `group_${theme}`,
+        labelKey: `catalog.themes.${theme}`,
+        type: 'theme',
+        children: thematicMap[theme]
       }));
+    },
+
+    // 点击项目节点：地图定位到该研究区
+    handleNodeClick(data) {
+      if (data.type === 'project' && data.view) {
+        this.$emit('focus-view', data.view);
+      }
     },
 
     //侧边栏数据上图
@@ -106,8 +113,8 @@ export default {
               data: currentData
             });
           }
-          // 3. 情况 B：点击的是“项目”父节点（实现全选/取消全选）
-          else if (currentData.type === 'project' && currentData.children) {
+          // 3. 情况 B：点击的是“项目”或“专题”父节点（实现全选/取消全选）
+          else if (currentData.children) {
             currentData.children.forEach(layer => {
               this.$emit('layer-toggle', {
                 id: layer.id,
@@ -159,7 +166,7 @@ export default {
 
 /* 下拉框样式定制，匹配截图 image_2fd0c6.png */
 .side-bar .bar-top /deep/ .el-input__inner {
-  width: 110px;
+  width: 130px;
   height: 32px;
   line-height: 32px;
   background: #F9F9F9;
@@ -182,6 +189,10 @@ export default {
   display: flex;
   align-items: center;
   font-size: 15px;
+  /* 译文较长时允许换行 */
+  white-space: normal;
+  line-height: 1.3;
+  padding: 6px 0;
 }
 
 .dot {
@@ -195,7 +206,8 @@ export default {
 
 /* 树节点样式微调 */
 /deep/ .el-tree-node__content {
-  height: 38px;
+  height: auto;
+  min-height: 38px;
 }
 /deep/ .el-tree-node__label {
   color: #181818;

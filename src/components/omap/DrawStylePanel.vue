@@ -1,10 +1,10 @@
 <template>
   <div class="draw_sytle_container">
     <div :class=" ind == 5 ? 'draw_style_contentt' : 'draw_style_content'" @click.stop>
-      <div class="draw-style-title">标绘样式设置</div>
+      <div class="draw-style-title">{{ $t('tools.styleTitle') }}</div>
 
       <div v-if="shapeType == 'Point'">
-        <div class="style-child-title">图标</div>
+        <div class="style-child-title">{{ $t('tools.icon') }}</div>
         <div class="point_icon_layout">
           <div
             @click="selectIcon('gicon/wht-circle.png')"
@@ -55,7 +55,7 @@
       </div>
 
       <div v-if="shapeType == 'LineString'">
-        <div class="style-child-title">线大小</div>
+        <div class="style-child-title">{{ $t('tools.lineWidth') }}</div>
         <el-select
           v-model="lineSizeValue"
           @change="handleChangeSize"
@@ -69,15 +69,15 @@
         </el-select>
       </div>
       <div v-if="shapeType == 'LineString'">
-        <div class="style-child-title">线样式</div>
+        <div class="style-child-title">{{ $t('tools.lineStyle') }}</div>
 
         <el-select
           v-model="lineStyleDash"
           @change="handleChangeLineStyle"
           size="small"
         >
-          <el-option :value="1" label="虚"></el-option>
-          <el-option :value="3" label="实"></el-option>
+          <el-option :value="1" :label="$t('tools.dashed')"></el-option>
+          <el-option :value="3" :label="$t('tools.solid')"></el-option>
         </el-select>
       </div>
 
@@ -89,7 +89,7 @@
           shapeType == 'Point'
         "
       >
-        <div class="style-child-title">填充颜色</div>
+        <div class="style-child-title">{{ $t('tools.fillColor') }}</div>
         <div
           class="color_con"
           :style="{ background: fillColor }"
@@ -115,7 +115,7 @@
         "
       >
         <div class="style-child-title" ref="lineTile">
-          {{ shapeType == "LineString" ? "线样式" : "描边颜色" }}
+          {{ shapeType == "LineString" ? $t('tools.lineStyle') : $t('tools.strokeColor') }}
         </div>
         <div
           class="color_con"

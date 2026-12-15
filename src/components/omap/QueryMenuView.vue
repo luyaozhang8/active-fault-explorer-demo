@@ -5,24 +5,24 @@
           @click.native="drawShape('Point')"
           :select="this.drawMode == 'Point'"
           :icon='icons.point'
-          text="点缓冲区"
+          :text="$t('tools.pointBuffer')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="drawShape('LineString')"
           :select="this.drawMode == 'LineString'"
           :icon='icons.line'
-          text="线缓冲区"
+          :text="$t('tools.lineBuffer')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="drawShape('Polygon')"
           :select="this.drawMode == 'Polygon'"
           :icon='icons.polygon'
-          text="面缓冲区"
+          :text="$t('tools.polygonBuffer')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="closeDraw()"
           :icon='icons.close'
-          text="关闭"
+          :text="$t('tools.close')"
       ></menu-item-btn>
     </div>
   </div>

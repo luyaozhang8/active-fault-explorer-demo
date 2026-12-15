@@ -1,3 +1,4 @@
+import i18n from '@/i18n'
 import ol_Overlay from 'ol/Overlay'
 import ol_Feature from 'ol/Feature'
 import ol_ext_element from 'ol-ext/util/element'
@@ -432,7 +433,7 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
 
   if (this.get('canFix')) {
     let fix = ol_ext_element.create('DIV', {
-      title: '固定窗口',
+      title: i18n.t('popup.pin'),
       className: 'popup-header-fix',
       parent: headerBtnDIV,
     });
@@ -444,17 +445,17 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
     fix.addEventListener('click', function () {
       this.element.classList.toggle('ol-fixed');
       if (this.element.classList.contains('ol-fixed')) {
-        fix.title = '取消固定窗口';
+        fix.title = i18n.t('popup.unpin');
         img.src = require('../icon/dock0_b.png')
       } else {
-        fix.title = '固定窗口';
+        fix.title = i18n.t('popup.pin');
         img.src = require('../icon/dock1_b.png')
       }
     }.bind(this))
   }
   if (this.get('closeBox')) {
     let cls = ol_ext_element.create('DIV', {
-      title: '关闭',
+      title: i18n.t('popup.close'),
       className: 'popup-header-cls',
       // type: 'button',
       click: function () {
@@ -621,7 +622,7 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
                     });
                     content.style.cursor = 'pointer';
                     content.style.maxHeight = '50px';
-                    content.title = '点击浏览图片';
+                    content.title = i18n.t('popup.viewImage');
                   } else if (this.get('showImage') && val && typeof val == 'string' && (val.match(/^http.*\.(png|jpg|jpeg|gif)$/) || val.match(/^data:image/))) {
                     content = ol_ext_element.create('DIV', {
                       parent: tr,
@@ -645,7 +646,7 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
                     });
                     content.style.cursor = 'pointer';
                     content.style.maxHeight = '50px';
-                    content.title = '点击浏览图片';
+                    content.title = i18n.t('popup.viewImage');
                   }
                   // 正则以<开头，以>结尾
                   else if (this.get('showImage') && val && typeof val == 'string' && val.match(/^<.*>$/)) {
@@ -657,7 +658,7 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
                       href: val,
                       html: val.length >= maxc ? val.substr(0, maxc) + '...' : val,
                       target: '_blank',
-                      title: '点击打开链接'
+                      title: i18n.t('popup.openLink')
                     })
                   } else {
                     content = (a.before || '') + val + (a.after || '');
@@ -743,7 +744,7 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
                           event.path[3].removeAttribute('title')
                         })
                         imgdiv1.addEventListener('mouseleave', function (event) {
-                          event.path[3].setAttribute('title', '点击浏览图片')
+                          event.path[3].setAttribute('title', i18n.t('popup.viewImage'))
                         })
                       }
                     })
@@ -759,8 +760,8 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
                     // });
                     content.style.cursor = 'pointer';
                     content.style.maxHeight = '50px';
-                    // content.title = '点击浏览图片';
-                    val = '点击浏览图片'
+                    // content.title = i18n.t('popup.viewImage');
+                    val = i18n.t('popup.viewImage')
                   } else if (this.get('showImage') && val && typeof val == 'string' && (val.match(/^http.*\.(png|jpg|jpeg|gif)$/) || val.match(/^data:image/))) {
                     content = ol_ext_element.create('DIV', {
                       parent: tr,
@@ -784,7 +785,7 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
                     });
                     content.style.cursor = 'pointer';
                     content.style.maxHeight = '50px';
-                    content.title = '点击浏览图片';
+                    content.title = i18n.t('popup.viewImage');
                   }
                   // 正则以<开头，以>结尾
                   else if (this.get('showImage') && val && typeof val == 'string' && val.match(/^<.*>$/)) {
@@ -796,7 +797,7 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
                       href: val,
                       html: val.length >= maxc ? val.substr(0, maxc) + '...' : val,
                       target: '_blank',
-                      title: '点击打开链接'
+                      title: i18n.t('popup.openLink')
                     })
                   } else {
                     content = (a.before || '') + val + (a.after || '');

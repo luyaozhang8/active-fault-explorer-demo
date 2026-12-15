@@ -1,3 +1,4 @@
+import i18n from '@/i18n'
 import 'ol/ol.css';
 import {
     Circle as CircleStyle,
@@ -83,7 +84,7 @@ const modifyStyle = new Style({
         }),
     }),
     text: new Text({
-        text: '拖动修改',
+        text: i18n.t('tools.dragToModify'),
         font: '12px Calibri,sans-serif',
         fill: new Fill({
             color: 'rgba(255, 255, 255, 1)',
@@ -216,8 +217,8 @@ export function MeasureTool(map) {
     }
 
     var addDrawInteraction = function () {
-        const activeTip = '双击结束测量';
-        const idleTip = '点击开始测量';
+        const activeTip = i18n.t('tools.tipDoubleClickFinishMeasure');
+        const idleTip = i18n.t('tools.tipClickStartMeasure');
         let tip = idleTip;
         draw = new Draw({
             source: source,

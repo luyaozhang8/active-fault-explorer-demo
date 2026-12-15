@@ -7,14 +7,14 @@
         <div class="container">
             <div class="left">
                 <div class="title">
-                    <span>选择成果资料类型</span>
+                    <span>{{ $t('dataCatalog.selectType') }}</span>
                 </div>
                 <div class="choices">
                     <div :class="page == 1? 'choice choice-select' : 'choice' " @click="changePage(1)" >
-                        <span>文字报告</span>
+                        <span>{{ $t('dataCatalog.reports') }}</span>
                     </div>
                     <div :class="page == 2? 'choice choice-select' : 'choice' " @click="changePage(2)">
-                        <span>成果图件</span>
+                        <span>{{ $t('dataCatalog.datasets') }}</span>
                     </div>
                 </div>
             </div>
@@ -23,34 +23,28 @@
                         <div class="top-group">
                             <div class="top-group-right">
                                 <div class="search-group">
-                                    <img></img>
-                                    <el-input v-model="searchKeyword" v-if="page == 1" placeholder="输入项目名称、项目编号、城市、报告名称查询"></el-input>
-                                    <el-input v-model="searchKeyword" v-else placeholder="输入项目名称、项目编号、城市、图件名称查询"></el-input>
+                                    <el-input v-model="searchKeyword" :placeholder="$t('dataCatalog.searchPlaceholder')" @keyup.enter.native="applyFilters"></el-input>
                                     <el-divider direction="vertical"></el-divider>
-                                    <el-button type="text" @click="handleSearch(searchKeyword)">搜索</el-button>
+                                    <el-button type="text" @click="applyFilters">{{ $t('common.search') }}</el-button>
                                 </div>
-                                <el-select v-model="value" placeholder="请选择">
+                                <!-- 按研究区筛选 -->
+                                <el-select v-model="projectFilter" @change="applyFilters">
+                                    <el-option value="all" :label="$t('dataCatalog.allProjects')"></el-option>
                                     <el-option
-                                        v-for="item in options"
-                                        :key="item.value"
-                                        :label="item.label"
-                                        :value="item.value">
+                                        v-for="key in projectKeys"
+                                        :key="key"
+                                        :label="$t(`catalog.projects.${key}`)"
+                                        :value="key">
                                     </el-option>
                                 </el-select>
-                                <el-select v-model="valuee" placeholder="请选择">
+                                <!-- 按资料类型筛选 -->
+                                <el-select v-model="typeFilter" @change="applyFilters">
+                                    <el-option value="all" :label="$t('dataCatalog.allTypes')"></el-option>
                                     <el-option
-                                        v-for="item in (page === 1 ? optionss1 : optionss2)"
-                                        :key="item.value"
-                                        :label="item.label"
-                                        :value="item.value">
-                                    </el-option>
-                                </el-select>
-                                <el-select v-show="page == 2" v-model="valueee" placeholder="请选择">
-                                    <el-option
-                                        v-for="item in optionsss"
-                                        :key="item.value"
-                                        :label="item.label"
-                                        :value="item.value">
+                                        v-for="key in typeKeys"
+                                        :key="key"
+                                        :label="$t(`dataCatalog.types.${key}`)"
+                                        :value="key">
                                     </el-option>
                                 </el-select>
                             </div>
@@ -58,43 +52,34 @@
                     </div>
                     <div class="right-body">
                         <div class="table-list">
-                            <el-table :data="searchData" style="width:100%" :header-cell-style="{ backgroundColor: '#D9E2ED', color: '#000000', height: '40px' }">
-                                <el-table-column width="60px" align="center" label="序号" type="index"></el-table-column>
-                                <el-table-column width="400px"prop="mc" align="center" :label="page == 2 ? '图件名称' : '报告名称'"></el-table-column>
-                                <el-table-column width="150px" prop="lx" align="center" :label="page == 2 ? '图件类型' : '报告类型'"></el-table-column>
-                                <el-table-column v-if="page == 2" width="120px" prop="blc" align="center" label="比例尺"></el-table-column>
-                                <el-table-column width="180px" prop="xmmc" align="center" label="项目名称"></el-table-column>
-                                <el-table-column width="100px" prop="xmbh" align="center" label="项目编号"></el-table-column>
-                                <el-table-column width="120px" prop="tjdw" align="center" label="提交单位"></el-table-column>
-                                <el-table-column width="180px" prop="xmlx" align="center" label="项目类型"></el-table-column>
-                                <el-table-column prop="cs" align="center" label="城市"></el-table-column>
-                                <el-table-column width="230px" prop="nr" align="center" :label="page == 2 ? '图件内容' : '报告内容'">
+                            <el-table :data="pagedData" style="width:100%" :header-cell-style="{ backgroundColor: '#D9E2ED', color: '#000000', height: '40px' }">
+                                <el-table-column width="60px" align="center" :label="$t('table.index')" type="index"></el-table-column>
+                                <el-table-column min-width="300px" prop="title" align="left" :label="page == 2 ? $t('dataCatalog.datasetName') : $t('dataCatalog.reportName')"></el-table-column>
+                                <el-table-column width="140px" align="center" :label="page == 2 ? $t('dataCatalog.datasetType') : $t('dataCatalog.reportType')">
+                                    <template slot-scope="scope">{{ $t(`dataCatalog.types.${scope.row.type}`) }}</template>
+                                </el-table-column>
+                                <el-table-column width="160px" prop="authors" align="center" :label="$t('dataCatalog.authors')"></el-table-column>
+                                <el-table-column width="80px" prop="year" align="center" :label="$t('dataCatalog.year')"></el-table-column>
+                                <el-table-column width="150px" prop="institution" align="center" :label="$t('search.institution')"></el-table-column>
+                                <el-table-column width="170px" align="center" :label="$t('dataCatalog.project')">
+                                    <template slot-scope="scope">{{ $t(`catalog.projects.${scope.row.project}`) }}</template>
+                                </el-table-column>
+                                <el-table-column width="110px" align="center" :label="$t('dataCatalog.license')">
+                                    <template slot-scope="scope">{{ scope.row.license === 'See source' ? $t('dataCatalog.seeSource') : scope.row.license }}</template>
+                                </el-table-column>
+                                <el-table-column width="140px" align="center" :label="$t('table.actions')">
                                     <template slot-scope="scope">
-                                        <div style="display: flex">
-                                            <div class="cell-inside">
-                                                <img 
-                                                src="@/assets/icon/添加查看@2x.png"
-                                                style="height:20px;width:20px;margin-right:4px"
-                                                ></img>
-                                                <el-button 
-                                                @click="handleAddview(scope.row)" 
-                                                type="text"
-                                                >
-                                                在线预览
-                                                </el-button>
-                                            </div>
-                                            <div class="cell-inside" style="margin-left: 16px">
-                                                <img 
-                                                src="@/assets/icon/查看位置@2x.png"
-                                                style="width:20px;height:20px;margin-right:4px"
-                                                ></img>
-                                                <el-button 
-                                                @click="handleAddview(scope.row)" 
-                                                type="text"
-                                                >
-                                                下载图件
-                                                </el-button>
-                                            </div>
+                                        <div class="cell-inside">
+                                            <img
+                                            src="@/assets/icon/添加查看@2x.png"
+                                            style="height:20px;width:20px;margin-right:4px"
+                                            ></img>
+                                            <el-button
+                                            @click="openSource(scope.row)"
+                                            type="text"
+                                            >
+                                            {{ $t('dataCatalog.openSource') }}
+                                            </el-button>
                                         </div>
                                     </template>
                                 </el-table-column>
@@ -103,7 +88,7 @@
                     </div>
                     <div class="right-bottom">
                         <div class="total-tip">
-                            共计 {{ total }} 条{{ categoryName }}
+                            {{ $t('dataCatalog.total', { n: total, category: page == 2 ? $t('dataCatalog.datasets') : $t('dataCatalog.reports') }) }}
                         </div>
                         <pagination :currentPage="current" :total="total"></pagination>
                     </div>
@@ -114,248 +99,66 @@
 <script>
 // import HeaderMenu from "./HeaderMenu.vue"
 import pagination from "./pagination.vue"
+import { REPORTS, DATASETS } from "@/public/data/catalogdata.js"
 
 export default{
     components: { pagination },
     data(){
         return{
             searchKeyword: '',    //查询关键字
-            total: null,
-            categoryName: '',
+            projectFilter: 'all', //研究区筛选
+            typeFilter: 'all',    //资料类型筛选
             current: 1,
+            pageSize: 10,
             page: 1,
-            options: [{
-                value: '选项1',
-                label: '全部项目类型'
-            }, {
-                value: '选项2',
-                label: '类型一'
-            }, {
-                value: '选项3',
-                label: '类型二'
-            }, {
-                value: '选项4',
-                label: '类型三'
-            }, {
-                value: '选项5',
-                label: '类型四'
-            }],
-            optionss1: [{
-                value: '选项1',
-                label: '全部报告类型'
-            }, {
-                value: '选项2',
-                label: '类型一'
-            }, {
-                value: '选项3',
-                label: '类型二'
-            }, {
-                value: '选项4',
-                label: '类型三'
-            }, {
-                value: '选项5',
-                label: '类型四'
-            }],
-            optionss2: [{
-                value: '选项1',
-                label: '全部图件类型'
-            }, {
-                value: '选项2',
-                label: '类型一'
-            }, {
-                value: '选项3',
-                label: '类型二'
-            }, {
-                value: '选项4',
-                label: '类型三'
-            }, {
-                value: '选项5',
-                label: '类型四'
-            }],
-            optionsss: [{
-                value: '选项1',
-                label: '全部比例尺'
-            }, {
-                value: '选项2',
-                label: '类型一'
-            }, {
-                value: '选项3',
-                label: '类型二'
-            }, {
-                value: '选项4',
-                label: '类型三'
-            }, {
-                value: '选项5',
-                label: '类型四'
-            }],
-            value: '选项1',
-            valuee: '选项1',
-            valueee: '选项1',
-            tableData2: [{
-                mc:'1万条带图',
-                lx: '条带填图',
-                blc: '10000',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'1万条带图',
-                lx: '条带填图',
-                blc: '10000',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'1万条带图',
-                lx: '条带填图',
-                blc: '10000',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'1万条带图',
-                lx: '条带填图',
-                blc: '10000',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'5万活断层分布图',
-                lx: '断层分布图',
-                blc: '10000',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'25万工作区地震构造图',
-                lx: '地震构造图',
-                blc: '50000',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            }],
-            tableData1: [{
-                mc:'喀什市城市活动断层探查项目成果报告',
-                lx: '成果报告',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'阿图什市城市活动断层探查项目成果报告',
-                lx: '成果报告',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'伽师县城市活动断层探查项目成果报告',
-                lx: '成果报告',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'库车市城市活动断层探查项目成果报告',
-                lx: '成果报告',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'乌恰县城市活动断层探查项目成果报告',
-                lx: '成果报告',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'新源县城市活动断层探查项目成果报告',
-                lx: '成果报告',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'特克斯县城市活动断层探查项目成果报告',
-                lx: '成果报告',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },{
-                mc:'巩留县城市活动断层探查项目成果报告',
-                lx: '成果报告',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例',
-                xmlx: '城市活动断层探测',
-                cs: '示例城市名称',
-            },]
+            searchData: [],
+            projectKeys: ['europe', 'vienna', 'centralItaly', 'corinth', 'murcia']
+        }
+    },
+    computed: {
+        sourceData() {
+            return this.page == 1 ? REPORTS : DATASETS
+        },
+        // 当前页签下出现过的资料类型
+        typeKeys() {
+            return [...new Set(this.sourceData.map(item => item.type))]
+        },
+        total() {
+            return this.searchData.length
+        },
+        pagedData() {
+            return this.searchData
         }
     },
     mounted(){
         this.changePage(1)
-        this.total = this.tableData1.length
     },
     methods:{
         changePage(page){
             this.page = page
-            if(page == 1){
-                this.categoryName = "文字报告"
-                this.searchData = this.tableData1 
-                this.total = this.tableData1.length
-
-            }else{
-                this.categoryName = "成果图件"
-                this.searchData = this.tableData2 
-                this.total = this.tableData2.length
-            }
+            this.typeFilter = 'all'
+            this.applyFilters()
         },
-        //搜索逻辑
-        handleSearch(keyword){
+        // 关键词 + 研究区 + 类型 组合筛选
+        applyFilters(){
             this.current = 1
-            this.searchData = []
-            let tableData = []
-            if (this.page == 1){
-                tableData = this.tableData1
-            }else{
-                tableData = this.tableData2
-            }
-            this.searchData = tableData.filter(item => {
-            for (const key in item) {
-                if (item[key].toString().includes(keyword)) {
-                    return true; // 返回true表示包含关键词，保留该数据
-                }
-            }
-                return false; // 返回false表示不包含关键词，过滤掉该数据
-            });   
-            this.total = this.searchData.length
-            console.log(this.searchData)
+            const keyword = this.searchKeyword.trim().toLowerCase()
+            this.searchData = this.sourceData.filter(item => {
+                if (this.projectFilter !== 'all' && item.project !== this.projectFilter) return false
+                if (this.typeFilter !== 'all' && item.type !== this.typeFilter) return false
+                if (!keyword) return true
+                const text = [item.title, item.authors, item.institution, item.year,
+                    this.$t(`catalog.projects.${item.project}`)].join(' ').toLowerCase()
+                return text.includes(keyword)
+            })
+        },
+        // 在新窗口打开原始资料（DOI / 官方页面）
+        openSource(row){
+            window.open(row.url, '_blank', 'noopener')
         },
         // 分页
         paginationRequestPage(page) {
             this.current = page
-            // this.getUserData()
         },
     }
 }
@@ -567,8 +370,13 @@ export default{
     text-align: center;
 }
 .table-list /deep/ .cell {
-    padding: 0;
-    height: 40px;
+    padding: 4px 8px;
+    min-height: 40px;
+    line-height: 1.4;
+    box-sizing: border-box;
+    /* 只在词间换行，避免单词被拆开 */
+    word-break: normal;
+    overflow-wrap: break-word;
     display: flex;
     align-items: center;
     justify-content: center;

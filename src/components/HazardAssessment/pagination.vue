@@ -4,18 +4,18 @@
             style="margin-left:0!important"
             v-model="current_page"
             layout="  prev, pager, next,slot, jumper"
-            prev-text="上一页"
-            next-text="下一页"
+            :prev-text="$t('common.prevPage')"
+            :next-text="$t('common.nextPage')"
             :total="total"
             :page-size="pageSize"
             @current-change="handleCurrentChange"
             @prev-click="prevPage"
             @next-click="nextPage"
         >
-        <div class="div">共{{ Math.ceil(total / pageSize) }}页</div>
+        <div class="div">{{ $t('common.totalPages', { n: Math.ceil(total / pageSize) }) }}</div>
         </el-pagination>
         <el-pagination style="margin-left:0!important" layout="slot" :total="400">
-          <div class="ent-btn">确定</div>
+          <div class="ent-btn">{{ $t('common.confirm') }}</div>
         </el-pagination>
     </div>
 </template>

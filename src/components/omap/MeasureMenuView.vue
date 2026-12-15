@@ -5,23 +5,23 @@
           @click.native="dist()"
           :select="this.measureMode == 'distance'"
           :icon='icons.distance'
-          text="距离"
+          :text="$t('tools.distance')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="area()"
           :select="this.measureMode == 'area'"
           :icon='icons.area'
-          text="面积"
+          :text="$t('tools.area')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="clear()"
           :icon='icons.clear'
-          text="清空"
+          :text="$t('tools.clear')"
       ></menu-item-btn>
       <menu-item-btn
           @click.native="closeDraw()"
           :icon='icons.close'
-          text="关闭"
+          :text="$t('tools.close')"
       ></menu-item-btn>
     </div>
   </div>

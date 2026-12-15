@@ -45,8 +45,8 @@
         <div class="view-list" v-if="listShow">
             <div style="margin: 12px 16px">
                 <div class="header">
-                    <span>批量查看列表（6）</span>
-                    <el-button>查看</el-button>
+                    <span>{{ $t('thematic.batchList') }}（{{ batchCount }}）</span>
+                    <el-button>{{ $t('common.view') }}</el-button>
                 </div>
             </div>
             <div v-for="(category, categoryName) in dataList" :key="categoryName">
@@ -73,11 +73,11 @@
         </div> -->
         <div class="container">
             <div class="left">
-                <span>选择专题</span>
+                <span>{{ $t('thematic.selectTheme') }}</span>
                 <div>
                     <el-tree
                         :props="props"
-                        :data="data"
+                        :data="treeData"
                         @node-click="handleNodeClick"
                         ref="tree"
                         :node-key="nodeKey"
@@ -96,15 +96,15 @@
                                 src="@/assets/icon/查询@2x.png"
                                 style="width: 18px;height: 18px;margin-left: 16px"
                                 ></img>
-                                <el-input v-model="searchKeyword" placeholder="输入项目名称、项目编号、城市、索引面编号查询"></el-input>
+                                <el-input v-model="searchKeyword" :placeholder="$t('thematic.searchPlaceholder')"></el-input>
                                 <el-divider direction="vertical"></el-divider>
-                                <el-button type="text" @click="handleSearch(searchKeyword)">搜索</el-button>
+                                <el-button type="text" @click="handleSearch(searchKeyword)">{{ $t('common.search') }}</el-button>
                             </div>
-                            <el-select v-model="value" placeholder="请选择">
+                            <el-select v-model="value" :placeholder="$t('common.select')">
                                 <el-option
                                     v-for="item in options"
                                     :key="item.value"
-                                    :label="item.label"
+                                    :label="$t(item.labelKey)"
                                     :value="item.value">
                                 </el-option>
                             </el-select>
@@ -124,7 +124,7 @@
                                     <img src="@/assets/icon/高级检索@2x.png"
                                         style="height: 18px;width: 18px;margin-right:2px">
                                     </img>
-                                    <span>高级检索</span>
+                                    <span>{{ $t('search.advanced') }}</span>
                                 </div>
                             </el-button>    
                         </div>
@@ -134,7 +134,7 @@
                                     <img src="@/assets/icon/批量位置查看@2x.png"
                                         style="height: 18px;width: 18px;margin-right:8px"
                                     ></img>
-                                    <span>批量查看列表</span>
+                                    <span>{{ $t('thematic.batchList') }}</span>
                                 </div>
                             </el-button>
                         </div>
@@ -143,19 +143,19 @@
                 <div class="right-body">
                     <div class="table-list">
                         <el-table border :data="searchData" style="width:100%" :header-cell-style="{ backgroundColor: '#D9E2ED', color: '#000000', height: '40px' }">
-                            <el-table-column width="50" label="序号" type="index"></el-table-column>
-                            <el-table-column width="120"  label="索引面编号" prop="bh"></el-table-column>
-                            <el-table-column width="80"  label="传感器" prop="cgq"></el-table-column>
-                            <el-table-column width="80"  label="时相" prop="sx"></el-table-column>
-                            <el-table-column width="80"  label="影像名称" prop="yxmc"></el-table-column>
-                            <el-table-column width="80"  label="数据格式" prop="sjgs"></el-table-column>
-                            <el-table-column width="120"  label="波段信息" prop="bdxx"></el-table-column>
-                            <el-table-column width="120"  label="处理过程" prop="clgc"></el-table-column>
-                            <el-table-column width="150"  label="项目名称" prop="xmmc"></el-table-column>
-                            <el-table-column width="100"  label="项目编号" prop="xmbh"></el-table-column>
-                            <el-table-column width="160"  label="提交单位" prop="tjdw"></el-table-column>
-                            <el-table-column width="160"  label="项目类型" prop="xmlx"></el-table-column>
-                            <el-table-column label="操作">
+                            <el-table-column width="50" :label="$t('table.index')" type="index"></el-table-column>
+                            <el-table-column width="120"  :label="$t('table.indexSheetId')" prop="bh"></el-table-column>
+                            <el-table-column width="80"  :label="$t('search.sensor')" prop="cgq"></el-table-column>
+                            <el-table-column width="80"  :label="$t('search.acquisitionDate')" prop="sx"></el-table-column>
+                            <el-table-column width="80"  :label="$t('table.imageName')" prop="yxmc"></el-table-column>
+                            <el-table-column width="80"  :label="$t('search.dataFormat')" prop="sjgs"></el-table-column>
+                            <el-table-column width="120"  :label="$t('search.bands')" prop="bdxx"></el-table-column>
+                            <el-table-column width="120"  :label="$t('table.processing')" prop="clgc"></el-table-column>
+                            <el-table-column width="150"  :label="$t('search.projectName')" prop="xmmc"></el-table-column>
+                            <el-table-column width="100"  :label="$t('search.projectId')" prop="xmbh"></el-table-column>
+                            <el-table-column width="160"  :label="$t('search.institution')" prop="tjdw"></el-table-column>
+                            <el-table-column width="160"  :label="$t('table.projectType')" prop="xmlx"></el-table-column>
+                            <el-table-column :label="$t('table.actions')">
                                 <template slot-scope="scope">
                                     <div style="display: flex">
                                         <div class="cell-inside">
@@ -167,7 +167,7 @@
                                             @click="handleAddview(scope.row)" 
                                             type="text"
                                             >
-                                            添加查看
+                                            {{ $t('table.addToList') }}
                                             </el-button>
                                         </div>
                                         <div class="cell-inside" style="margin-left: 16px">
@@ -179,7 +179,7 @@
                                             @click="handleAddview(scope.row)" 
                                             type="text"
                                             >
-                                            查看位置
+                                            {{ $t('table.showLocation') }}
                                             </el-button>
                                         </div>
                                     </div>
@@ -190,7 +190,7 @@
                 </div>
                 <div class="right-bottom">
                     <div class="total-tip">
-                        共计 {{ total }} 条{{ categoryName }}数据
+                        {{ $t('thematic.totalRecords', { n: total, category: categoryLabel }) }}
                     </div>
                     <pagination :currentPage="current" :total="total"></pagination>
                 </div>
@@ -208,185 +208,91 @@ export default{
     components: { SmallPicker, pagination},
     data(){
         return{
-            datalist: [
-                {
-                     name: '遥感',
-                     arr:[]
-                },{
-                     name: 'd',
-                     arr:[]
-                },{
-                     name: '遥感',
-                     arr:[]
-                },{
-                     name: '遥感',
-                     arr:[]
-                },{
-                     name: '遥感',
-                     arr:[]
-                },{
-                     name: '遥感',
-                     arr:[]
-                },{
-                     name: '遥感',
-                     arr:[]
-                },{
-                     name: '遥感',
-                     arr:[]
-                }   
-            ],
             current: 1,
             pageSize: 16,
             total: null,
             searchKeyword: '',    //用户输入的搜索关键词
             nodeKey: 'id', // 设置节点标识键为 'id'
             categoryName: '',
-            dataList: [],    //批量查看列表的数据
+            dataList: {},    //批量查看列表的数据
             listShow: false,    //批量查看列表
-            options: [{
-                value: '选项1',
-                label: '全部项目类型'
-            }, {
-                value: '选项2',
-                label: '类型一'
-            }, {
-                value: '选项3',
-                label: '类型二'
-            }, {
-                value: '选项4',
-                label: '类型三'
-            }, {
-                value: '选项5',
-                label: '类型四'
-            }],
-            value: '选项1',
-            // 侧边栏数据
-            data: [{
-                    label: '遥感',
-                },{
-                    label: '地震地质调查',
-                    children: [{
-                        label: "地震地质调查 1-1",
-                        children: [{
-                            label: "地震地质调查 1-1-1"
-                        }]
-                    }]
-                },{
-                    label: '微地貌',
-                },{
-                    label: '探槽',
-                },{
-                    label: '钻探',
-                    children: [{
-                        label: "钻探 1-1",
-                        children: [{
-                            label: "钻探 1-1-1"
-                        }]
-                    }]
-                },{
-                    label: '样品',
-                },{
-                    label: '地球物理勘探',
-                    children: [{
-                        label: "地球物理勘探 1-1",
-                        children: [{
-                            label: "地球物理勘探 1-1-1"
-                        }]
-                    }]
-                },{
-                    label: '地球化学勘探',
-                    children: [{
-                        label: "地球化学勘探 1-1",
-                        children: [{
-                            label: "地球化学勘探 1-1-1"
-                        }]
-                    }]
-                },{
-                    label: '火山',
-                },{
-                    label: '原始数据',
-            }],
+            // 项目类型筛选（labelKey 为 i18n key）
+            options: [
+                { value: 'all', labelKey: 'filters.allProjectTypes' },
+                { value: 'type1', labelKey: 'filters.type1' },
+                { value: 'type2', labelKey: 'filters.type2' },
+                { value: 'type3', labelKey: 'filters.type3' },
+                { value: 'type4', labelKey: 'filters.type4' }
+            ],
+            value: 'all',
+            // 专题分类（侧边栏），labelKey 为 i18n key
+            categories: [
+                { id: 'remoteSensing' },
+                { id: 'seismoGeology', sub: true },
+                { id: 'microGeomorphology' },
+                { id: 'trench' },
+                { id: 'drilling', sub: true },
+                { id: 'samples' },
+                { id: 'geophysics', sub: true },
+                { id: 'geochemistry', sub: true },
+                { id: 'volcano' },
+                { id: 'rawData' }
+            ],
             props: {
                 children: 'children',
                 label: 'label'
             },
             // table数据
             searchData: [],    //存储搜索结果
-            tableData: [{
-                bh:'#010Ab0h01',
-                cgq: '示例',
-                sx: '示例',
-                yxmc: '示例',
-                sjgs: '示例',
-                bdxx: '波段信息示例',
-                clgc: '处理过程示例',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例提交单位名称',
-                xmlx: '城市活动断层探测',
-                cz: '操作'
-            },{
-                bh:'#010Ab0h02',
-                cgq: '示例',
-                sx: '示例',
-                yxmc: '示例',
-                sjgs: '示例',
-                bdxx: '波段信息示例',
-                clgc: '处理过程示例',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例提交单位名称',
-                xmlx: '城市活动断层探测',
-                cz: '操作'
-            },
-            {
-                bh:'#010Ab0h03',
-                cgq: '示例',
-                sx: '示例',
-                yxmc: '示例',
-                sjgs: '示例',
-                bdxx: '波段信息示例',
-                clgc: '处理过程示例',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例提交单位名称',
-                xmlx: '城市活动断层探测',
-                cz: '操作'
-            },
-            {
-                bh:'#010Ab0h04',
-                cgq: '示例',
-                sx: '示例',
-                yxmc: '示例',
-                sjgs: '示例',
-                bdxx: '波段信息示例',
-                clgc: '处理过程示例',
-                xmmc: '城市项目名称01',
-                xmbh: '-',
-                tjdw: '示例提交单位名称',
-                xmlx: '城市活动断层探测',
-                cz: '操作'
-            },
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-            {bh:'#010Ab0h04',cgq: '示例',sx: '示例', yxmc: '示例',sjgs: '示例',bdxx: '波段信息示例',clgc: '处理过程示例',xmmc: '城市项目名称01',xmbh: '-',tjdw: '示例提交单位名称',xmlx: '城市活动断层探测',cz: '操作'},
-
-        ]
+            activeKeyword: ''  //当前搜索关键词
         }
     },
     computed: {
         ...mapGetters({
             picker1: "picker/picker1"
-        })
+        }),
+        // 专题树：名称随语言切换
+        treeData() {
+            return this.categories.map(c => {
+                const label = this.$t(`thematic.categories.${c.id}`)
+                const node = { id: c.id, label }
+                if (c.sub) {
+                    node.children = [{ id: `${c.id}_1`, label: `${label} 1-1`,
+                        children: [{ id: `${c.id}_1_1`, label: `${label} 1-1-1` }] }]
+                }
+                return node
+            })
+        },
+        // 示例表格数据（演示用），文字随语言切换
+        tableData() {
+            const sample = this.$t('thematic.sample')
+            return [1, 2, 3, 4].map(i => ({
+                bh: `#010Ab0h0${i}`,
+                cgq: sample,
+                sx: sample,
+                yxmc: sample,
+                sjgs: sample,
+                bdxx: this.$t('thematic.sampleBands'),
+                clgc: this.$t('thematic.sampleProcessing'),
+                xmmc: this.$t('thematic.sampleProject'),
+                xmbh: '-',
+                tjdw: this.$t('thematic.sampleInstitution'),
+                xmlx: this.$t('thematic.sampleProjectType')
+            }))
+        },
+        categoryLabel() {
+            const node = this.treeData.find(n => n.id === this.categoryName)
+            return node ? node.label : ''
+        },
+        batchCount() {
+            return Object.values(this.dataList).reduce((sum, arr) => sum + arr.length, 0)
+        }
+    },
+    watch: {
+        // 切换语言后按当前关键词重新生成表格
+        '$i18n.locale'() {
+            this.handleSearch(this.activeKeyword)
+        }
     },
     mounted() {
         this.searchData = this.tableData
@@ -431,12 +337,13 @@ export default{
             console.log("data", this.dataList)
         },
         handleNodeClick(data){
-            this.categoryName = data.label
+            // mounted 中传入的是树节点（Node），点击时传入的是节点数据
+            this.categoryName = (data.data || data).id
             console.log(data)
         },
         //搜索逻辑
         handleSearch(keyword){
-            console.log("搜索")
+            this.activeKeyword = keyword
             this.current = 1
             this.searchData = []
             this.searchData = this.tableData.filter(item => {

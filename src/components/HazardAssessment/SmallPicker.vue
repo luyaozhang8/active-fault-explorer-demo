@@ -2,52 +2,52 @@
     <div>
         <el-dialog class="advanced-search" :visible.sync="dialogShow1" @close="closeDialog1()" :close-on-click-modal="false">
             <div slot="title" class="title">
-                <span>高级检索</span>
+                <span>{{ $t('search.advanced') }}</span>
             </div>
             <div class="body">
                 <div class='item'>
-                    <span>传感器</span>
-                    <el-input placeholder="请输入传感器"></el-input>
+                    <span>{{ $t('search.sensor') }}</span>
+                    <el-input :placeholder="$t('search.enterSensor')"></el-input>
                 </div>
                 <div class='item'>
-                    <span>数据格式</span>
-                    <el-select placeholder="请选择数据格式"></el-select>
+                    <span>{{ $t('search.dataFormat') }}</span>
+                    <el-select :placeholder="$t('search.selectDataFormat')"></el-select>
                 </div>
                 <div class='item'>
-                    <span>波段信息</span>
-                    <el-input placeholder="请输入波段信息"></el-input>
+                    <span>{{ $t('search.bands') }}</span>
+                    <el-input :placeholder="$t('search.enterBands')"></el-input>
                 </div>
                 <div class='item'>
-                    <span>项目编号</span>
-                    <el-select placeholder="请选择项目编号"></el-select>
+                    <span>{{ $t('search.projectId') }}</span>
+                    <el-select :placeholder="$t('search.selectProjectId')"></el-select>
                 </div>
                 <div class='item'>
-                    <span>提交单位</span>
-                    <el-input placeholder="请输入提交单位"></el-input>
+                    <span>{{ $t('search.institution') }}</span>
+                    <el-input :placeholder="$t('search.enterInstitution')"></el-input>
                 </div>
                 <div class='item'>
-                    <span>项目名称</span>
-                    <el-select placeholder="请选择项目名称"></el-select>
+                    <span>{{ $t('search.projectName') }}</span>
+                    <el-select :placeholder="$t('search.selectProjectName')"></el-select>
                 </div>
                 <div class='item-date'>
-                    <span>时相</span>
+                    <span>{{ $t('search.acquisitionDate') }}</span>
                     <div class="date">
-                        <el-date-picker v-model="startDate" placeholder="开始日期时间"></el-date-picker>
+                        <el-date-picker v-model="startDate" :placeholder="$t('search.startDate')"></el-date-picker>
                         <span style="
                             width: 14px;
                             font-size: 14px;
                             color: #181818;
                             text-align: left;
                             font-style: normal;
-                            margin: 0 12px">至</span>
-                        <el-date-picker v-model="endDate" placeholder="结束日期时间"></el-date-picker>
+                            margin: 0 12px">{{ $t('search.to') }}</span>
+                        <el-date-picker v-model="endDate" :placeholder="$t('search.endDate')"></el-date-picker>
                     </div>
                 </div>
             </div>
             <div class="bottom">
                 <div>
-                    <el-button>重置条件</el-button>
-                    <el-button type="primary">开始检索</el-button>
+                    <el-button>{{ $t('search.reset') }}</el-button>
+                    <el-button type="primary">{{ $t('search.start') }}</el-button>
                 </div>
             </div>
         </el-dialog>

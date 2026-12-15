@@ -62,7 +62,7 @@ import "../../ols/overlay/Popup.css";
 import { click } from "ol/events/condition";
 import QiuSuo1 from "@/ols/layer/qiusuo1";
 import { mapActions, mapGetters } from "vuex";
-import { SPATIAL_DATA, FIELD_ALIAS } from '@/public/data/sidebardata.js';
+import { SPATIAL_DATA } from '@/public/data/sidebardata.js';
 
 
 export default {
@@ -109,9 +109,10 @@ export default {
       select: null,
       popup: null,
       activeVectorLayers: new Set(),
+      // 默认视图：欧洲
       defaultViewConfig: {
-        center: [85.0, 41.5],
-        zoom: 6
+        center: [15.0, 47.0],
+        zoom: 4
       }
     };
   },
@@ -332,12 +333,11 @@ export default {
               // 内容表格
               content += '<div class="popup-scroll"><table class="info-table">';
 
-              const aliasMap = FIELD_ALIAS || {};
-
               Object.keys(props).forEach((key, index) => {
                 const hiddenKeys = ['geometry', 'my_id', 'my_layer_id'];
                 if (!hiddenKeys.includes(key)) {
-                  const label = aliasMap[key] || key;
+                  // 字段名翻译：locales 中有 fields.<key> 则用翻译，否则显示原字段名
+                  const label = this.$te(`fields.${key}`) ? this.$t(`fields.${key}`) : key;
                   const value = (props[key] !== null && props[key] !== undefined) ? props[key] : '-';
                   content += `<tr><th class="info-label">${label}</th><td class="info-value">${value}</td></tr>`;
                 }
@@ -392,7 +392,11 @@ export default {
         const dataMap = SPATIAL_DATA || {};
         const geojsonData = dataMap[id];
 
-        if (!geojsonData) return;
+        if (!geojsonData) {
+          // 该图层的数据尚未加入
+          this.$message.info(this.$t('catalog.noData'));
+          return;
+        }
 
         const vectorSource = new VectorSource({
           features: new GeoJSON().readFeatures(geojsonData, {
@@ -436,6 +440,18 @@ export default {
       }
     },
 
+
+    /**
+     * 定位到研究区（图层目录点击项目时调用）
+     */
+    focusView(view) {
+      if (!this.map || !view) return;
+      this.map.getView().animate({
+        center: fromLonLat(view.center),
+        zoom: view.zoom,
+        duration: 1000
+      });
+    },
 
     /**
      * 语言切换后刷新地图控件的提示文字
