@@ -10,7 +10,8 @@
  *   hazardlib 中 AllenEtAl2012 / AllenEtAl2012Rhypo 的系数表核对，并用 OpenQuake 的验证
  *   数据表 tests/gsim/data/a12ipe/AWW_IPE_{RRUP,RHYPO}_{MEAN,SIGMA}.csv 逐点检验
  *   （见 scripts/test_ipe.js）。本文件为独立实现，未复制 OpenQuake 代码。
- *   TODO：取得原文后补充表号与页码。
+ *   原文无开放获取版本（已查 Springer、USGS 出版物库、OpenQuake 源码），因此未标注
+ *   原文的表号、公式编号与页码；引用以全文页码 409–433 和 DOI 为准。
  *
  * 破裂距版本（R_rup）：
  *   MMI = c0 + c1·M + c2·ln( √(R_rup² + (1 + c3·e^(M−5))²) )
