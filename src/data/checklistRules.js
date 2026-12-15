@@ -14,12 +14,12 @@
  *   params(ctx) 文案参数
  *   link(ctx) 可选：页面内链接（路由对象）
  *
- * ctx：{ scenario, maxMMI, maxRoman, exposure, ge6, ge7, ge8, nearFaults, popThreshold, fmtPop, townList }
+ * ctx：{ scenario, maxMMI, maxRoman, exposure, ge6, ge7, ge8, nearFaults, popThreshold, fmtPop, popBasisText, townList }
  */
 
 export const WINDOWS = ['0-1', '1-3', '3-6', '6-12']
 
-// “评估临时安置需求”的人口阈值（烈度 ≥ VI 城镇人口合计）
+// “评估临时安置需求”的人口阈值（烈度 ≥ VI 区域人口：有 GHS-POP 用格网人口，否则用城镇人口之和）
 export const SHELTER_POP_THRESHOLD = 10000
 
 export const CHECKLIST_RULES = [
@@ -56,7 +56,7 @@ export const CHECKLIST_RULES = [
     // 烈度 ≥ VI 区域人口超过阈值：评估临时安置需求
     id: 'shelter', window: '1-3', offsetMin: 90, group: 'gCoord',
     when: ctx => ctx.ge6.pop > ctx.popThreshold,
-    params: ctx => ({ pop: ctx.fmtPop(ctx.ge6.pop), n: ctx.ge6.count })
+    params: ctx => ({ pop: ctx.fmtPop(ctx.ge6.pop), n: ctx.ge6.count, basis: ctx.popBasisText(ctx.ge6) })
   },
   {
     id: 'searchRescue', window: '1-3', offsetMin: 105, group: 'gService',

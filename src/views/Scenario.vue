@@ -83,11 +83,11 @@
                     <td>{{ $t('scenario.mmi.' + c.key) }}</td>
                     <td class="num">{{ fmtArea(result.areaKm2[c.level]) }}</td>
                     <td class="num">{{ exposure ? exposure.byLevel[c.level].count : '…' }}</td>
-                    <td class="num">{{ exposure ? fmtPop(exposure.byLevel[c.level].pop) : '…' }}</td>
+                    <td class="num" :title="exposure ? $t('exposure.townPopTip', { pop: fmtPop(exposure.byLevel[c.level].pop) }) : ''">{{ exposure ? fmtPop(levelPop(exposure, c.level)) : '…' }}</td>
                   </tr>
                 </tbody>
               </table>
-              <p class="muted small">{{ $t('scenario.mmiSource') }} {{ $t('exposure.popBasis') }}</p>
+              <p class="muted small">{{ $t('scenario.mmiSource') }} {{ exposure && exposure.popBasis === 'ghs' ? $t('exposure.popBasisGhs') : $t('exposure.popBasis') }}</p>
               <p class="note">{{ $t('scenario.sigma', { s: sigmaText }) }}</p>
             </section>
 
@@ -156,7 +156,7 @@ import ScenarioMap from '@/components/ScenarioMap.vue'
 import FeltComparison, { FELT_DATA } from '@/components/FeltComparison.vue'
 import { loadAnalysisDataCached } from '@/utils/faultAnalysis'
 import { MMI_CLASSES, inRange, toRoman, predictMMI } from '@/utils/ipe'
-import { resolveScenario, scenarioQuery, modelOf, fmtMw, loadTowns, computeExposure } from '@/utils/scenario'
+import { resolveScenario, scenarioQuery, modelOf, fmtMw, loadTowns, computeExposure, loadPopCells, levelPop } from '@/utils/scenario'
 import { computeIntensity } from '@/utils/intensityClient'
 
 // 2016-10-30 诺尔恰 M6.5（EMSC 事件编号，用于示例入口）
@@ -259,11 +259,11 @@ export default {
       const s = this.scenario
       if (!inRange(s.mw)) return
       this.computing = true
-      const r = await computeIntensity(s)
+      const [r, cells] = await Promise.all([computeIntensity(s), loadPopCells(process.env.BASE_URL + 'data/', s)])
       if (s !== this.scenario) return // 已切换到新的情景
       this.result = r
       this.computing = false
-      this.exposure = computeExposure(s, this.towns)
+      this.exposure = computeExposure(s, this.towns, cells)
     },
     open(query) {
       this.$router.push({ path: '/scenario', query })
@@ -290,6 +290,9 @@ export default {
     },
     fmtMw(v) {
       return fmtMw(v)
+    },
+    levelPop(e, level) {
+      return levelPop(e, level)
     },
     roman(v) {
       return toRoman(v)

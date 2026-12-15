@@ -61,7 +61,7 @@ export default {
   components: { AnalysisHeader },
   data() {
     return {
-      // 许可均已核实：EMSC 使用条款；EFSM20 DataCite 元数据；NOAFaults Zenodo 元数据；GeoNames 下载说明；QAFI 依据 IGME
+      // 许可均已核实：EMSC 使用条款；EFSM20、GHS-POP DataCite 元数据；JRC copyright.txt；NOAFaults Zenodo 元数据；GeoNames 下载说明；QAFI 依据 IGME
       rows: [
         {
           id: 'emsc', name: 'EMSC earthquake catalogue', url: 'https://www.seismicportal.eu/fdsn-wsevent.html',
@@ -92,6 +92,11 @@ export default {
           id: 'geonames', name: 'GeoNames cities1000', url: 'https://www.geonames.org',
           licence: 'CC BY 4.0', licenceUrl: CC_BY,
           credit: 'GeoNames, https://www.geonames.org'
+        },
+        {
+          id: 'ghspop', name: 'GHS-POP R2023A (2020, 1 km)', url: 'https://human-settlement.emergency.copernicus.eu/',
+          licence: 'CC BY 4.0', licenceUrl: CC_BY,
+          credit: 'Schiavina M., Freire S., MacManus K. (2023). GHS-POP R2023A – GHS population grid multitemporal (1975–2030). European Commission, Joint Research Centre (JRC). doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE. Changes: clipped, aggregated to 5 km'
         },
         {
           id: 'allen', name: 'Allen, Wald & Worden (2012) IPE', url: 'https://doi.org/10.1007/s10950-012-9278-7',

@@ -9,8 +9,9 @@
   QAFI v4  https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_v4/MapServer （IGME）
   GeoNames https://download.geonames.org/export/dump/cities1000.zip （CC BY 4.0，城镇与人口）
   EMSC 有感报告 https://www.seismicportal.eu/testimonies-ws/ （CC BY 4.0，诺尔恰地震“模型 vs 实测”）
+  GHS-POP R2023A https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/ （CC BY 4.0，各烈度区人口）
 """
-import os, sys, urllib.request, urllib.parse
+import os, shutil, sys, urllib.request, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data-raw")
@@ -38,7 +39,7 @@ def get(url, out):
         print("skip (exists)", out); return
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=300) as r, open(path, "wb") as f:
-        f.write(r.read())
+        shutil.copyfileobj(r, f, 1 << 20)  # 流式写入（GHS-POP 约 322 MB）
     print("saved", out, os.path.getsize(path), "bytes")
 
 def main():
@@ -69,6 +70,10 @@ def main():
     get("https://www.seismicportal.eu/testimonies-ws/api/search?starttime=2016-10-30T06:39:00&endtime=2016-10-30T06:42:00"
         "&lat=42.84&lon=13.11&maxradius=0.5&includeTestimonies=true&testimonyformat=text&includeDoc=true",
         os.path.join("felt", "testimonies-export.zip"))
+    # GHS-POP R2023A，2020 年，1 km，Mollweide（全球，约 322 MB），之后运行 build_ghspop.py
+    os.makedirs(os.path.join(RAW, "ghspop"), exist_ok=True)
+    get("https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_1000/"
+        "V1-0/GHS_POP_E2020_GLOBE_R2023A_54009_1000_V1_0.zip", os.path.join("ghspop", "GHS_POP_E2020_GLOBE_R2023A_54009_1000_V1_0.zip"))
 
 if __name__ == "__main__":
     sys.exit(main())

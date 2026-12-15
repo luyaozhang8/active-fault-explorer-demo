@@ -113,7 +113,78 @@ export function loadTowns(baseUrl) {
  * 暴露分析：300 km 内每个城镇的预测烈度（含 ±1σ），按烈度分区汇总城镇数与人口
  * 人口口径：GeoNames 城镇人口之和（不是人口格网），只统计收录的城镇（人口 > 5000 或行政中心）
  */
-export function computeExposure(s, towns) {
+/* ---------------- 人口格网（GHS-POP R2023A，2020 年，5 km） ---------------- */
+
+let popIndexLoad = null
+const popTiles = {}
+
+function fetchJson(url) {
+  return fetch(url).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json() })
+}
+
+// 情景可能涉及的范围（震中，或断层迹线各点）外扩 IPE 适用距离
+function scenarioBounds(s) {
+  const pts = modelOf(s) === 'rrup' ? s.parts.flat() : [[s.lon, s.lat]]
+  const R = IPE_RANGE.rMaxKm
+  let w = Infinity; let e = -Infinity; let so = Infinity; let n = -Infinity
+  for (const [lon, lat] of pts) {
+    const dLat = R / 110.574
+    const dLon = R / (111.32 * Math.max(0.05, Math.cos(Math.min(89, Math.abs(lat) + dLat) * Math.PI / 180)))
+    w = Math.min(w, lon - dLon); e = Math.max(e, lon + dLon)
+    so = Math.min(so, lat - dLat); n = Math.max(n, lat + dLat)
+  }
+  return [w, so, e, n]
+}
+
+// 加载情景范围内的人口格子；返回扁平数组列表（[经度×1000, 纬度×1000, 人口, ...]），失败时返回 null
+export async function loadPopCells(baseUrl, s) {
+  try {
+    if (!popIndexLoad) popIndexLoad = fetchJson(baseUrl + 'ghspop/index.json').catch(e => { popIndexLoad = null; throw e })
+    const idx = await popIndexLoad
+    const [w, so, e, n] = scenarioBounds(s)
+    const d = idx.tileDeg
+    const ids = []
+    for (let x = Math.floor(w / d); x <= Math.floor(e / d); x++) {
+      for (let y = Math.floor(so / d); y <= Math.floor(n / d); y++) {
+        const id = x + '_' + y
+        if (idx.tiles[id] !== undefined) ids.push(id)
+      }
+    }
+    const arrays = await Promise.all(ids.map(id => {
+      if (!popTiles[id]) popTiles[id] = fetchJson(baseUrl + 'ghspop/' + id + '.json').catch(err => { delete popTiles[id]; throw err })
+      return popTiles[id]
+    }))
+    return { source: idx.source, arrays }
+  } catch (err) {
+    console.warn('GHS-POP', err)
+    return null
+  }
+}
+
+// 人口格子按格子中心的预测烈度归入烈度区（与城镇的归类方法一致）
+function gridPopByLevel(s, cells, model) {
+  const R = IPE_RANGE.rMaxKm
+  const out = {}
+  MMI_CLASSES.forEach(c => { out[c.level] = 0 })
+  const dLat = R / 110.574
+  for (const a of cells.arrays) {
+    for (let i = 0; i < a.length; i += 3) {
+      const lon = a[i] / 1000; const lat = a[i + 1] / 1000
+      if (model !== 'rrup') {
+        // 快速排除：rhyp 只看震中周围
+        if (Math.abs(lat - s.lat) > dLat) continue
+      }
+      const r = scenarioDistanceKm(s, lon, lat)
+      if (r >= R) continue
+      const c = classOf(predictMMI(model, s.mw, r).mmi)
+      if (c) out[c.level] += a[i + 2]
+    }
+  }
+  return out
+}
+
+// popCells 可省略：省略或加载失败时，人口口径退回城镇人口之和（popBasis = 'towns'）
+export function computeExposure(s, towns, popCells) {
   const R = IPE_RANGE.rMaxKm
   const dLat = R / 110.574
   const dLon = R / (111.32 * Math.max(0.05, Math.cos(s.lat * Math.PI / 180)))
@@ -132,13 +203,32 @@ export function computeExposure(s, towns) {
   const byLevel = {}
   MMI_CLASSES.forEach(c => { byLevel[c.level] = { count: 0, pop: 0 } })
   list.forEach(t => { byLevel[t.level].count++; byLevel[t.level].pop += t.pop })
-  return { towns: list, byLevel }
+  // byLevel[*].pop 为城镇人口之和；有人口格网时另给 gridPop
+  let popBasis = 'towns'
+  if (popCells) {
+    const g = gridPopByLevel(s, popCells, model)
+    MMI_CLASSES.forEach(c => { byLevel[c.level].gridPop = g[c.level] })
+    popBasis = 'ghs'
+  }
+  return { towns: list, byLevel, popBasis }
+}
+
+// 某烈度区显示用的人口：有格网用格网，否则用城镇人口之和
+export function levelPop(exposure, level) {
+  const b = exposure.byLevel[level]
+  return exposure.popBasis === 'ghs' ? b.gridPop : b.pop
 }
 
 // 某烈度及以上的城镇 / 人口
+// pop：有人口格网时为格网人口，否则为城镇人口之和；townPop 总是城镇人口之和
 export function atLeast(exposure, level) {
   const towns = exposure.towns.filter(t => t.level >= level)
-  return { towns, count: towns.length, pop: towns.reduce((s, t) => s + t.pop, 0) }
+  const townPop = towns.reduce((s, t) => s + t.pop, 0)
+  let pop = townPop
+  if (exposure.popBasis === 'ghs') {
+    pop = MMI_CLASSES.filter(c => c.level >= level).reduce((s, c) => s + exposure.byLevel[c.level].gridPop, 0)
+  }
+  return { towns, count: towns.length, pop, townPop, basis: exposure.popBasis }
 }
 
 /* ---------------- 当地时间 ---------------- */

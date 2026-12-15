@@ -751,7 +751,9 @@ export default {
     none: 'Keine Orte mit vorhergesagter Intensität V oder höher',
     more: 'und {n} weitere Orte',
     townsLegend: 'Orte (GeoNames)',
-    popBasis: 'Einwohner = Summe der GeoNames-Einwohnerzahlen der Orte (über 1.000 Einwohner oder Verwaltungssitze); Menschen außerhalb dieser Orte sind nicht erfasst.'
+    popBasis: 'Einwohner = Summe der GeoNames-Einwohnerzahlen der Orte (über 1.000 Einwohner oder Verwaltungssitze); Menschen außerhalb dieser Orte sind nicht erfasst.',
+    popBasisGhs: 'Bevölkerung = GHS-POP R2023A (2020), 5-km-Raster: Einwohner der Zellen, deren Mittelpunkt in der Intensitätsklasse liegt. Die Zahl der Orte beruht auf GeoNames-Orten mit über 1.000 Einwohnern.',
+    townPopTip: 'Summe der Einwohnerzahlen der Orte (GeoNames): {pop}'
   },
   checklist: {
     title: '12-Stunden-Checkliste: {name}',
@@ -766,12 +768,12 @@ export default {
     disclaimer: 'Diese Checkliste wird automatisch aus öffentlichen Daten und empirischen Gleichungen erstellt. Sie dient nur der Demonstration und Schulung und darf nicht für echte Einsatzentscheidungen verwendet werden. Folgen Sie im Ernstfall den Informationen und Plänen der zuständigen Behörden vor Ort.',
     summaryTitle: 'Szenario-Übersicht',
     affectedTowns: 'Orte ≥ V',
-    exposedPop: 'Einwohner in Orten ≥ VI',
+    exposedPop: 'Bevölkerung ab Intensität VI',
     popNote: 'Einwohner: Summe der GeoNames-Einwohnerzahlen der Orte (über 1.000 Einwohner); kein Bevölkerungsraster.',
     andMore: 'und {n} weitere',
     openFault: '→ Störungsaktivität',
     noItems: 'Für dieses Szenario wurden keine Maßnahmen ausgelöst.',
-    sources: 'Quellen: Erdbebenkatalog EMSC-CSEM (CC BY 4.0); Störungen EFSM20 (EFEHR/INGV); Orte GeoNames (CC BY 4.0); Intensitäten Allen, Wald & Worden (2012), J. Seismol. 16, 409–433.',
+    sources: 'Quellen: Erdbebenkatalog EMSC-CSEM (CC BY 4.0); Störungen EFSM20 (EFEHR/INGV); Orte GeoNames (CC BY 4.0); Bevölkerung GHS-POP R2023A, Europäische Kommission JRC (CC BY 4.0); Intensität Allen, Wald & Worden (2012), J. Seismol. 16, 409–433.',
     windows: {
       '0-1': '0–1 Stunde',
       '1-3': '1–3 Stunden',
@@ -785,7 +787,7 @@ export default {
       responseLevel: 'Einsatzstufe anhand der vorhergesagten Intensität empfehlen: Maximum {roman}; {n} Orte mit Intensität VI oder höher.',
       rapidAssessment: 'Schnelle Auswirkungsabschätzung durchführen (Intensitätskarte und betroffene Orte); {n} Orte mit Intensität V oder höher.',
       criticalFacilities: 'Vorrangig Schulen, Krankenhäuser und andere kritische Einrichtungen prüfen in: {towns}.',
-      shelter: 'Bedarf an Notunterkünften abschätzen: etwa {pop} Menschen leben in den {n} Orten mit Intensität VI oder höher.',
+      shelter: 'Bedarf an Notunterkünften prüfen: In Gebieten ab Intensität VI leben etwa {pop} Menschen ({basis}).',
       searchRescue: 'Unterstützung für Suche und Rettung in Orten mit Intensität VIII oder höher vorbereiten: {towns}.',
       aftershocks: 'Nachbeben beobachten: Die kartierte aktive Störung {fault} liegt {d} km vom Epizentrum entfernt.',
       publicInfo: 'Die Bevölkerung über Nachbeben und das sichere Wiederbetreten von Gebäuden informieren.',
@@ -813,12 +815,15 @@ export default {
     conditions: {
       responseLevel: 'wenn die maximale vorhergesagte Intensität VI oder höher ist',
       criticalFacilities: 'wenn ein Ort Intensität VII erreicht',
-      shelter: 'wenn mehr als 10.000 Menschen in Orten mit Intensität VI oder höher leben',
+      shelter: 'wenn in Gebieten ab Intensität VI mehr als 10.000 Menschen leben',
       searchRescue: 'wenn ein Ort Intensität VIII erreicht',
       aftershocks: 'wenn eine kartierte aktive Störung höchstens 20 km vom Epizentrum entfernt liegt',
       compareObs: 'wenn die maximale vorhergesagte Intensität VI oder höher ist',
       lifelines: 'wenn ein Ort Intensität VII erreicht'
-    }
+    },
+    popNoteGhs: 'Bevölkerung: GHS-POP R2023A, Raster 2020 (5 km); Zellen nach der vorhergesagten Intensität im Zellmittelpunkt eingeordnet.',
+    basisGhs: 'GHS-POP-Raster 2020; {n} Orte',
+    basisTowns: 'Summe der Einwohner von {n} Orten'
   },
   sources: {
     nav: 'Datenquellen',
@@ -840,7 +845,8 @@ export default {
       allen: 'Vorhergesagte Intensität (MMI) für Szenarien',
       shakemap: 'Intensitätsfarben und Beschreibungen der Erschütterung',
       esri: 'Grundkarte',
-      felt: 'Modell vs. Beobachtung (Norcia 2016)'
+      felt: 'Modell vs. Beobachtung (Norcia 2016)',
+      ghspop: 'Bevölkerung je Intensitätsklasse (5-km-Raster)'
     },
     licence: {
       qafi: 'CC BY-SA 4.0 (aufbereitete Daten unter gleicher Lizenz)',
@@ -848,13 +854,13 @@ export default {
       shakemap: 'Farbkonvention',
       esri: 'Nutzungsbedingungen von Esri'
     },
-    processing: 'Die Lizenzen wurden anhand der Metadaten der Anbieter geprüft: Nutzungsbedingungen des EMSC, DataCite-Eintrag von EFSM20, Zenodo-Eintrag von NOAFaults, Download-Hinweise von GeoNames. Die IPE-Koeffizienten wurden mit der Implementierung und den Testtabellen der OpenQuake-Engine abgeglichen.',
+    processing: 'Die Lizenzen wurden anhand der Metadaten der Anbieter geprüft: Nutzungsbedingungen des EMSC, DataCite-Einträge von EFSM20 und GHS-POP, Zenodo-Eintrag von NOAFaults, Download-Hinweise von GeoNames und Copyright-Hinweis der JRC. Die IPE-Koeffizienten wurden mit der Implementierung und den Testtabellen der OpenQuake-Engine abgeglichen.',
     methodsTitle: 'Methoden',
     methods: {
       ipe: 'Intensität: Intensitätsvorhersagegleichung von Allen, Wald & Worden (2012) für aktive Krustenregionen, gültig für Mw 5,0–7,9 und Entfernungen unter 300 km. Außerhalb dieses Bereichs wird nichts berechnet.',
       distance: 'Entfernung: Hypozentralentfernung (R_hyp) für reale Erdbeben; bei Störungsszenarien wird die Bruchentfernung (R_rup) aus dem Abstand zur Störungsspur und der Tiefe angenähert.',
       grid: 'Intensitätszonen: 2,5-km-Raster im Umkreis von 300 km um das Epizentrum, in einem Web Worker in MMI-Klassen konturiert.',
-      exposure: 'Exposition: Jeder GeoNames-Ort im Umkreis von 300 km erhält eine vorhergesagte MMI ± 1σ; Orte und Einwohner werden je Intensitätsklasse summiert.',
+      exposure: 'Exposition: vorhergesagte Intensität ±1σ für jeden GeoNames-Ort innerhalb von 300 km; Bevölkerung je Intensitätsklasse aus dem GHS-POP-Raster 2020, von 1-km- zu 5-km-Zellen zusammengefasst und jede Zelle nach der Intensität im Mittelpunkt eingeordnet.',
       checklist: 'Checkliste: Regeln in einer separaten Datendatei setzen Intensitäten und betroffene Orte in allgemeine, beispielhafte Maßnahmen in vier Zeitfenstern um.',
       activity: 'Störungsaktivität: Anzahl der EMSC-Erdbeben (M ≥ 4,5, seit 1998) im Umkreis von 10, 20 oder 30 km um jede EFSM20-Störungsspur.'
     },
@@ -862,7 +868,7 @@ export default {
     limits: {
       catalogue: 'Der europäische Katalog enthält nur mittlere und stärkere Erdbeben (M ≥ 4,5) seit 1998; ein Erdbeben nahe einer Störung liegt nicht unbedingt auf dieser Störung.',
       traces: 'Störungsspuren sind im regionalen Maßstab kartiert; EFSM20 zeigt die Oberkante der modellierten Störungsfläche.',
-      exposure: 'Die Einwohnerzahl ist die Summe der GeoNames-Einwohnerzahlen der Orte (über 1.000 Einwohner oder Verwaltungssitze), kein Bevölkerungsraster; GeoNames gibt teils nur die Einwohner des Ortskerns an.',
+      exposure: 'Die Bevölkerung stammt aus dem GHS-POP-Raster 2020 mit 5 km Auflösung: Jede Zelle wird über ihren Mittelpunkt genau einer Intensitätsklasse zugeordnet, daher sind Summen nahe den Klassengrenzen nur näherungsweise. Kann das Raster nicht geladen werden, wird ersatzweise die Summe der GeoNames-Einwohnerzahlen verwendet und so gekennzeichnet.',
       checklist: 'Die Formulierungen der Checkliste sind allgemein und beispielhaft; sie sind kein offizieller Notfallplan einer Behörde.'
     }
   },

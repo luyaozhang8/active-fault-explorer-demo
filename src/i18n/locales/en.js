@@ -751,7 +751,9 @@ export default {
     none: 'No towns with predicted intensity V or higher',
     more: 'and {n} more towns',
     townsLegend: 'Towns (GeoNames)',
-    popBasis: 'Population = sum of GeoNames town populations (towns over 1,000 inhabitants or administrative seats); people outside these towns are not counted.'
+    popBasis: 'Population = sum of GeoNames town populations (towns over 1,000 inhabitants or administrative seats); people outside these towns are not counted.',
+    popBasisGhs: 'Population = GHS-POP R2023A (2020) 5 km grid: people in cells whose centre falls in the intensity class. The town count uses GeoNames towns over 1,000 inhabitants.',
+    townPopTip: 'Sum of town populations (GeoNames): {pop}'
   },
   checklist: {
     title: '12-hour response checklist: {name}',
@@ -766,12 +768,12 @@ export default {
     disclaimer: 'This checklist is generated automatically from public data and empirical equations. It is for demonstration and training only and must not be used for real emergency decisions. In a real emergency, follow the information and plans issued by the responsible local authorities.',
     summaryTitle: 'Scenario summary',
     affectedTowns: 'Towns ≥ V',
-    exposedPop: 'Population in towns ≥ VI',
+    exposedPop: 'Population at intensity VI or higher',
     popNote: 'Population: sum of GeoNames town populations (towns over 1,000 inhabitants); not a population grid.',
     andMore: 'and {n} more',
     openFault: '→ fault activity',
     noItems: 'No actions triggered for this scenario.',
-    sources: 'Sources: earthquake catalogue EMSC-CSEM (CC BY 4.0); faults EFSM20 (EFEHR/INGV); towns GeoNames (CC BY 4.0); intensities Allen, Wald & Worden (2012), J. Seismol. 16, 409–433.',
+    sources: 'Sources: earthquake catalogue EMSC-CSEM (CC BY 4.0); faults EFSM20 (EFEHR/INGV); towns GeoNames (CC BY 4.0); population GHS-POP R2023A, European Commission JRC (CC BY 4.0); intensity Allen, Wald & Worden (2012), J. Seismol. 16, 409–433.',
     windows: {
       '0-1': '0–1 hour',
       '1-3': '1–3 hours',
@@ -785,7 +787,7 @@ export default {
       responseLevel: 'Recommend a response level based on the predicted intensity: maximum {roman}; {n} towns at intensity VI or higher.',
       rapidAssessment: 'Run the rapid impact assessment (intensity map and exposed towns); {n} towns with intensity V or higher.',
       criticalFacilities: 'Prioritise checks of schools, hospitals and other critical facilities in: {towns}.',
-      shelter: 'Assess temporary shelter needs: about {pop} people live in the {n} towns at intensity VI or higher.',
+      shelter: 'Assess temporary shelter needs: about {pop} people live in areas at intensity VI or higher ({basis}).',
       searchRescue: 'Prepare search-and-rescue support for towns at intensity VIII or higher: {towns}.',
       aftershocks: 'Watch for aftershocks: the mapped active fault {fault} lies {d} km from the epicentre.',
       publicInfo: 'Brief the public on aftershocks and on safety when re-entering buildings.',
@@ -813,12 +815,15 @@ export default {
     conditions: {
       responseLevel: 'if the maximum predicted intensity is VI or higher',
       criticalFacilities: 'if any town reaches intensity VII',
-      shelter: 'if more than 10,000 people live in towns at intensity VI or higher',
+      shelter: 'if more than 10,000 people live in areas at intensity VI or higher',
       searchRescue: 'if any town reaches intensity VIII',
       aftershocks: 'if a mapped active fault lies within 20 km of the epicentre',
       compareObs: 'if the maximum predicted intensity is VI or higher',
       lifelines: 'if any town reaches intensity VII'
-    }
+    },
+    popNoteGhs: 'Population: GHS-POP R2023A 2020 grid (5 km), cells classified by predicted intensity at the cell centre.',
+    basisGhs: 'GHS-POP 2020 grid; {n} towns',
+    basisTowns: 'sum of {n} town populations'
   },
   sources: {
     nav: 'Data sources',
@@ -840,7 +845,8 @@ export default {
       allen: 'Predicted intensity (MMI) for scenarios',
       shakemap: 'Intensity colours and shaking descriptions',
       esri: 'Basemap',
-      felt: 'Model vs observed (Norcia 2016)'
+      felt: 'Model vs observed (Norcia 2016)',
+      ghspop: 'Population per intensity class (5 km grid)'
     },
     licence: {
       qafi: 'CC BY-SA 4.0 (processed data shared under the same licence)',
@@ -848,13 +854,13 @@ export default {
       shakemap: 'Colour convention',
       esri: 'Esri terms of use'
     },
-    processing: 'Licences were checked against the providers\' own metadata: EMSC terms of use, DataCite record of EFSM20, Zenodo record of NOAFaults, GeoNames download notes. The IPE coefficients were cross-checked against the OpenQuake engine implementation and its test tables.',
+    processing: 'Licences were checked against each provider\'s own metadata: EMSC terms of use, the DataCite records of EFSM20 and GHS-POP, the NOAFaults Zenodo record, the GeoNames download notes and the JRC copyright notice. IPE coefficients were cross-checked against the OpenQuake engine implementation and its test tables.',
     methodsTitle: 'Methods',
     methods: {
       ipe: 'Intensity: Allen, Wald & Worden (2012) intensity prediction equation for active crustal regions, valid for Mw 5.0–7.9 and distances below 300 km. Outside this range nothing is computed.',
       distance: 'Distance: hypocentral distance (R_hyp) for real earthquakes; for fault scenarios the rupture distance (R_rup) is approximated by the distance to the fault trace combined with the depth.',
       grid: 'Intensity bands: a 2.5 km grid within 300 km of the epicentre, contoured into MMI classes in a Web Worker.',
-      exposure: 'Exposure: each GeoNames town within 300 km receives a predicted MMI ± 1σ; towns and their populations are summed per intensity class.',
+      exposure: 'Exposure: predicted intensity ±1σ for every GeoNames town within 300 km; population per intensity class from the GHS-POP 2020 grid, aggregated from 1 km to 5 km cells, each cell classified by the intensity at its centre.',
       checklist: 'Checklist: rules in a separate data file turn intensities and exposed towns into generic, illustrative actions in four time windows.',
       activity: 'Fault activity: number of EMSC earthquakes (M ≥ 4.5, since 1998) within 10, 20 or 30 km of each EFSM20 fault trace.'
     },
@@ -862,7 +868,7 @@ export default {
     limits: {
       catalogue: 'The European catalogue contains only moderate and larger earthquakes (M ≥ 4.5) since 1998; an earthquake near a fault is not necessarily on that fault.',
       traces: 'Fault traces are mapped at regional scale; EFSM20 shows the upper edge of the modelled fault plane.',
-      exposure: 'Population is the sum of GeoNames town populations (towns over 1,000 inhabitants or administrative seats), not a population grid; GeoNames sometimes gives the population of the town centre only.',
+      exposure: 'Population is the GHS-POP 2020 grid at 5 km resolution: a cell is assigned to one intensity class by its centre, so totals near class boundaries are approximate. If the grid cannot be loaded, the sum of GeoNames town populations is used instead and labelled as such.',
       checklist: 'The checklist wording is generic and illustrative; it is not any authority\'s official emergency plan.'
     }
   },

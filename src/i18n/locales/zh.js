@@ -751,7 +751,9 @@ export default {
     none: '没有预测烈度达到 V 度及以上的城镇',
     more: '另有 {n} 个城镇',
     townsLegend: '城镇（GeoNames）',
-    popBasis: '人口 = GeoNames 城镇人口之和（人口 1000 以上的城镇或行政中心），未计入这些城镇以外的人口。'
+    popBasis: '人口 = GeoNames 城镇人口之和（人口 1000 以上的城镇或行政中心），未计入这些城镇以外的人口。',
+    popBasisGhs: '人口 = GHS-POP R2023A（2020 年）5 km 格网中格子中心落在该烈度区的人口；城镇数为 GeoNames 中人口 1000 以上的城镇。',
+    townPopTip: '城镇人口之和（GeoNames）：{pop}'
   },
   checklist: {
     title: '震后 12 小时行动清单：{name}',
@@ -766,12 +768,12 @@ export default {
     disclaimer: '本清单基于公开数据和经验公式自动生成，仅用于演示和培训，不能用于真实应急决策。实际应急响应请遵循当地主管部门发布的信息和预案。',
     summaryTitle: '情景摘要',
     affectedTowns: 'V 度及以上城镇',
-    exposedPop: 'VI 度及以上城镇人口',
+    exposedPop: 'VI 度及以上区域人口',
     popNote: '人口口径：GeoNames 城镇人口之和（人口 1000 以上的城镇），不是人口格网。',
     andMore: '等 {n} 个',
     openFault: '→ 断层活动性',
     noItems: '该情景未触发此时段的行动项。',
-    sources: '数据来源：地震目录 EMSC-CSEM（CC BY 4.0）；断层 EFSM20（EFEHR/INGV）；城镇 GeoNames（CC BY 4.0）；烈度 Allen, Wald & Worden (2012), J. Seismol. 16, 409–433。',
+    sources: '数据来源：地震目录 EMSC-CSEM（CC BY 4.0）；断层 EFSM20（EFEHR/INGV）；城镇 GeoNames（CC BY 4.0）；人口 GHS-POP R2023A，欧盟委员会 JRC（CC BY 4.0）；烈度 Allen, Wald & Worden (2012), J. Seismol. 16, 409–433。',
     windows: {
       '0-1': '0–1 小时',
       '1-3': '1–3 小时',
@@ -785,7 +787,7 @@ export default {
       responseLevel: '根据预测烈度提出响应级别建议：最高 {roman} 度，{n} 个城镇达到 VI 度及以上。',
       rapidAssessment: '开展快速影响评估（烈度分布图与受影响城镇），共 {n} 个城镇达到 V 度及以上。',
       criticalFacilities: '优先核查以下城镇的学校、医院等关键设施：{towns}。',
-      shelter: '评估临时安置需求：VI 度及以上的 {n} 个城镇约有 {pop} 人居住。',
+      shelter: '评估临时安置需求：VI 度及以上区域约有 {pop} 人居住（{basis}）。',
       searchRescue: '为 VIII 度及以上城镇准备搜救力量：{towns}。',
       aftershocks: '关注余震：已知活动断层 {fault} 距震中 {d} km。',
       publicInfo: '向公众说明余震情况和返回建筑物的安全注意事项。',
@@ -813,12 +815,15 @@ export default {
     conditions: {
       responseLevel: '最高预测烈度达到 VI 度及以上时',
       criticalFacilities: '有城镇达到 VII 度时',
-      shelter: 'VI 度及以上城镇人口超过 10000 时',
+      shelter: 'VI 度及以上区域人口超过 10000 时',
       searchRescue: '有城镇达到 VIII 度时',
       aftershocks: '震中 20 km 内有已知活动断层时',
       compareObs: '最高预测烈度达到 VI 度及以上时',
       lifelines: '有城镇达到 VII 度时'
-    }
+    },
+    popNoteGhs: '人口口径：GHS-POP R2023A 2020 年人口格网（5 km），按格子中心的预测烈度归类。',
+    basisGhs: 'GHS-POP 2020 人口格网；涉及 {n} 个城镇',
+    basisTowns: '{n} 个城镇的人口之和'
   },
   sources: {
     nav: '数据来源',
@@ -840,7 +845,8 @@ export default {
       allen: '情景的预测烈度（MMI）',
       shakemap: '烈度配色与震感描述',
       esri: '底图',
-      felt: '模型 vs 实测（诺尔恰 2016）'
+      felt: '模型 vs 实测（诺尔恰 2016）',
+      ghspop: '各烈度区人口（5 km 格网）'
     },
     licence: {
       qafi: 'CC BY-SA 4.0（处理后的数据按相同许可共享）',
@@ -848,13 +854,13 @@ export default {
       shakemap: '配色约定',
       esri: 'Esri 使用条款'
     },
-    processing: '许可已按各提供方自己的元数据核实：EMSC 使用条款、EFSM20 的 DataCite 记录、NOAFaults 的 Zenodo 记录、GeoNames 下载说明。IPE 系数已与 OpenQuake 引擎的实现及其测试数据表交叉核对。',
+    processing: '许可已按各提供方自己的元数据核实：EMSC 使用条款、EFSM20 和 GHS-POP 的 DataCite 记录、NOAFaults 的 Zenodo 记录、GeoNames 下载说明、JRC 版权声明。IPE 系数已与 OpenQuake 引擎的实现及其测试数据表交叉核对。',
     methodsTitle: '方法',
     methods: {
       ipe: '烈度：Allen, Wald & Worden (2012) 活动地壳区烈度预测方程，适用于 Mw 5.0–7.9、距离 300 km 以内。超出范围时不计算。',
       distance: '距离：真实地震使用震源距（R_hyp）；断层情景的破裂距（R_rup）用到断层迹线的距离结合深度近似。',
       grid: '烈度分区：震中 300 km 内 2.5 km 网格，在 Web Worker 中按 MMI 分级生成等值面。',
-      exposure: '暴露：300 km 内每个 GeoNames 城镇计算预测烈度 ±1σ，按烈度分级汇总城镇数和人口。',
+      exposure: '暴露：300 km 内每个 GeoNames 城镇计算预测烈度 ±1σ；各烈度区人口取自 GHS-POP 2020 人口格网，由 1 km 汇总为 5 km 格子，每个格子按中心点的预测烈度归类。',
       checklist: '清单：独立数据文件中的规则把烈度和受影响城镇转换为四个时段的通用示例行动。',
       activity: '断层活动性：每条 EFSM20 断层迹线 10、20 或 30 km 内的 EMSC 地震次数（M ≥ 4.5，1998 年以来）。'
     },
@@ -862,7 +868,7 @@ export default {
     limits: {
       catalogue: '欧洲目录只包含 1998 年以来的中强地震（M ≥ 4.5）；断层附近的地震不一定发生在该断层上。',
       traces: '断层迹线为区域尺度制图；EFSM20 显示的是模型断层面的上边缘。',
-      exposure: '人口为 GeoNames 城镇人口之和（人口 1000 以上的城镇或行政中心），不是人口格网；GeoNames 有时只给出镇中心的人口。',
+      exposure: '人口为 5 km 分辨率的 GHS-POP 2020 格网，每个格子按中心点只归入一个烈度区，烈度区边界附近的合计是近似值。格网加载失败时改用 GeoNames 城镇人口之和，并注明口径。',
       checklist: '清单措辞为通用示例，不是任何主管部门的官方应急预案。'
     }
   },

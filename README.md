@@ -89,16 +89,20 @@ composited); the PDF is written with jsPDF (loaded on demand). All settings are 
 ## Data
 
 Four European case studies plus a Europe-wide overview. All layers are open data,
-fetched and processed by two scripts (raw files go to `data-raw/`, which is not committed):
+fetched and processed by scripts (raw files go to `data-raw/`, which is not committed):
 
 ```bash
-python scripts/fetch_data.py   # download raw data
-python scripts/build_data.py   # clip to study areas, write public/data/*.geojson
+python scripts/fetch_data.py     # download raw data (GHS-POP is ~322 MB)
+python scripts/build_data.py     # clip to study areas, write public/data/*.geojson
+python scripts/build_towns.py    # GeoNames towns -> public/data/towns.json
+python scripts/build_ghspop.py   # GHS-POP 1 km -> 5 km tiles in public/data/ghspop/
+python scripts/build_felt.py     # EMSC felt reports -> public/data/felt_norcia.json
 ```
 
 | Data | Used for | Licence | Attribution / citation |
 |---|---|---|---|
 | [EMSC](https://www.seismicportal.eu/fdsn-wsevent.html) earthquake catalogue (FDSN event service) | Earthquake points, real-earthquake scenarios, fault activity | CC BY 4.0 ([terms](https://seismicportal.eu/terms.html)) | Credit: EMSC-CSEM, https://www.emsc-csem.org |
+| [GHS-POP R2023A](https://doi.org/10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE), 2020, 1 km | Population per intensity class (aggregated to 5 km) | CC BY 4.0 (JRC copyright notice) | Schiavina M., Freire S., MacManus K. (2023), European Commission JRC; changes: clipped, aggregated to 5 km |
 | [EMSC felt reports](https://www.seismicportal.eu/testimonies-ws/) (Norcia 2016) | Model vs observed | CC BY 4.0 ([terms](https://seismicportal.eu/terms.html)) | Credit: EMSC-CSEM; correction after Steed (2024), doi:10.5281/zenodo.12570295 |
 | [EFSM20](https://doi.org/10.13127/efsm20), European Fault-Source Model 2020 | Faults (Europe, Vienna Basin, Central Italy), scenario magnitude and depth | CC BY 4.0 | Basili R. et al. (2022), INGV, doi:10.13127/efsm20 |
 | [QAFI v4](https://info.igme.es/QAFI) | Quaternary faults, Murcia / Lorca | CC BY-SA 4.0 (processed data shared under the same licence) | IGME (2022). QAFI: Quaternary Active Faults Database of Iberia |

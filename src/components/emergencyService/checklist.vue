@@ -31,7 +31,7 @@
             <dt>{{ $t('scenario.epicentre') }}</dt><dd>{{ scenario.lat.toFixed(3) }}, {{ scenario.lon.toFixed(3) }}<span v-if="refText"> · {{ refText }}</span></dd>
             <dt>{{ $t('scenario.model') }}</dt><dd>{{ modelText }}</dd>
           </dl>
-          <p class="muted small">{{ $t('checklist.popNote') }}</p>
+          <p class="muted small">{{ exposure.popBasis === 'ghs' ? $t('checklist.popNoteGhs') : $t('checklist.popNote') }}</p>
         </div>
         <div class="minimap">
           <ScenarioMap :scenario="scenario" :bands="bands" :towns="exposure.towns" :legend="false" :town-labels="8"></ScenarioMap>
@@ -65,7 +65,7 @@
 import ScenarioMap from '@/components/ScenarioMap.vue'
 import { loadAnalysisDataCached, siteReport } from '@/utils/faultAnalysis'
 import { MMI_CLASSES, inRange, toRoman } from '@/utils/ipe'
-import { resolveScenario, fmtMw, loadTowns, computeExposure, atLeast, nearestTown, timeZoneOf, formatTimes, parseUtc, modelOf } from '@/utils/scenario'
+import { resolveScenario, fmtMw, loadTowns, computeExposure, atLeast, nearestTown, timeZoneOf, formatTimes, parseUtc, modelOf, loadPopCells } from '@/utils/scenario'
 import { computeIntensity } from '@/utils/intensityClient'
 import { buildChecklist, SHELTER_POP_THRESHOLD } from '@/data/checklistRules'
 import { checklistMarkdown, offsetText } from '@/utils/checklistExport'
@@ -137,11 +137,11 @@ export default {
         if (!this.origin) throw new Error(this.$t('checklist.needTime'))
         const near = nearestTown(s, towns.rows)
         this.tz = near ? timeZoneOf(near.cc) : 'UTC'
-        const r = await computeIntensity(s)
+        const [r, cells] = await Promise.all([computeIntensity(s), loadPopCells(base, s)])
         this.scenario = s
         this.bands = r.bands
         this.maxMMI = r.maxMMI
-        this.exposure = computeExposure(s, towns.rows)
+        this.exposure = computeExposure(s, towns.rows, cells)
         // 震中 20 km 内的已知活动断层（用于余震提示）
         this.nearFaults = siteReport(ad, s.lon, s.lat, { faultRadiusKm: 20 }).nearby.map(x => ({
           label: x.fault.label, distKm: x.distKm, code: x.fault.db === 'EFSM20' ? x.fault.props.code : null
@@ -166,6 +166,8 @@ export default {
         nearFaults: this.nearFaults,
         popThreshold: SHELTER_POP_THRESHOLD,
         fmtPop: p => this.fmtPop(p),
+        // 人口口径说明（用于“临时安置”一条）
+        popBasisText: g => g.basis === 'ghs' ? this.$t('checklist.basisGhs', { n: g.count }) : this.$t('checklist.basisTowns', { n: g.count }),
         townList: (list, n) => {
           const names = list.slice(0, n).map(t => `${t.name} (${t.roman})`).join(', ')
           return list.length > n ? names + ' ' + this.$t('checklist.andMore', { n: list.length - n }) : names
