@@ -296,10 +296,6 @@ export default {
     reportFile: 'seismic-risk-assessment-report.pdf'
   },
   damage: {
-    batch: {
-      lonShort: 'Longitude',
-      latShort: 'Latitude'
-    },
     menu: {
       results: 'Results',
       batch: 'Batch computation',
@@ -341,6 +337,8 @@ export default {
       delete: 'Delete record'
     },
     batch: {
+      lonShort: 'Longitude',
+      latShort: 'Latitude',
       title: 'Batch loss pre-assessment',
       catalog: 'Earthquake catalogue',
       lon: 'Epicentre lon.',

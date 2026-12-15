@@ -296,10 +296,6 @@ export default {
     reportFile: '地震风险调查评估报告.pdf'
   },
   damage: {
-    batch: {
-      lonShort: '震中经度',
-      latShort: '震中纬度'
-    },
     menu: {
       results: '评估成果',
       batch: '批量计算',
@@ -341,6 +337,8 @@ export default {
       delete: '删除记录'
     },
     batch: {
+      lonShort: '震中经度',
+      latShort: '震中纬度',
       title: '地震灾害损失预评估批量计算',
       catalog: '地震目录',
       lon: '震中经度',

@@ -296,10 +296,6 @@ export default {
     reportFile: 'erdbebenrisiko-bericht.pdf'
   },
   damage: {
-    batch: {
-      lonShort: 'Länge',
-      latShort: 'Breite'
-    },
     menu: {
       results: 'Ergebnisse',
       batch: 'Stapelberechnung',
@@ -341,6 +337,8 @@ export default {
       delete: 'Eintrag löschen'
     },
     batch: {
+      lonShort: 'Länge',
+      latShort: 'Breite',
       title: 'Stapelberechnung Schadensprognose',
       catalog: 'Erdbebenkatalog',
       lon: 'Epizentrum Länge',
