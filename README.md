@@ -11,6 +11,10 @@ system; what changed for the demo is the data and services:
 On top of the original modules, the demo adds one analysis that neither data source offers on
 its own: it overlays the fault database with the earthquake catalogue.
 
+## User guide (`/guide`)
+
+An end-user guide in English, German and Chinese: what each module does, which data is used, how to enter a real earthquake (catalogue, manual input; no upload or real-time feed yet) and how to read the results. Content lives in `src/data/guide.js`; the page prints cleanly to PDF.
+
 ## Analysis: site check & fault activity
 
 - **Site check** (`/siteCheck`) – search an address (OpenStreetMap Nominatim), type `lat, lon`

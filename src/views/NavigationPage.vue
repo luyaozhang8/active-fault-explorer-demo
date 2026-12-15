@@ -55,6 +55,7 @@
       <el-divider direction="vertical"></el-divider>
       <span>{{ $t('home.footer.origin') }}</span>
       <el-divider direction="vertical"></el-divider>
+      <span class="footer-link" @click="$router.push('/guide')">{{ $t('guide.nav') }}</span>
       <span class="footer-link" @click="$router.push('/dataSources')">{{ $t('sources.nav') }}</span>
     </div>
   </div>

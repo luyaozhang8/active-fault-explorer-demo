@@ -11,6 +11,7 @@
       <div class="menu" :class="{ active: active === 'scenario' }" @click="goScenario">{{ $t('site.tabs.scenario') }}</div>
       <div class="menu" @click="goMap">{{ $t('site.tabs.map') }}</div>
       <div class="menu" :class="{ active: active === 'sources' }" @click="go('/dataSources')">{{ $t('sources.nav') }}</div>
+      <div class="menu" :class="{ active: active === 'guide' }" @click="go('/guide')">{{ $t('guide.nav') }}</div>
       <div class="menu" @click="go('/')"><i class="el-icon-s-home"></i>{{ $t('header.home') }}</div>
       <LangSwitch class="lang"></LangSwitch>
     </nav>

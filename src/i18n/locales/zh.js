@@ -823,7 +823,8 @@ export default {
     },
     popNoteGhs: '人口口径：GHS-POP R2023A 2020 年人口格网（5 km），按格子中心的预测烈度归类。',
     basisGhs: 'GHS-POP 2020 人口格网；涉及 {n} 个城镇',
-    basisTowns: '{n} 个城镇的人口之和'
+    basisTowns: '{n} 个城镇的人口之和',
+    toScenario: '在情景页打开'
   },
   sources: {
     nav: '数据来源',
@@ -894,5 +895,8 @@ export default {
     c4: '偏差还随方位变化：东北和东侧（亚得里亚海一侧）约 −0.1 至 +0.2，西侧和西北侧约 −0.9。可能的原因包括震源方向性、区域衰减和场地条件（仅凭这些数据无法区分），以及烈度尺度不同和有感报告的经验校正。',
     method: '方法（EMSC Felt Report Correction Procedure，Steed 2024）：共 {total} 条报告，没有 11、12 级；距离与模型一致使用震源距；按 0.1 个对数单位分段，每段至少 {min} 条报告；校正（I ≥ 2.5 时 1.3·I − 0.75）作用于分段平均值。灰色点为逐条校正的报告，仅供参考。图中显示 300 km 内的 {inside} 条报告，另有 {beyond} 条超出模型适用范围。',
     credit: '有感报告：EMSC-CSEM，CC BY 4.0，https://www.seismicportal.eu。本页不发布报告者位置，只使用距离。'
+  },
+  guide: {
+    nav: '使用说明'
   }
 }

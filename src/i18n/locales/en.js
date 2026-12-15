@@ -823,7 +823,8 @@ export default {
     },
     popNoteGhs: 'Population: GHS-POP R2023A 2020 grid (5 km), cells classified by predicted intensity at the cell centre.',
     basisGhs: 'GHS-POP 2020 grid; {n} towns',
-    basisTowns: 'sum of {n} town populations'
+    basisTowns: 'sum of {n} town populations',
+    toScenario: 'Open in scenario page'
   },
   sources: {
     nav: 'Data sources',
@@ -894,5 +895,8 @@ export default {
     c4: 'The differences also vary with direction: about −0.1 to +0.2 towards the north-east and east (Adriatic side), about −0.9 towards the west and north-west. Possible reasons are source directivity, regional attenuation and site conditions, which these data alone cannot separate, as well as the different intensity scales and the empirical correction of the felt reports.',
     method: 'Method (EMSC Felt Report Correction Procedure, Steed 2024): {total} reports, none at intensity 11 or 12; hypocentral distance as in the model; log-distance bins of 0.1 decades with at least {min} reports; the correction (I ≥ 2.5: 1.3·I − 0.75) is applied to the bin averages. Grey points are individually corrected reports (indicative only). {inside} reports within 300 km are shown; {beyond} further away are outside the model\'s range.',
     credit: 'Felt reports: EMSC-CSEM, CC BY 4.0, https://www.seismicportal.eu. Reporter locations are not published here; only distances are used.'
+  },
+  guide: {
+    nav: 'User guide'
   }
 }

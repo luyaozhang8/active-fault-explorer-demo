@@ -4,6 +4,7 @@
     <div class="ck-bar no-print">
       <span class="back" @click="backToForm"><i class="el-icon-arrow-left"></i> {{ $t('checklist.backToForm') }}</span>
       <span class="spacer"></span>
+      <el-button size="small" icon="el-icon-map-location" :disabled="!groups" @click="toScenario">{{ $t('checklist.toScenario') }}</el-button>
       <el-button size="small" icon="el-icon-download" :disabled="!groups" @click="exportMarkdown">{{ $t('checklist.exportMd') }}</el-button>
       <el-button size="small" icon="el-icon-printer" :disabled="!groups" @click="print">{{ $t('checklist.print') }}</el-button>
     </div>
@@ -205,6 +206,11 @@ export default {
     },
     print() {
       window.print()
+    },
+    // 在情景页打开同一地震（手动输入的真实地震也可以继续查看烈度分区、制作成果图）
+    toScenario() {
+      const { model, ref, ...rest } = this.$route.query // eslint-disable-line no-unused-vars
+      this.$router.push({ path: '/scenario', query: rest })
     },
     backToForm() {
       const { t, model, ref, ...rest } = this.$route.query // eslint-disable-line no-unused-vars

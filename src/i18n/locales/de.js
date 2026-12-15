@@ -823,7 +823,8 @@ export default {
     },
     popNoteGhs: 'Bevölkerung: GHS-POP R2023A, Raster 2020 (5 km); Zellen nach der vorhergesagten Intensität im Zellmittelpunkt eingeordnet.',
     basisGhs: 'GHS-POP-Raster 2020; {n} Orte',
-    basisTowns: 'Summe der Einwohner von {n} Orten'
+    basisTowns: 'Summe der Einwohner von {n} Orten',
+    toScenario: 'Im Szenario öffnen'
   },
   sources: {
     nav: 'Datenquellen',
@@ -894,5 +895,8 @@ export default {
     c4: 'Die Abweichungen hängen auch von der Richtung ab: etwa −0,1 bis +0,2 nach Nordosten und Osten (Adriaseite), etwa −0,9 nach Westen und Nordwesten. Mögliche Gründe sind Richtwirkung der Quelle, regionale Dämpfung und Standorteffekte, die sich mit diesen Daten allein nicht trennen lassen, sowie die unterschiedlichen Intensitätsskalen und die empirische Korrektur der Meldungen.',
     method: 'Methode (EMSC Felt Report Correction Procedure, Steed 2024): {total} Meldungen, keine mit Intensität 11 oder 12; Hypozentralentfernung wie im Modell; logarithmische Entfernungsklassen von 0,1 Dekaden mit mindestens {min} Meldungen; die Korrektur (I ≥ 2,5: 1,3·I − 0,75) wird auf die Klassenmittel angewandt. Graue Punkte sind einzeln korrigierte Meldungen (nur zur Orientierung). Gezeigt werden {inside} Meldungen innerhalb von 300 km; {beyond} weiter entfernte liegen außerhalb des Gültigkeitsbereichs.',
     credit: 'Fühlbarkeitsmeldungen: EMSC-CSEM, CC BY 4.0, https://www.seismicportal.eu. Standorte der Meldenden werden hier nicht veröffentlicht; verwendet werden nur Entfernungen.'
+  },
+  guide: {
+    nav: 'Handbuch'
   }
 }

@@ -3,6 +3,7 @@ import VueRouter from 'vue-router'
 import NavigationPage from '../views/NavigationPage.vue'
 import SiteCheck from '../views/SiteCheck.vue'
 import DataSources from '../views/DataSources.vue'
+import Guide from '../views/Guide.vue'
 import Scenario from '../views/Scenario.vue'
 import ProjectBrowse from '../components/HazardAssessment/ProjectBrowse.vue'
 import ThematicBrowse from '../components/HazardAssessment/ThematicBrowse.vue'
@@ -44,6 +45,12 @@ const routes = [
       path: '/siteCheck',
       name: 'SiteCheck',
       component: SiteCheck
+    },
+    {
+      // 使用说明（三种语言，可打印为 PDF）
+      path: '/guide',
+      name: 'Guide',
+      component: Guide
     },
     {
       // 数据来源、方法与局限性
