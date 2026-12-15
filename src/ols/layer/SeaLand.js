@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import VectorLayer from "ol/layer/Vector";
 import VectorSource from "ol/source/Vector";
 import GeoJSON from "ol/format/GeoJSON";
@@ -282,7 +283,7 @@ var getTemplate = (layerType, img) => {
   if (layerType.startsWith('MaterialPolygonLayer')) {
     template.buttons = [
       {
-        name: "图件",
+        name: i18n.t('output.mapsShort'),
         icon: require('../icon/search_b.png'),
         condition:
           "(f) => { if (f.get('images')) { return f.get('images').filter((item) => { return item.endsWith('tif') }).length > 0? true: false } else { return false } }"

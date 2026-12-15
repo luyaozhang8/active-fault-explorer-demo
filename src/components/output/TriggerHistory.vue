@@ -3,25 +3,25 @@
         <div class="left">
             <div class="top" @click=getBack()>
                 <i class="el-icon-arrow-left"></i>
-                <span>返回</span>
+                <span>{{ $t('damage.history.back') }}</span>
             </div>
             <div class="main">
                 <div class="main-top">
-                    <span>地震信息与应急产出触发记录</span>
+                    <span>{{ $t('output.historyTitle') }}</span>
                 </div>
                 <div class="main-search">
                     <div class="search-group">
                         <i></i>
-                        <el-input placeholder="输入地震名称查询"></el-input>
+                        <el-input :placeholder="$t('output.searchName')"></el-input>
                         <el-divider direction="vertical"></el-divider>
-                        <el-button type="text">搜索</el-button>
+                        <el-button type="text">{{ $t('common.search') }}</el-button>
                     </div>
                     <div>
                         <el-select v-model="earthquake">
                             <el-option
                               v-for="item in earthquake_options"
                               :key="item.value"
-                              :label="item.label"
+                              :label="$t(item.label)"
                               :value="item.value"
                             ></el-option>
                         </el-select>
@@ -30,17 +30,17 @@
                         <el-date-picker
                         v-model="time"
                         type="daterange"
-                        range-separator="至"
+                        :range-separator="$t('search.to')"
                         unlink-panels
-                        start-placeholder="开始日期"
-                        end-placeholder="结束日期"
+                        :start-placeholder="$t('search.startDate')"
+                        :end-placeholder="$t('search.endDate')"
                         :picker-options="pickerOptions"
                         ></el-date-picker>
                     </div>
                 </div>
             </div>
             <div class="tips">
-                <span>·共触发过4次地震应急产出</span>
+                <span>· {{ $t('output.historyTotal', { n: 4 }) }}</span>
             </div>
             <div class="main-body">
                 <div :class="num == 1 ? 'info-card card-active' : 'info-card'" @click="changeCard(1)">
@@ -48,12 +48,12 @@
                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                     </div>
                     <div class="card-right">
-                        <span style="font-size: 18px;font-weight: 600">新疆克孜勒苏州乌恰县3.8级测试地震</span>
+                        <span style="font-size: 18px;font-weight: 600">{{ $t('output.sampleName') }}</span>
                         <div>
-                            <span style="font-size: 14px">发震时刻：2024-1-23 02:09:34</span>
-                            <span style="font-size: 14px;font-weight: 400;margin-left: 40px">震源深度：10km</span>
+                            <span style="font-size: 14px">{{ $t('emergency.timeColon') }} 2024-01-23 02:09:34</span>
+                            <span style="font-size: 14px;font-weight: 400;margin-left: 40px">{{ $t('emergency.depthColon') }} 10</span>
                         </div>
-                        <span style="font-size: 14px;font-weight: 400">触发状态：触发成功</span>
+                        <span style="font-size: 14px;font-weight: 400">{{ $t('output.statusColon') }} {{ $t('output.success') }}</span>
                     </div>
                 </div>
                 <div :class="num == 2 ? 'info-card card-active' : 'info-card'" @click="changeCard(2)">
@@ -61,12 +61,12 @@
                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                     </div>
                     <div class="card-right">
-                        <span style="font-size: 18px;font-weight: 600">新疆克孜勒苏州乌恰县3.8级测试地震</span>
+                        <span style="font-size: 18px;font-weight: 600">{{ $t('output.sampleName') }}</span>
                         <div>
-                            <span style="font-size: 14px">发震时刻：2024-1-23 02:09:34</span>
-                            <span style="font-size: 14px;font-weight: 400;margin-left: 40px">震源深度：10km</span>
+                            <span style="font-size: 14px">{{ $t('emergency.timeColon') }} 2024-01-23 02:09:34</span>
+                            <span style="font-size: 14px;font-weight: 400;margin-left: 40px">{{ $t('emergency.depthColon') }} 10</span>
                         </div>
-                        <span style="font-size: 14px;font-weight: 400">触发状态：触发成功</span>
+                        <span style="font-size: 14px;font-weight: 400">{{ $t('output.statusColon') }} {{ $t('output.success') }}</span>
                     </div>
                 </div>
                 <div :class="num == 3 ? 'info-card card-active' : 'info-card'" @click="changeCard(3)">
@@ -74,12 +74,12 @@
                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                     </div>
                     <div class="card-right">
-                        <span style="font-size: 18px;font-weight: 600">新疆克孜勒苏州乌恰县3.8级测试地震</span>
+                        <span style="font-size: 18px;font-weight: 600">{{ $t('output.sampleName') }}</span>
                         <div>
-                            <span style="font-size: 14px">发震时刻：2024-1-23 02:09:34</span>
-                            <span style="font-size: 14px;font-weight: 400;margin-left: 40px">震源深度：10km</span>
+                            <span style="font-size: 14px">{{ $t('emergency.timeColon') }} 2024-01-23 02:09:34</span>
+                            <span style="font-size: 14px;font-weight: 400;margin-left: 40px">{{ $t('emergency.depthColon') }} 10</span>
                         </div>
-                        <span style="font-size: 14px;font-weight: 400">触发状态：触发成功</span>
+                        <span style="font-size: 14px;font-weight: 400">{{ $t('output.statusColon') }} {{ $t('output.success') }}</span>
                     </div>
                 </div>
             </div>
@@ -104,13 +104,13 @@ export default{
             num: 1,
             earthquake_options: [{
                 value: '选项1',
-                label: '全部地震'
+                label: 'output.filter.all'
                 },{
                 value: '选项2',
-                label: '测试地震'
+                label: 'output.filter.test'
                 },{
                 value: '选项3',
-                label: '正式地震'
+                label: 'output.filter.real'
                 }
             ],
             earthquake: '',

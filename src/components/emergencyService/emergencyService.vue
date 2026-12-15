@@ -3,56 +3,56 @@
     <div class="downlodeBox">
       <span>
         <img src="@/assets/img/通用清单下载.png" alt="">
-        通用清单下载
+        {{ $t('emergency.downloadGeneric') }}
       </span>
       <span @click="gomergencyhistory()">
         <img src="@/assets/img/计算记录.png" alt="">
-        历史记录
+        {{ $t('emergency.history') }}
       </span>
     </div>
     <div class="formBox">
-      <h1>震后12小时应急服务响应清单</h1>
+      <h1>{{ $t('emergency.title') }}</h1>
       <el-form style="width: 860px; margin: 0 auto;" ref="form" :model="form" label-width="80px">
         <el-row :gutter="20">
           <el-col :span="12">
-            <label>地震名称</label>
-            <el-input v-model="form.name" placeholder="请输入地震名称"></el-input>
+            <label>{{ $t('emergency.name') }}</label>
+            <el-input v-model="form.name" :placeholder="$t('emergency.enterName')"></el-input>
           </el-col>
           <el-col :span="12">
-            <label>地震类型</label>
-            <el-select style="width: 100%;" v-model="form.region" placeholder="请选择地震类型">
-              <el-option label="区域一" value="shanghai"></el-option>
-              <el-option label="区域二" value="beijing"></el-option>
+            <label>{{ $t('emergency.type') }}</label>
+            <el-select style="width: 100%;" v-model="form.region" :placeholder="$t('emergency.selectType')">
+              <el-option :label="$t('charting.region1')" value="shanghai"></el-option>
+              <el-option :label="$t('charting.region2')" value="beijing"></el-option>
             </el-select>
           </el-col>
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
-            <label>震中经度(°)</label>
-            <el-input v-model="form.name" placeholder="请输入经度, 如: 0.00">
+            <label>{{ $t('emergency.lon') }}</label>
+            <el-input v-model="form.name" :placeholder="$t('emergency.enterLon')">
               <img style="margin-top: 50%;" slot="prefix" src="@/assets/img/经度.png" alt="">
             </el-input>
           </el-col>
           <el-col :span="12">
-            <label>震中纬度(°)</label>
-            <el-input v-model="form.name" placeholder="请输入纬度, 如: 0.00">
+            <label>{{ $t('emergency.lat') }}</label>
+            <el-input v-model="form.name" :placeholder="$t('emergency.enterLat')">
               <img style="margin-top: 50%;" slot="prefix" src="@/assets/img/纬度.png" alt="">
             </el-input>
           </el-col>
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
-            <label>震级（M）</label>
-            <el-input v-model="form.name" placeholder="请输入地震震级"></el-input>
+            <label>{{ $t('emergency.mag') }}</label>
+            <el-input v-model="form.name" :placeholder="$t('damage.picker.enterMag')"></el-input>
           </el-col>
           <el-col :span="12">
-            <label>震源深度(千米)</label>
-            <el-input v-model="form.name" placeholder="请输入震源深度"></el-input>
+            <label>{{ $t('emergency.depth') }}</label>
+            <el-input v-model="form.name" :placeholder="$t('damage.picker.enterDepth')"></el-input>
           </el-col>
         </el-row>
         <el-row :gutter="20">
           <el-col :span="12">
-            <label>发震时刻(UTC+8)</label>
+            <label>{{ $t('emergency.time') }}</label>
             <el-date-picker
               v-model="form.startTime"
               :picker-options="pickerOptions"
@@ -60,26 +60,26 @@
               format="yyyy-MM-dd HH:mm"
               value-format="timestamp"
               type="datetime"
-              placeholder="请选择发震时刻"
+              :placeholder="$t('emergency.selectTime')"
             />
             <span style="color: #F87A35;font-size: 14px;">
               <i class="el-icon-warning-outline"></i>
-              仅可设定的当前时间之前的时间作为发震时刻
+              {{ $t('emergency.timeHint') }}
             </span>
           </el-col>
           <el-col :span="12">
-            <label>参考位置</label>
-            <el-input v-model="form.name" placeholder="请输入参考位置"></el-input>
+            <label>{{ $t('emergency.refLocation') }}</label>
+            <el-input v-model="form.name" :placeholder="$t('emergency.enterRefLocation')"></el-input>
           </el-col>
         </el-row>
-        <label>计算模型</label>
-        <p style="margin: 10px 0; font-size: 16px;" >地震烈度衰减关系模型</p>
-        <el-select style="width: 100%;" v-model="form.region" placeholder="选择地震烈度衰减关系模型">
-          <el-option label="区域一" value="shanghai"></el-option>
-          <el-option label="区域二" value="beijing"></el-option>
+        <label>{{ $t('damage.batch.model') }}</label>
+        <p style="margin: 10px 0; font-size: 16px;" >{{ $t('damage.batch.attenuation') }}</p>
+        <el-select style="width: 100%;" v-model="form.region" :placeholder="$t('damage.batch.selectAttenuation')">
+          <el-option :label="$t('charting.region1')" value="shanghai"></el-option>
+          <el-option :label="$t('charting.region2')" value="beijing"></el-option>
         </el-select>
       </el-form>
-      <el-button class="disabledbtn" :disabled="whetherDisabled" :type="btnType">生成行动清单</el-button>
+      <el-button class="disabledbtn" :disabled="whetherDisabled" :type="btnType">{{ $t('emergency.generate') }}</el-button>
     </div>
   </div>
 </template>

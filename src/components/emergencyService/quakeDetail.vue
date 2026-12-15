@@ -3,47 +3,47 @@
     <div class="leftList">
       <div @click="goback" class="goback">
         <i style="margin-right: 5px;" class="el-icon-arrow-left"></i>
-        返回
+        {{ $t('damage.history.back') }}
       </div>
       <div class="main">
         <ul class="cbp_tmtimeline">
           <li>
             <div class="cbp_tmicon-one"></div>
             <div class="cbp_tmlabel">
-              <h3>新疆阿克苏地区乌什县发生7.1级地震</h3>
+              <h3>{{ $t('emergency.sample.detailName') }}</h3>
             </div>
           </li>
           <li>
             <div :class="dutygroup.time1? 'cbp_tmicon-check':'cbp_tmicon'"></div>
             <div class="cbp_tmlabel">
-              <p @click="dutyGroupShow(1)" :class="dutygroup.time1? 'timecoloe':''">30分钟内 
+              <p @click="dutyGroupShow(1)" :class="dutygroup.time1? 'timecoloe':''">{{ $t('emergency.phases.p1') }}
                 <i style="margin-left: 10px; color: #777777;" :class="dutygroup.time1? 'el-icon-caret-top':'el-icon-caret-bottom'"></i>
               </p>
               <transition name="fade">
                 <div v-if="dutygroup.time1" class="duty_group_box">
                   <div class="duty_group">
-                    <p class="duty">1. 启动应急指挥系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">1. {{ $t('emergency.duties.d1') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">2. 发布预警信息和地震自动速报 </p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">2. {{ $t('emergency.duties.d2') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">3. 提供正式速报信息</p>
-                    <p class="group">责任组：监测预报组、新闻宣传组</p>
+                    <p class="duty">3. {{ $t('emergency.duties.d3') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitorPress') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">4. 报送震情信息</p>
-                    <p class="group">责任组：综合协调组</p>
+                    <p class="duty">4. {{ $t('emergency.duties.d4') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gCoord') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">5. 提出启动省局应急响应级别的建议</p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">5. {{ $t('emergency.duties.d5') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">6. 启动地震灾害损失快速评估系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">6. {{ $t('emergency.duties.d6') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                 </div>
               </transition>
@@ -52,34 +52,34 @@
           <li>
             <div :class="dutygroup.time2? 'cbp_tmicon-check':'cbp_tmicon'"></div>
             <div class="cbp_tmlabel">
-              <p @click="dutyGroupShow(2)" :class="dutygroup.time2? 'timecoloe':''">30分钟 - 1小时
+              <p @click="dutyGroupShow(2)" :class="dutygroup.time2? 'timecoloe':''">{{ $t('emergency.phases.p2') }}
                 <i style="margin-left: 10px; color: #777777;" :class="dutygroup.time2? 'el-icon-caret-top':'el-icon-caret-bottom'"></i>
               </p>
               <transition name="fade">
                 <div v-if="dutygroup.time2" class="duty_group_box">
                   <div class="duty_group">
-                    <p class="duty">1. 启动应急指挥系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">1. {{ $t('emergency.duties.d1') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">2. 发布预警信息和地震自动速报 </p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">2. {{ $t('emergency.duties.d2') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">3. 提供正式速报信息</p>
-                    <p class="group">责任组：监测预报组、新闻宣传组</p>
+                    <p class="duty">3. {{ $t('emergency.duties.d3') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitorPress') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">4. 报送震情信息</p>
-                    <p class="group">责任组：综合协调组</p>
+                    <p class="duty">4. {{ $t('emergency.duties.d4') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gCoord') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">5. 提出启动省局应急响应级别的建议</p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">5. {{ $t('emergency.duties.d5') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">6. 启动地震灾害损失快速评估系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">6. {{ $t('emergency.duties.d6') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                 </div>
               </transition>
@@ -88,34 +88,34 @@
           <li>
             <div :class="dutygroup.time3? 'cbp_tmicon-check':'cbp_tmicon'"></div>
             <div class="cbp_tmlabel">
-              <p @click="dutyGroupShow(3)" :class="dutygroup.time3? 'timecoloe':''">1小时 - 2小时 
+              <p @click="dutyGroupShow(3)" :class="dutygroup.time3? 'timecoloe':''">{{ $t('emergency.phases.p3') }}
                 <i style="margin-left: 10px; color: #777777;" :class="dutygroup.time3? 'el-icon-caret-top':'el-icon-caret-bottom'"></i>
               </p>
               <transition name="fade">
                 <div v-if="dutygroup.time3" class="duty_group_box">
                   <div class="duty_group">
-                    <p class="duty">1. 启动应急指挥系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">1. {{ $t('emergency.duties.d1') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">2. 发布预警信息和地震自动速报 </p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">2. {{ $t('emergency.duties.d2') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">3. 提供正式速报信息</p>
-                    <p class="group">责任组：监测预报组、新闻宣传组</p>
+                    <p class="duty">3. {{ $t('emergency.duties.d3') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitorPress') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">4. 报送震情信息</p>
-                    <p class="group">责任组：综合协调组</p>
+                    <p class="duty">4. {{ $t('emergency.duties.d4') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gCoord') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">5. 提出启动省局应急响应级别的建议</p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">5. {{ $t('emergency.duties.d5') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">6. 启动地震灾害损失快速评估系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">6. {{ $t('emergency.duties.d6') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                 </div>
               </transition>
@@ -124,34 +124,34 @@
           <li>
             <div :class="dutygroup.time4? 'cbp_tmicon-check':'cbp_tmicon'"></div>
             <div class="cbp_tmlabel">
-              <p @click="dutyGroupShow(4)" :class="dutygroup.time4? 'timecoloe':''">2小时 - 4小时 
+              <p @click="dutyGroupShow(4)" :class="dutygroup.time4? 'timecoloe':''">{{ $t('emergency.phases.p4') }}
                 <i style="margin-left: 10px; color: #777777;" :class="dutygroup.time4? 'el-icon-caret-top':'el-icon-caret-bottom'"></i>
               </p>
               <transition name="fade">
                 <div v-if="dutygroup.time4" class="duty_group_box">
                   <div class="duty_group">
-                    <p class="duty">1. 启动应急指挥系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">1. {{ $t('emergency.duties.d1') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">2. 发布预警信息和地震自动速报 </p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">2. {{ $t('emergency.duties.d2') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">3. 提供正式速报信息</p>
-                    <p class="group">责任组：监测预报组、新闻宣传组</p>
+                    <p class="duty">3. {{ $t('emergency.duties.d3') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitorPress') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">4. 报送震情信息</p>
-                    <p class="group">责任组：综合协调组</p>
+                    <p class="duty">4. {{ $t('emergency.duties.d4') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gCoord') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">5. 提出启动省局应急响应级别的建议</p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">5. {{ $t('emergency.duties.d5') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">6. 启动地震灾害损失快速评估系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">6. {{ $t('emergency.duties.d6') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                 </div>
               </transition>
@@ -160,34 +160,34 @@
           <li>
             <div :class="dutygroup.time5? 'cbp_tmicon-check':'cbp_tmicon'"></div>
             <div class="cbp_tmlabel">
-              <p @click="dutyGroupShow(5)" :class="dutygroup.time5? 'timecoloe':''">4小时 - 8小时 
+              <p @click="dutyGroupShow(5)" :class="dutygroup.time5? 'timecoloe':''">{{ $t('emergency.phases.p5') }}
                 <i style="margin-left: 10px; color: #777777;" :class="dutygroup.time5? 'el-icon-caret-top':'el-icon-caret-bottom'"></i>
               </p>
               <transition name="fade">
                 <div v-if="dutygroup.time5" class="duty_group_box">
                   <div class="duty_group">
-                    <p class="duty">1. 启动应急指挥系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">1. {{ $t('emergency.duties.d1') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">2. 发布预警信息和地震自动速报 </p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">2. {{ $t('emergency.duties.d2') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">3. 提供正式速报信息</p>
-                    <p class="group">责任组：监测预报组、新闻宣传组</p>
+                    <p class="duty">3. {{ $t('emergency.duties.d3') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitorPress') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">4. 报送震情信息</p>
-                    <p class="group">责任组：综合协调组</p>
+                    <p class="duty">4. {{ $t('emergency.duties.d4') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gCoord') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">5. 提出启动省局应急响应级别的建议</p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">5. {{ $t('emergency.duties.d5') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">6. 启动地震灾害损失快速评估系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">6. {{ $t('emergency.duties.d6') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                 </div>
               </transition>
@@ -196,34 +196,34 @@
           <li>
             <div :class="dutygroup.time6? 'cbp_tmicon-check':'cbp_tmicon'"></div>
             <div class="cbp_tmlabel">
-              <p @click="dutyGroupShow(6)" :class="dutygroup.time6? 'timecoloe':''">8小时 - 12小时 
+              <p @click="dutyGroupShow(6)" :class="dutygroup.time6? 'timecoloe':''">{{ $t('emergency.phases.p6') }}
                 <i style="margin-left: 10px; color: #777777;" :class="dutygroup.time6? 'el-icon-caret-top':'el-icon-caret-bottom'"></i>
               </p>
               <transition name="fade">
                 <div v-if="dutygroup.time6" class="duty_group_box">
                   <div class="duty_group">
-                    <p class="duty">1. 启动应急指挥系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">1. {{ $t('emergency.duties.d1') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">2. 发布预警信息和地震自动速报 </p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">2. {{ $t('emergency.duties.d2') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">3. 提供正式速报信息</p>
-                    <p class="group">责任组：监测预报组、新闻宣传组</p>
+                    <p class="duty">3. {{ $t('emergency.duties.d3') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitorPress') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">4. 报送震情信息</p>
-                    <p class="group">责任组：综合协调组</p>
+                    <p class="duty">4. {{ $t('emergency.duties.d4') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gCoord') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">5. 提出启动省局应急响应级别的建议</p>
-                    <p class="group">责任组：监测预报组</p>
+                    <p class="duty">5. {{ $t('emergency.duties.d5') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gMonitor') }}</p>
                   </div>
                   <div class="duty_group">
-                    <p class="duty">6. 启动地震灾害损失快速评估系统</p>
-                    <p class="group">责任组：应急服务组</p>
+                    <p class="duty">6. {{ $t('emergency.duties.d6') }}</p>
+                    <p class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</p>
                   </div>
                 </div>
               </transition>
@@ -235,24 +235,24 @@
     <div class="duty_partition">
       <div class="duty_title">
         <div class="group_text">
-          应急服务响应等级: <span>三级</span>
+          {{ $t('emergency.responseLevelColon') }} <span>{{ $t('emergency.levels.l3s') }}</span>
           <div @click="modifyshow()" class="amend_group">
             <img src="@/assets/img/修改响应等级.png" alt="">
-            修改相应等级
+            {{ $t('emergency.modifyLevel') }}
           </div>
         </div>
-        <div style="display: flex; align-items: center;">离震后时间: <span class="group_time">3分48秒</span></div>
+        <div style="display: flex; align-items: center;">{{ $t('emergency.elapsed') }} <span class="group_time">3:48</span></div>
       </div>
       <el-divider></el-divider>
       <div class="condition_search">
-        <span>震后30分钟内行动清单</span>
+        <span>{{ $t('emergency.actionsWithin30') }}</span>
         <div>
-          <span>责任组筛选:</span>
-          <el-select style="margin-left: 10px; height: 32px; width: 135px;" class="input_div" v-model="value" placeholder="全部">
+          <span>{{ $t('emergency.groupFilter') }}</span>
+          <el-select style="margin-left: 10px; height: 32px; width: 135px;" class="input_div" v-model="value" :placeholder="$t('emergency.all')">
             <el-option
               v-for="item in options"
               :key="item.value"
-              :label="item.label"
+              :label="$t(item.label)"
               :value="item.value">
             </el-option>
           </el-select>
@@ -260,38 +260,38 @@
       </div>
       <div class="duty_list">
         <div v-for="item in [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]" :key="item" class="duty_name">
-          <h2>{{ item }}.  启动应急指挥系统 </h2>
-          <p>收到自动速报后立即启动应急大厅（10 分钟启动，大屏幕显示系统、视频会议系统等软硬件设备），视频联通中国地震局、自治区应急厅、自治区政府值班室、台网中心，视频联通震中所在市州地震部门和中心站。</p>
-          <span>责任组：应急服务组</span>
+          <h2>{{ item }}.  {{ $t('emergency.duties.d1') }}</h2>
+          <p>{{ $t('emergency.duties.d1Text') }}</p>
+          <span>{{ $t('emergency.group') }}: {{ $t('emergency.groups.gService') }}</span>
         </div>
       </div>
       <el-dialog
-      title="修改响应等级"
+      :title="$t('emergency.modifyLevel')"
       :visible.sync="modifyVisible"
       width="545px"
       :append-to-body='true'
       :before-close="handleModify">
-      <label class="modifygroup">应急服务响应等级:</label>
-      <el-select style="width: 100%;margin-top: 20px;" v-model="group" placeholder="请选择项目类型">
+      <label class="modifygroup">{{ $t('emergency.responseLevelColon') }}</label>
+      <el-select style="width: 100%;margin-top: 20px;" v-model="group" :placeholder="$t('emergency.selectLevel')">
         <el-option
           v-for="item in grouplist"
           :key="item.value"
-          :label="item.label"
+          :label="$t(item.label)"
           :value="item.value">
         </el-option>
       </el-select>
-      <p style="font-size: 14px;color: #F87A35;margin-top: 15px; "><i class="el-icon-warning-outline"></i>应急服务响应等级调整后，震后行动清单将同</p>
+      <p style="font-size: 14px;color: #F87A35;margin-top: 15px; "><i class="el-icon-warning-outline"></i>{{ $t('emergency.modifyHint') }}</p>
       <el-divider></el-divider>
       <div class="modifyContent">
-        <p>地震名称： 新疆阿克苏地区乌什县7.1级地震 </p>
-        <p>震中经纬度： 78.63°E，41.26°N </p>
-        <p>地震震级： 7.1级</p>
-        <p>发震时刻：2024年1月23日2时9分</p>
-        <p>震源深度：22千米</p>
+        <p>{{ $t('emergency.nameColon') }} {{ $t('emergency.sample.detailName') }}</p>
+        <p>{{ $t('emergency.epicentreColon') }} 16.63°E, 48.27°N</p>
+        <p>{{ $t('emergency.magColon') }} 6.0</p>
+        <p>{{ $t('emergency.timeColon') }} 2024-01-23 02:09</p>
+        <p>{{ $t('emergency.depthColon') }} 8</p>
       </div>
       <span slot="footer" class="dialog_footer">
-        <el-button style="width: 200px;" @click="modifyVisible = false">取消调整</el-button>
-        <el-button style="width: 200px;" type="primary" @click="modifyVisible = false">确认调整</el-button>
+        <el-button style="width: 200px;" @click="modifyVisible = false">{{ $t('emergency.cancelModify') }}</el-button>
+        <el-button style="width: 200px;" type="primary" @click="modifyVisible = false">{{ $t('emergency.confirmModify') }}</el-button>
       </span>
     </el-dialog>
     </div>
@@ -308,16 +308,16 @@ export default {
       group: '',
       grouplist: [
         {
-          label: '一级',
+          label: 'emergency.levels.l1s',
           value: '1',
         },{
-          label: '二级',
+          label: 'emergency.levels.l2s',
           value: '2',
         },{
-          label: '三级',
+          label: 'emergency.levels.l3s',
           value: '3',
         },{
-          label: '四级',
+          label: 'emergency.levels.l4s',
           value: '4',
         },
       ],

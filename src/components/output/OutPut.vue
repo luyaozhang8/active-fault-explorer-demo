@@ -10,27 +10,27 @@
                 <div style="display: flex;align-items: center;cursor: pointer" @click="jumpTo()">
                     <!-- <i class="el-icon-time"></i> -->
                     <img style="margin-right: 10px" src="@/assets/img/计算记录.png"></img>
-                    <span>触发记录</span>
+                    <span>{{ $t('output.records') }}</span>
                 </div>
             </div>
             <div class="main">
                 <div class="title">
-                    <span>地震信息与应急产出</span>
+                    <span>{{ $t('output.title') }}</span>
                 </div>
                 <div class="main-body">
                     <div class="info">
                         <div class="info-items">
                             <div class="info-item">
-                                <span>地震名称</span>
-                                <el-input v-model="name" placeholder="请输入地震名称"></el-input>
+                                <span>{{ $t('emergency.name') }}</span>
+                                <el-input v-model="name" :placeholder="$t('emergency.enterName')"></el-input>
                             </div>
                             <div class="info-item right">
-                                <span>地震类型</span>
-                                <el-select v-model="type" placeholder="请选择地震类型">
+                                <span>{{ $t('emergency.type') }}</span>
+                                <el-select v-model="type" :placeholder="$t('emergency.selectType')">
                                     <el-option
                                         v-for="item in type_options"
                                         :key="item.value"
-                                        :label="item.label"
+                                        :label="$t(item.label)"
                                         :value="item.value"
                                     >
                                     </el-option>
@@ -39,63 +39,63 @@
                         </div>
                         <div class="info-items">
                             <div class="info-item" style="position: relative">
-                                <span>震中经度(°)</span>
+                                <span>{{ $t('emergency.lon') }}</span>
                                 <img src="@/assets/img/经度.png" style="position: absolute;top: 60%;left: 12px;z-index: 99;"></img>
-                                <el-input class="zz" v-model="longitude" placeholder="请输入经度，如：0.00"></el-input>
+                                <el-input class="zz" v-model="longitude" :placeholder="$t('emergency.enterLon')"></el-input>
                             </div>
                             <div class="info-item right" style="position: relative">
-                                <span>震中纬度(°)</span>
+                                <span>{{ $t('emergency.lat') }}</span>
                                 <img src="@/assets/img/纬度.png" style="position: absolute;top: 60%;left: 12px;z-index: 99;"></img>
-                                <el-input class="zz" v-model="latitude" placeholder="请输入纬度，如：0.00"></el-input>
+                                <el-input class="zz" v-model="latitude" :placeholder="$t('emergency.enterLat')"></el-input>
                             </div>
                         </div>
                         <div class="info-items">
                             <div class="info-item">
-                                <span>震级(M)</span>
-                                <el-input v-model="magnitude" placeholder="请输入地震震级"></el-input>
+                                <span>{{ $t('emergency.mag') }}</span>
+                                <el-input v-model="magnitude" :placeholder="$t('damage.picker.enterMag')"></el-input>
                             </div>
                             <div class="info-item right">
-                                <span>震源深度(千米)</span>
-                                <el-input v-model="depth" placeholder="请输入震源深度"></el-input>
+                                <span>{{ $t('emergency.depth') }}</span>
+                                <el-input v-model="depth" :placeholder="$t('damage.picker.enterDepth')"></el-input>
                             </div>
                         </div>
                         <div style="display: flex">
                             <div class="info-items" style="display:flex;flex-direction: column">
                                 <div class="time"   style="display: flex;flex-direction: column">
-                                    <span style="margin-bottom: 10px">发震时刻(UTC+8)</span>
+                                    <span style="margin-bottom: 10px">{{ $t('emergency.time') }}</span>
                                     <!-- <el-input v-model="time" placeholder="发震时刻"></el-input> -->
                                     <el-date-picker
                                     v-model="time"
                                     type="datetime"
-                                    range-separator="至"
-                                    start-placeholder="开始日期"
-                                    end-placeholder="结束日期"
+                                    :range-separator="$t('search.to')"
+                                    :start-placeholder="$t('search.startDate')"
+                                    :end-placeholder="$t('search.endDate')"
                                     :picker-options="pickerOptions"
-                                    placeholder="请选择发震时刻"
+                                    :placeholder="$t('emergency.selectTime')"
                                     >
                                     </el-date-picker>
                                 </div>
                                 <div class="tips">
                                     <i class="el-icon-warning-outline"></i>
-                                    <span>仅可设定的当前时间之前的时间作为发震时刻。</span>
+                                    <span>{{ $t('emergency.timeHint') }}</span>
                                 </div>
                             </div>
                             <div class="info-items" style="margin-left: 24px">
                                 <div class="location"  style="display: flex;flex-direction: column">
-                                    <span style="margin-bottom: 10px">参考位置</span>
-                                    <el-input v-model="location" style="width: 420px" placeholder="请输入参考位置"></el-input>
+                                    <span style="margin-bottom: 10px">{{ $t('emergency.refLocation') }}</span>
+                                    <el-input v-model="location" style="width: 420px" :placeholder="$t('emergency.enterRefLocation')"></el-input>
                                 </div>
                             </div>
                         </div>
                         <div class="compute-model">
-                            <span style="margin-top:38px;font-size: 18px;font-weight: 500">计算模型</span>
+                            <span style="margin-top:38px;font-size: 18px;font-weight: 500">{{ $t('damage.batch.model') }}</span>
                             <div style="display: flex;flex-direction: column">
-                                <span style="margin: 15px 0 10px">地震烈度关系模型</span>
-                                <el-select v-model="model" placeholder="选择地震烈衰减关系模型">
+                                <span style="margin: 15px 0 10px">{{ $t('damage.batch.attenuation') }}</span>
+                                <el-select v-model="model" :placeholder="$t('damage.batch.selectAttenuation')">
                                     <el-option
                                         v-for="item in model_options"
                                         :key="item.value"
-                                        :label="item.label"
+                                        :label="$t(item.label)"
                                         :value="item.value"
                                     >
                                     </el-option>
@@ -105,15 +105,15 @@
                     </div>
                     <div class="results">
                         <div class="results-top">
-                            <span class="mini-title">应急产出内容</span>
+                            <span class="mini-title">{{ $t('output.content') }}</span>
                             <div class="right">
                                 <!-- <i class="el-icon-edit"></i> -->
                                 <img style="height: 18px;margin-right: 6px" src="@/assets/icon/编辑@2x.png"></img>
-                                <span>编辑产出内容</span>
+                                <span>{{ $t('output.editContent') }}</span>
                             </div>
                         </div>
                         <div class="results-pics">
-                            <span class="mini-title">产出图件</span>
+                            <span class="mini-title">{{ $t('output.maps') }}</span>
                         </div>
                         <div class="pics">
                             <div class="line" style="margin-top: 24px;">
@@ -121,43 +121,43 @@
                                     <div class="pic-background" style="margin-left: 0;">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                             </div>
                             <div class="line">
@@ -165,43 +165,43 @@
                                     <div class="pic-background" style="margin-left: 0;">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                             </div>
                             <div class="line">
@@ -209,56 +209,56 @@
                                     <div class="pic-background" style="margin-left: 0;">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                                 <div class="box">
                                     <div class="pic-background">
                                         <img class="img" src="@/assets/img/地形图.jpg"></img>
                                     </div>
-                                    <span style="margin-top: 8px">震区学校分布图</span>
+                                    <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                                 </div>
                             </div>
                         </div>
                         <div class="results-report">
-                            <span class="mini-title">产出报告</span>
+                            <span class="mini-title">{{ $t('output.reports') }}</span>
                         </div>
                         <div class="line"  style="margin-top: 24px">
                             <div style="display: flex;flex-direction: column;">
                                 <div class="pic-background" style="margin-left: 0;">
                                     <img class="img" src="@/assets/img/地形图.jpg"></img>
                                 </div>
-                                <span style="margin-top: 8px">震区学校分布图</span>
+                                <span style="margin-top: 8px">{{ $t('output.schoolMap') }}</span>
                             </div>
                         </div>
                         <div class="results-bottom">
-                            <el-button :class=" trigger ? 'trigger el-button' : 'el-button'">产出触发</el-button>
+                            <el-button :class=" trigger ? 'trigger el-button' : 'el-button'">{{ $t('output.trigger') }}</el-button>
                         </div> 
                         <!-- <div v-else class="btn-trigger">
-                            <el-button>产出触发</el-button>
+                            <el-button>{{ $t('output.trigger') }}</el-button>
                         </div>  -->
                     </div>
                 </div>
@@ -287,19 +287,19 @@ export default{
             location: '',
             type_options: [{
                 value: '选项1',
-                label: '构造地震'
+                label: 'output.quakeTypes.tectonic'
                 },{
                 value: '选项2',
-                label: '火山地震'
+                label: 'output.quakeTypes.volcanic'
                 },{
                 value: '选项3',
-                label: '塌陷地震'
+                label: 'output.quakeTypes.collapse'
                 },{
                 value: '选项4',
-                label: '诱发地震'
+                label: 'output.quakeTypes.induced'
                 },{
                 value: '选项5',
-                label: '人工地震'
+                label: 'output.quakeTypes.explosion'
                 },
             ],
             count: 0,
@@ -461,8 +461,9 @@ export default{
     font-style: normal;
 }
 .output .main .title{
-    width: 288px;
-    height: 8px;   
+    /* 宽度随译文自适应 */
+    white-space: nowrap;
+    margin-bottom: 24px;
     font-family: SourceHanSansCN, SourceHanSansCN;
     font-weight: 500;
     font-size: 32px;
