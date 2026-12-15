@@ -674,7 +674,7 @@ export default {
     none: '没有预测烈度达到 V 度及以上的城镇',
     more: '另有 {n} 个城镇',
     townsLegend: '城镇（GeoNames）',
-    popBasis: '人口 = GeoNames 城镇人口之和（人口 5000 以上的城镇或行政中心），未计入这些城镇以外的人口。'
+    popBasis: '人口 = GeoNames 城镇人口之和（人口 1000 以上的城镇或行政中心），未计入这些城镇以外的人口。'
   },
   checklist: {
     title: '震后 12 小时行动清单：{name}',
@@ -690,7 +690,7 @@ export default {
     summaryTitle: '情景摘要',
     affectedTowns: 'V 度及以上城镇',
     exposedPop: 'VI 度及以上城镇人口',
-    popNote: '人口口径：GeoNames 城镇人口之和（人口 5000 以上的城镇），不是人口格网。',
+    popNote: '人口口径：GeoNames 城镇人口之和（人口 1000 以上的城镇），不是人口格网。',
     andMore: '等 {n} 个',
     openFault: '→ 断层活动性',
     noItems: '该情景未触发此时段的行动项。',

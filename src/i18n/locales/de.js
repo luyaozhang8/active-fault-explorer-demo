@@ -674,7 +674,7 @@ export default {
     none: 'Keine Orte mit vorhergesagter Intensität V oder höher',
     more: 'und {n} weitere Orte',
     townsLegend: 'Orte (GeoNames)',
-    popBasis: 'Einwohner = Summe der GeoNames-Einwohnerzahlen der Orte (über 5.000 Einwohner oder Verwaltungssitze); Menschen außerhalb dieser Orte sind nicht erfasst.'
+    popBasis: 'Einwohner = Summe der GeoNames-Einwohnerzahlen der Orte (über 1.000 Einwohner oder Verwaltungssitze); Menschen außerhalb dieser Orte sind nicht erfasst.'
   },
   checklist: {
     title: '12-Stunden-Checkliste: {name}',
@@ -690,7 +690,7 @@ export default {
     summaryTitle: 'Szenario-Übersicht',
     affectedTowns: 'Orte ≥ V',
     exposedPop: 'Einwohner in Orten ≥ VI',
-    popNote: 'Einwohner: Summe der GeoNames-Einwohnerzahlen der Orte (über 5.000 Einwohner); kein Bevölkerungsraster.',
+    popNote: 'Einwohner: Summe der GeoNames-Einwohnerzahlen der Orte (über 1.000 Einwohner); kein Bevölkerungsraster.',
     andMore: 'und {n} weitere',
     openFault: '→ Störungsaktivität',
     noItems: 'Für dieses Szenario wurden keine Maßnahmen ausgelöst.',

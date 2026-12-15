@@ -55,7 +55,7 @@ professional site-specific seismic hazard assessment.
 - **Exposure** (on the scenario page): every GeoNames town within 300 km gets a predicted MMI ± 1σ
   (same equation and distance as the bands). The table counts towns and sums their population per
   intensity class; the list is sorted by predicted intensity, and clicking a row zooms to the town.
-  Population basis: GeoNames town populations (`cities5000`, towns over 5,000 inhabitants or
+  Population basis: GeoNames town populations (`cities1000`, towns over 1,000 inhabitants or
   administrative seats), *not* a population grid; people outside those towns are not counted.
 - **Emergency form** (`/emergencyService/form`): filled in automatically from a scenario
   (name, coordinates, magnitude, depth, origin time for real events, nearest town, IPE variant),

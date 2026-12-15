@@ -674,7 +674,7 @@ export default {
     none: 'No towns with predicted intensity V or higher',
     more: 'and {n} more towns',
     townsLegend: 'Towns (GeoNames)',
-    popBasis: 'Population = sum of GeoNames town populations (towns over 5,000 inhabitants or administrative seats); people outside these towns are not counted.'
+    popBasis: 'Population = sum of GeoNames town populations (towns over 1,000 inhabitants or administrative seats); people outside these towns are not counted.'
   },
   checklist: {
     title: '12-hour response checklist: {name}',
@@ -690,7 +690,7 @@ export default {
     summaryTitle: 'Scenario summary',
     affectedTowns: 'Towns ≥ V',
     exposedPop: 'Population in towns ≥ VI',
-    popNote: 'Population: sum of GeoNames town populations (towns over 5,000 inhabitants); not a population grid.',
+    popNote: 'Population: sum of GeoNames town populations (towns over 1,000 inhabitants); not a population grid.',
     andMore: 'and {n} more',
     openFault: '→ fault activity',
     noItems: 'No actions triggered for this scenario.',
