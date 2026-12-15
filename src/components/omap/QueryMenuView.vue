@@ -52,12 +52,10 @@ import MenuItemBtn from '../Map/MenuItemBtn.vue';
 //   // 如果没有安装 jsts 库，缓冲区功能可能受限
 //   console.warn("请确保已安装 jsts 库: npm install jsts");
 // }
-let jsts;
-try {
-  jsts = require("jsts");
-} catch (e) {
-  console.error("请确认已安装 jsts 依赖: npm install jsts");
-}
+// jsts 2.x 为纯 ES 模块且无入口文件，需按路径引入；monkey.js 为几何对象挂载 buffer() 等方法
+import OL3Parser from "jsts/org/locationtech/jts/io/OL3Parser.js";
+import "jsts/org/locationtech/jts/monkey.js";
+const jsts = { io: { OL3Parser } };
 
 export default {
   data(){
