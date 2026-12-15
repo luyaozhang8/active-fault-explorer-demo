@@ -14,9 +14,9 @@ export default {
       systemAdmin: '系统管理'
     },
     footer: {
-      demo: '作品集演示',
+      demo: '演示版',
       data: '开放数据与开放底图',
-      origin: '基于城市活动断层信息系统改编'
+      origin: '城市活动断层信息系统的演示版，原始数据已替换为开放数据'
     }
   },
   header: {

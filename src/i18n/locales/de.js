@@ -14,9 +14,9 @@ export default {
       systemAdmin: 'Systemverwaltung'
     },
     footer: {
-      demo: 'Portfolio-Demo',
+      demo: 'Demoversion',
       data: 'Offene Daten & offene Basiskarten',
-      origin: 'Weiterentwickelt aus einem Informationssystem für aktive Störungen in Städten'
+      origin: 'Demo eines Informationssystems für aktive Störungen in Städten – Originaldaten durch offene Daten ersetzt'
     }
   },
   header: {

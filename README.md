@@ -1,12 +1,12 @@
 # Active Fault Explorer (Demo)
 
-A WebGIS demo for exploring active faults and seismic hazard in Europe, built with
-Vue 2, OpenLayers and Element UI. It runs fully in the browser on open data and open
-basemaps — no backend required.
+Public demo version of my earlier project, the **Xinjiang Urban Active Fault Detection &
+Seismic Hazard Assessment DB** (Vue 2, OpenLayers, Element UI). The front end is the same
+system; what changed for the demo is the data and services:
 
-> Work in progress. This demo is adapted from an urban active-fault detection and
-> seismic hazard assessment information system I worked on; all project-specific
-> data and services are being replaced with open data.
+- the client's data, backend and commercial basemaps were replaced with open European data
+  (EFSM20, EMSC, NOAFaults, QAFI) and keyless Esri basemaps, so it runs fully in the browser;
+- the interface was made switchable between English, German and Chinese.
 
 ## Basemaps
 

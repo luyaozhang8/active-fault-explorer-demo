@@ -14,9 +14,9 @@ export default {
       systemAdmin: 'System Administration'
     },
     footer: {
-      demo: 'Portfolio demo',
+      demo: 'Demo version',
       data: 'Open data & open basemaps',
-      origin: 'Adapted from an urban active-fault information system'
+      origin: 'Demo of an urban active-fault information system, with the original data replaced by open data'
     }
   },
   header: {
