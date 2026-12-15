@@ -50,6 +50,24 @@ professional site-specific seismic hazard assessment.
 - Counting earthquakes near a fault does not mean they happened on it. For example, the top-ranked
   Icelandic fault owes most of its count to the 2014 Bárðarbunga–Holuhraun volcanic eruption.
 
+## Exposure & 12-hour checklist
+
+- **Exposure** (on the scenario page): every GeoNames town within 300 km gets a predicted MMI ± 1σ
+  (same equation and distance as the bands). The table counts towns and sums their population per
+  intensity class; the list is sorted by predicted intensity, and clicking a row zooms to the town.
+  Population basis: GeoNames town populations (`cities5000`, towns over 5,000 inhabitants or
+  administrative seats), *not* a population grid; people outside those towns are not counted.
+- **Emergency form** (`/emergencyService/form`): filled in automatically from a scenario
+  (name, coordinates, magnitude, depth, origin time for real events, nearest town, IPE variant),
+  or typed in by hand.
+- **Checklist** (`/emergencyService/checklist`): actions in four windows (0–1, 1–3, 3–6, 6–12 h),
+  each with its time in UTC and in local time (time zone of the nearest town's country).
+  Rules live in `src/data/checklistRules.js` (e.g. towns ≥ VII → check critical facilities in those
+  towns; population ≥ VI over 10,000 → assess shelter needs; mapped fault within 20 km → aftershocks,
+  linked to the fault-activity view). Export as Markdown, or print / save as PDF.
+- The wording is generic and illustrative; it is **not** any authority's official plan.
+  The checklist is for demonstration and training only and must not be used for real emergency decisions.
+
 ## Basemaps
 
 - Esri World Imagery, World Topo Map and Light Gray Canvas (keyless tile services, attribution shown on the map)

@@ -7,6 +7,7 @@
   EMSC     https://www.seismicportal.eu/fdsnws/event/1/   （EMSC，使用需注明来源）
   NOAFaults v7.0  https://zenodo.org/records/16728922      （NOA，CC BY 4.0）
   QAFI v4  https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_v4/MapServer （IGME）
+  GeoNames https://download.geonames.org/export/dump/cities5000.zip （CC BY 4.0，城镇与人口）
 """
 import os, sys, urllib.request, urllib.parse
 
@@ -59,6 +60,9 @@ def main():
         "where": "1=1", "geometry": f"{w},{s},{e},{n}", "geometryType": "esriGeometryEnvelope", "inSR": 4326,
         "spatialRel": "esriSpatialRelIntersects", "outFields": "*", "outSR": 4326, "f": "geojson"}),
         "qafi_murcia.geojson")
+    # 5. GeoNames 城镇（暴露分析）
+    os.makedirs(os.path.join(RAW, "geonames"), exist_ok=True)
+    get("https://download.geonames.org/export/dump/cities5000.zip", os.path.join("geonames", "cities5000.zip"))
 
 if __name__ == "__main__":
     sys.exit(main())

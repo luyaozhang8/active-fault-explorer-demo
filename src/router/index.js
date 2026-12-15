@@ -16,6 +16,7 @@ import topNav from '../components/emergencyService/topNav.vue'
 import emergencyService from '../components/emergencyService/emergencyService.vue'
 import history from '../components/emergencyService/history.vue'
 import quakeDetail from '../components/emergencyService/quakeDetail.vue'
+import checklist from '../components/emergencyService/checklist.vue'
 import thematicTop from '../components/thematicCharting/thematicTop.vue'
 import activeFaultSurvey from '../components/thematicCharting/activeFaultSurvey.vue'
 import mapsRecords from '../components/thematicCharting/mapsRecords.vue'
@@ -135,6 +136,11 @@ const routes = [
         path: 'quakeDetail',
         name: 'quakeDetail',
         component: quakeDetail,
+      },{
+        // 由情景生成的 12 小时行动清单
+        path: 'checklist',
+        name: 'checklist',
+        component: checklist,
       }]
     },
     {

@@ -1,4 +1,4 @@
-<!-- 地震情景：真实地震（EMSC）或断层情景，按 Allen et al. (2012) 预测烈度分区 -->
+<!-- 地震情景：真实地震（EMSC）或断层情景，Allen et al. (2012) 预测烈度分区 + 城镇暴露 -->
 <template>
   <div class="sn-page">
     <AnalysisHeader active="scenario"></AnalysisHeader>
@@ -18,22 +18,20 @@
         </template>
 
         <template v-else>
-          <div class="kind" :class="scenario.source">
-            {{ scenario.source === 'fault' ? $t('scenario.hypothetical') : $t('scenario.real') }}
-          </div>
-          <h2>{{ scenario.name }}</h2>
+          <div class="kind" :class="scenario.source">{{ $t('scenario.kind.' + scenario.source) }}</div>
+          <h2>{{ scenarioName }}</h2>
 
           <!-- 参数 -->
           <section class="params">
             <div class="row">
               <span>{{ $t('scenario.magnitude') }}</span>
               <span v-if="scenario.source === 'emsc'">
-                <b>{{ scenario.mw.toFixed(1) }}</b> <span class="muted">({{ scenario.magType || 'M' }})</span>
+                <b>{{ fmtMw(scenario.mw) }}</b> <span class="muted">({{ scenario.magType || 'M' }})</span>
               </span>
               <el-input-number v-else v-model="mwInput" :min="3" :max="9" :step="0.1" :precision="2" size="mini"
                 controls-position="right" @change="onParamChange"></el-input-number>
             </div>
-            <el-slider v-if="scenario.source === 'fault'" v-model="mwInput" :min="5" :max="7.9" :step="0.01"
+            <el-slider v-if="scenario.source !== 'emsc'" v-model="mwInput" :min="5" :max="7.9" :step="0.01"
               :show-tooltip="false" @change="onParamChange"></el-slider>
             <div class="row">
               <span>{{ $t('scenario.depth') }}</span>
@@ -64,28 +62,59 @@
             {{ $t('scenario.outOfRange', { mw: fmtMw(scenario.mw), min: '5.0', max: '7.9' }) }}
           </section>
           <section v-else-if="computing" class="state"><i class="el-icon-loading"></i> {{ $t('scenario.computing') }}</section>
-          <section v-else-if="result" class="result">
-            <div class="max">
-              <span class="muted">{{ $t('scenario.maxMMI') }}</span>
-              <span class="mmi-badge" :style="{ background: colorOf(result.maxMMI) }">{{ roman(result.maxMMI) }}</span>
-              <span class="muted small">MMI {{ result.maxMMI.toFixed(1) }}</span>
-            </div>
-            <table class="bands">
-              <thead>
-                <tr><th>MMI</th><th>{{ $t('scenario.shaking') }}</th><th class="num">{{ $t('scenario.area') }}</th></tr>
-              </thead>
-              <tbody>
-                <tr v-for="c in classes" :key="c.level">
-                  <td><span class="sw" :style="{ background: c.color }"></span>{{ c.roman }}</td>
-                  <td>{{ $t('scenario.mmi.' + c.key) }}</td>
-                  <td class="num">{{ fmtArea(result.areaKm2[c.level]) }}</td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="muted small">{{ $t('scenario.mmiSource') }}</p>
-            <p class="note">{{ $t('scenario.sigma', { s: sigmaText }) }}</p>
-            <p class="muted small">{{ $t('scenario.gridInfo', { n: result.gridPoints.toLocaleString(), ms: result.ms }) }}</p>
-          </section>
+          <template v-else-if="result">
+            <section class="result">
+              <div class="max">
+                <span class="muted">{{ $t('scenario.maxMMI') }}</span>
+                <span class="mmi-badge" :style="{ background: colorOf(result.maxMMI) }">{{ roman(result.maxMMI) }}</span>
+                <span class="muted small">MMI {{ result.maxMMI.toFixed(1) }}</span>
+              </div>
+              <table class="bands">
+                <thead>
+                  <tr>
+                    <th>MMI</th><th>{{ $t('scenario.shaking') }}</th><th class="num">{{ $t('scenario.area') }}</th>
+                    <th class="num">{{ $t('exposure.towns') }}</th><th class="num">{{ $t('exposure.population') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="c in classes" :key="c.level">
+                    <td><span class="sw" :style="{ background: c.color }"></span>{{ c.roman }}</td>
+                    <td>{{ $t('scenario.mmi.' + c.key) }}</td>
+                    <td class="num">{{ fmtArea(result.areaKm2[c.level]) }}</td>
+                    <td class="num">{{ exposure ? exposure.byLevel[c.level].count : '…' }}</td>
+                    <td class="num">{{ exposure ? fmtPop(exposure.byLevel[c.level].pop) : '…' }}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="muted small">{{ $t('scenario.mmiSource') }} {{ $t('exposure.popBasis') }}</p>
+              <p class="note">{{ $t('scenario.sigma', { s: sigmaText }) }}</p>
+            </section>
+
+            <!-- 受影响城镇 -->
+            <section v-if="exposure" class="towns">
+              <h3>{{ $t('exposure.listTitle', { n: exposure.towns.length }) }}</h3>
+              <el-table :data="exposure.towns.slice(0, 60)" size="mini" height="260" highlight-current-row
+                @row-click="t => $refs.smap.focus(t.lon, t.lat)" :empty-text="$t('exposure.none')">
+                <el-table-column :label="$t('exposure.town')" min-width="110">
+                  <template slot-scope="s">{{ s.row.name }} <span class="muted">{{ s.row.cc }}</span></template>
+                </el-table-column>
+                <el-table-column :label="$t('exposure.population')" width="74" align="right">
+                  <template slot-scope="s">{{ fmtPop(s.row.pop) }}</template>
+                </el-table-column>
+                <el-table-column :label="$t('exposure.dist')" width="62" align="right">
+                  <template slot-scope="s">{{ Math.round(s.row.distKm) }}</template>
+                </el-table-column>
+                <el-table-column label="MMI ± 1σ" width="104" align="right">
+                  <template slot-scope="s">
+                    <span class="sw small-sw" :style="{ background: colorOf(s.row.mmi) }"></span>{{ s.row.mmi.toFixed(1) }} ± {{ s.row.sigma.toFixed(1) }}
+                  </template>
+                </el-table-column>
+              </el-table>
+              <p v-if="exposure.towns.length > 60" class="muted small">{{ $t('exposure.more', { n: exposure.towns.length - 60 }) }}</p>
+            </section>
+
+            <el-button type="primary" size="small" icon="el-icon-document-checked" class="cta" @click="toChecklist">{{ $t('scenario.toChecklist') }}</el-button>
+          </template>
 
           <el-button size="mini" icon="el-icon-link" @click="copyLink">{{ copied ? $t('scenario.copied') : $t('scenario.copyLink') }}</el-button>
 
@@ -102,49 +131,27 @@
       </aside>
 
       <div class="sn-map">
-        <div ref="map" class="map"></div>
-        <div class="legend" v-if="result && inRange">
-          <b>{{ $t('scenario.legendTitle') }}</b>
-          <div v-for="c in classes" :key="c.level"><i class="sw" :style="{ background: c.color }"></i>{{ c.roman }} · {{ $t('scenario.mmi.' + c.key) }}</div>
-          <div><i class="star">★</i>{{ $t('scenario.epicentre') }}</div>
-          <div v-if="scenario && scenario.source === 'fault'"><i class="line"></i>{{ $t('scenario.faultTrace') }}</div>
-        </div>
+        <ScenarioMap ref="smap" :scenario="scenario" :bands="inRange && result ? result.bands : null"
+          :towns="exposure ? exposure.towns : []"></ScenarioMap>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import 'ol/ol.css'
-import Map from 'ol/Map'
-import View from 'ol/View'
-import TileLayer from 'ol/layer/Tile'
-import XYZ from 'ol/source/XYZ'
-import VectorLayer from 'ol/layer/Vector'
-import VectorSource from 'ol/source/Vector'
-import GeoJSON from 'ol/format/GeoJSON'
-import Feature from 'ol/Feature'
-import Point from 'ol/geom/Point'
-import { fromLonLat } from 'ol/proj'
-import { Style, Stroke, Fill, Text, RegularShape } from 'ol/style'
-import { defaults as defaultControls, ScaleLine } from 'ol/control'
 import AnalysisHeader, { LAST_SCENARIO_KEY } from '@/components/AnalysisHeader.vue'
-import { loadAnalysisDataCached, findQuake, findFault, traceMidpoint } from '@/utils/faultAnalysis'
+import ScenarioMap from '@/components/ScenarioMap.vue'
+import { loadAnalysisDataCached } from '@/utils/faultAnalysis'
 import { MMI_CLASSES, inRange, toRoman, predictMMI } from '@/utils/ipe'
+import { resolveScenario, scenarioQuery, modelOf, fmtMw, loadTowns, computeExposure } from '@/utils/scenario'
+import { computeIntensity } from '@/utils/intensityClient'
 
-const ESRI_ATTR = 'Tiles © <a href="https://www.esri.com" target="_blank">Esri</a>'
-const DATA_ATTR = 'Earthquakes: <a href="https://www.emsc-csem.org" target="_blank">EMSC</a> · Faults: <a href="https://doi.org/10.13127/efsm20" target="_blank">EFSM20</a> · IPE: Allen et al. (2012)'
 // 2016-10-30 诺尔恰 M6.5（EMSC 事件编号，用于示例入口）
 const NORCIA_ID = '20161030_0000029'
 
-// 震级显示：最多两位小数，去掉末尾的 0（6.66、6.5、7）
-function fmtMw(v) {
-  return String(Number(Number(v).toFixed(2)))
-}
-
 export default {
   name: 'Scenario',
-  components: { AnalysisHeader },
+  components: { AnalysisHeader, ScenarioMap },
   data() {
     return {
       NORCIA_ID,
@@ -156,6 +163,7 @@ export default {
       depthInput: 10,
       computing: false,
       result: null,
+      exposure: null,
       classes: MMI_CLASSES,
       copied: false
     }
@@ -163,6 +171,12 @@ export default {
   computed: {
     inRange() {
       return this.scenario ? inRange(this.scenario.mw) : false
+    },
+    scenarioName() {
+      const s = this.scenario
+      if (s.source === 'emsc') return `${s.region} ${s.date} M${fmtMw(s.mw)}`
+      if (s.source === 'fault') return this.$t('scenario.faultName', { fault: s.faultLabel, mw: fmtMw(s.mw) })
+      return s.manualName || this.$t('scenario.manualName', { mw: fmtMw(s.mw) })
     },
     magTypeNote() {
       const s = this.scenario
@@ -172,34 +186,29 @@ export default {
     },
     faultNote() {
       const s = this.scenario
-      const parts = [this.$t('scenario.faultDefaults', { mw: s.mwDefault, depth: s.depthDefault })]
+      const parts = [this.$t('scenario.faultDefaults', { mw: fmtMw(s.mwDefault), depth: s.depthDefault })]
       if (s.mwClamped) parts.push(this.$t('scenario.mwClamped', { mw: s.mwModel }))
       return parts.join(' ')
     },
     sigmaText() {
-      // 震中附近与 100 km 处的 σ，说明不确定性随距离变化
+      // 震源附近与 100 km 处的 σ，说明不确定性随距离变化
       const s = this.scenario
-      const model = s.source === 'fault' ? 'rrup' : 'rhyp'
-      const a = predictMMI(model, s.mw, s.depthKm).sigma
-      const b = predictMMI(model, s.mw, 100).sigma
+      const a = predictMMI(modelOf(s), s.mw, s.depthKm).sigma
+      const b = predictMMI(modelOf(s), s.mw, 100).sigma
       return a.toFixed(2) + '–' + b.toFixed(2)
     }
   },
   watch: {
     '$route.query'() {
       if (this.ad) this.resolve()
-    },
-    '$i18n.locale'() {
-      if (this.scenario) this.scenario.name = this.nameOf(this.scenario)
     }
   },
   async mounted() {
-    this.initMap()
-    this.worker = new Worker(new URL('../workers/intensity.worker.js', import.meta.url))
-    this.reqId = 0
-    this.worker.onmessage = e => this.onResult(e.data)
     try {
-      this.ad = await loadAnalysisDataCached(process.env.BASE_URL + 'data/')
+      const base = process.env.BASE_URL + 'data/'
+      const [ad, towns] = await Promise.all([loadAnalysisDataCached(base), loadTowns(base)])
+      this.ad = ad
+      this.towns = towns.rows
       this.loading = false
       this.resolve()
     } catch (e) {
@@ -209,73 +218,34 @@ export default {
     }
   },
   beforeDestroy() {
-    if (this.worker) this.worker.terminate()
-    if (this.map) this.map.setTarget(null)
     clearTimeout(this.debounce)
   },
   methods: {
-    initMap() {
-      this.bandSource = new VectorSource()
-      this.markSource = new VectorSource()
-      this.map = new Map({
-        target: this.$refs.map,
-        layers: [
-          new TileLayer({ source: new XYZ({ url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', attributions: [ESRI_ATTR, DATA_ATTR], crossOrigin: 'anonymous', maxZoom: 16 }) }),
-          new VectorLayer({ source: this.bandSource, opacity: 0.6, zIndex: 5 }),
-          new TileLayer({ source: new XYZ({ url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', crossOrigin: 'anonymous', maxZoom: 16 }), zIndex: 8 }),
-          new VectorLayer({ source: this.markSource, zIndex: 10 })
-        ],
-        controls: defaultControls({ attributionOptions: { collapsible: false } }).extend([new ScaleLine()]),
-        view: new View({ center: fromLonLat([15, 45]), zoom: 4, minZoom: 3, maxZoom: 14 })
-      })
-      this.ro = new ResizeObserver(() => this.map.updateSize())
-      this.ro.observe(this.$refs.map)
-    },
-
-    // 由 URL 参数生成统一的情景对象
     resolve() {
       const q = this.$route.query
       this.notFound = false
       this.result = null
-      let s = null
-      if (q.src === 'emsc' && q.id) {
-        const e = findQuake(this.ad, q.id)
-        if (e) {
-          s = { source: 'emsc', emscId: e.id, lon: e.lon, lat: e.lat, depthKm: e.depthKm, mw: e.mag, magType: e.magType, timeUtc: e.time, region: e.region, date: e.date }
-        }
-      } else if (q.src === 'fault' && q.fault) {
-        const f = findFault(this.ad, q.fault)
-        if (f) {
-          const p = f.props
-          const [lon, lat] = traceMidpoint(f)
-          // 默认深度：断层面上、下边缘深度的中间值（EFSM20 mindepth / maxdepth），缺省 10 km
-          const depthDefault = p.depthMinKm != null && p.depthMaxKm != null ? Math.round((p.depthMinKm + p.depthMaxKm) / 2 * 10) / 10 : 10
-          // 默认震级：EFSM20 模型最大震级（mwmaxavg），限制在公式适用范围内
-          const mwModel = p.mwMax
-          const mwDefault = mwModel ? Math.min(7.9, Math.max(5.0, mwModel)) : 6.0
-          const mw = q.mw != null ? Number(q.mw) : mwDefault
-          const depthKm = q.depth != null ? Number(q.depth) : depthDefault
-          s = { source: 'fault', faultId: p.code, faultLabel: f.label, lon, lat, depthKm, mw, mwModel, mwDefault, depthDefault, mwClamped: !!mwModel && mwDefault !== mwModel, parts: f.parts }
-        }
-      }
+      this.exposure = null
+      const s = resolveScenario(this.ad, q)
+      this.scenario = s
       if (!s) {
-        this.scenario = null
         this.notFound = !!q.src
-        this.bandSource.clear()
-        this.markSource.clear()
         return
       }
-      s.name = this.nameOf(s)
-      this.scenario = s
       this.mwInput = s.mw
       this.depthInput = s.depthKm
       window.sessionStorage.setItem(LAST_SCENARIO_KEY, JSON.stringify(q))
-      this.drawMarks()
       this.compute()
     },
-    nameOf(s) {
-      if (s.source === 'emsc') return `${s.region} ${s.date} M${s.mw.toFixed(1)}`
-      return this.$t('scenario.faultName', { fault: s.faultLabel, mw: fmtMw(s.mw) })
+    async compute() {
+      const s = this.scenario
+      if (!inRange(s.mw)) return
+      this.computing = true
+      const r = await computeIntensity(s)
+      if (s !== this.scenario) return // 已切换到新的情景
+      this.result = r
+      this.computing = false
+      this.exposure = computeExposure(s, this.towns)
     },
     open(query) {
       this.$router.push({ path: '/scenario', query })
@@ -287,53 +257,9 @@ export default {
         this.$router.replace({ path: '/scenario', query: q })
       }, 250)
     },
-
-    compute() {
-      const s = this.scenario
-      this.bandSource.clear()
-      if (!inRange(s.mw)) return
-      this.computing = true
-      const id = ++this.reqId
-      this.worker.postMessage({
-        id,
-        model: s.source === 'fault' ? 'rrup' : 'rhyp',
-        lon: s.lon, lat: s.lat, depthKm: s.depthKm, mw: s.mw,
-        parts: s.parts || null,
-        spacingKm: 2.5
-      })
-    },
-    onResult(r) {
-      if (r.id !== this.reqId) return // 已有更新的计算请求
-      this.computing = false
-      this.result = { maxMMI: r.maxMMI, areaKm2: r.areaKm2, ms: r.ms, gridPoints: r.gridPoints }
-      const feats = new GeoJSON().readFeatures(r.bands, { dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857' })
-      feats.forEach(f => {
-        const c = MMI_CLASSES.find(k => k.level === Math.min(9, f.get('level')))
-        f.setStyle(new Style({ fill: new Fill({ color: c ? c.color : '#ccc' }), stroke: new Stroke({ color: 'rgba(80,80,80,0.5)', width: 0.6 }) }))
-      })
-      this.bandSource.addFeatures(feats)
-      const ext = this.bandSource.getExtent()
-      if (feats.length && isFinite(ext[0])) this.map.getView().fit(ext, { padding: [30, 30, 30, 30], duration: 400, maxZoom: 10 })
-    },
-    drawMarks() {
-      const s = this.scenario
-      this.markSource.clear()
-      if (s.parts) {
-        const fault = findFault(this.ad, s.faultId)
-        const f = new GeoJSON().readFeature(fault.feature, { dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857' })
-        f.setStyle([
-          new Style({ stroke: new Stroke({ color: '#ffffff', width: 6 }) }),
-          new Style({ stroke: new Stroke({ color: '#8b0000', width: 3 }) })
-        ])
-        this.markSource.addFeature(f)
-      }
-      const ep = new Feature(new Point(fromLonLat([s.lon, s.lat])))
-      ep.setStyle(new Style({
-        image: new RegularShape({ points: 5, radius: 11, radius2: 5, fill: new Fill({ color: '#d7191c' }), stroke: new Stroke({ color: '#fff', width: 1.5 }) }),
-        text: new Text({ text: 'M' + fmtMw(s.mw), offsetY: -20, font: '600 13px system-ui, sans-serif', fill: new Fill({ color: '#222' }), stroke: new Stroke({ color: '#fff', width: 3 }) })
-      }))
-      this.markSource.addFeature(ep)
-      this.map.getView().animate({ center: fromLonLat([s.lon, s.lat]), zoom: 7, duration: 300 })
+    toChecklist() {
+      // 进入应急表单并自动填充；断层情景的发震时刻由用户在表单中指定
+      this.$router.push({ path: '/emergencyService/form', query: scenarioQuery(this.scenario) })
     },
     async copyLink() {
       try {
@@ -355,7 +281,10 @@ export default {
       return c ? c.color : '#e0e0e0'
     },
     fmtArea(a) {
-      return a ? Math.round(a).toLocaleString() + ' km²' : '—'
+      return a ? Math.round(a).toLocaleString(this.$i18n.locale) + ' km²' : '—'
+    },
+    fmtPop(p) {
+      return p ? p.toLocaleString(this.$i18n.locale) : '—'
     }
   }
 }
@@ -376,7 +305,7 @@ export default {
   min-height: 0;
 }
 .sn-panel {
-  width: clamp(360px, 30vw, 440px);
+  width: clamp(380px, 32vw, 470px);
   flex-shrink: 0;
   overflow-y: auto;
   background: #fff;
@@ -391,6 +320,11 @@ export default {
   margin: 6px 0 10px;
   font-weight: 600;
   line-height: 1.35;
+}
+.sn-panel h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+  font-weight: 600;
 }
 .lead {
   color: #606266;
@@ -423,7 +357,8 @@ export default {
   background: #e8f1fb;
   color: #1F60A7;
 }
-.kind.fault {
+.kind.fault,
+.kind.manual {
   background: #fde8e8;
   color: #b42318;
   border: 1px solid #f5c2c0;
@@ -494,6 +429,7 @@ export default {
 }
 .bands .num {
   text-align: right;
+  white-space: nowrap;
 }
 .sw {
   display: inline-block;
@@ -502,6 +438,23 @@ export default {
   margin-right: 8px;
   vertical-align: -2px;
   border: 1px solid rgba(0, 0, 0, 0.2);
+}
+.small-sw {
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.towns {
+  margin-bottom: 12px;
+}
+.towns >>> tr {
+  cursor: pointer;
+}
+.cta {
+  display: block;
+  width: 100%;
+  margin: 4px 0 10px;
 }
 .muted {
   color: #909399;
@@ -530,38 +483,5 @@ export default {
   flex: 1;
   position: relative;
   min-width: 0;
-}
-.map {
-  position: absolute;
-  inset: 0;
-}
-.legend {
-  position: absolute;
-  left: 12px;
-  bottom: 34px;
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 6px;
-  padding: 8px 10px;
-  font-size: 12px;
-  line-height: 1.8;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-}
-.legend .star {
-  color: #d7191c;
-  font-style: normal;
-  margin-right: 8px;
-}
-.legend .line {
-  display: inline-block;
-  width: 16px;
-  height: 3px;
-  background: #8b0000;
-  margin-right: 8px;
-  vertical-align: middle;
-}
-.map >>> .ol-scale-line {
-  left: auto;
-  right: 8px;
-  bottom: 30px;
 }
 </style>

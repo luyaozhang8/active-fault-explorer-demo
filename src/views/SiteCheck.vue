@@ -303,7 +303,13 @@ export default {
       this.span = this.ad.span
       this.addDataLayers()
       this.loading = false
-      if (this.tab === 'activity') this.rerank()
+      if (this.tab === 'activity') {
+        this.rerank()
+        // 由清单等页面跳转时直接打开指定断层
+        const code = this.$route.query.fault
+        const f = code && this.ad.efsmFaults.find(x => x.props.code === code)
+        if (f) this.selectFault(f.uid, true)
+      }
       const { lon, lat } = this.$route.query
       if (this.tab === 'site' && lon && lat) this.runSite(Number(lon), Number(lat))
     } catch (e) {
