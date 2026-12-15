@@ -44,8 +44,7 @@ export default {
     lon: 'Lon',
     lat: 'Lat',
     footer: 'Portfolio demo · open data',
-    featureDetails: 'Feature details',
-    viewReport: 'View report'
+    featureDetails: 'Feature details'
   },
   common: {
     cancel: 'Cancel',
@@ -71,23 +70,43 @@ export default {
     },
     layers: {
       efsm20Faults: 'EFSM20 crustal faults',
-      emscQuakes: 'EMSC earthquakes (M ≥ 4.5)',
-      activeFaults: 'Active faults',
-      trenchSites: 'Paleoseismic trench sites',
-      earthquakes: 'Earthquakes',
-      capableFaults: 'Capable faults (ITHACA)',
-      facZones: 'Active & capable fault zones (FAC)',
-      sequence2016: '2016 Amatrice–Norcia sequence',
-      quaternaryFaults: 'Quaternary active faults (QAFI)'
+      emscQuakes: 'EMSC earthquakes (M ≥ 4.5, since 1990)',
+      earthquakes: 'Earthquakes (EMSC, since 1990)',
+      sequence2016: '2016 Amatrice–Norcia sequence (M ≥ 3)',
+      quaternaryFaults: 'Quaternary active faults (QAFI)',
+      noaFaults: 'Active faults (NOAFaults)'
     },
     themes: {
       faults: 'Faults',
-      sites: 'Investigation sites',
-      zones: 'Hazard zones',
       quakes: 'Earthquakes'
-    }
+    },
+    loadFailed: 'Could not load the layer data.'
   },
-  fields: {},
+  fields: {
+    name: 'Name',
+    code: 'Code',
+    faultType: 'Fault type',
+    kinematics: 'Kinematics',
+    dip: 'Dip (°)',
+    rake: 'Rake (°)',
+    lengthKm: 'Length (km)',
+    depthMinKm: 'Min. depth (km)',
+    depthMaxKm: 'Max. depth (km)',
+    slipRate: 'Slip rate, mean (mm/yr)',
+    mwMax: 'Max. magnitude (Mw, mean)',
+    setting: 'Geological setting',
+    reliability: 'Location reliability',
+    paleoseismology: 'Paleoseismology',
+    section: 'Fault section',
+    compiler: 'Compiled by',
+    source: 'Source',
+    time: 'Origin time',
+    mag: 'Magnitude',
+    magType: 'Magnitude type',
+    depthKm: 'Depth (km)',
+    region: 'Region',
+    eventId: 'Event ID'
+  },
   tools: {
     point: 'Point',
     line: 'Line',
@@ -494,5 +513,11 @@ export default {
       test: 'Test earthquake',
       real: 'Real earthquake'
     }
+  },
+  faultTypes: {
+    N: 'Normal',
+    R: 'Reverse',
+    LL: 'Left-lateral strike-slip',
+    RL: 'Right-lateral strike-slip'
   }
 }

@@ -44,8 +44,7 @@ export default {
     lon: '经度',
     lat: '纬度',
     footer: '作品集演示 · 开放数据',
-    featureDetails: '要素详情',
-    viewReport: '查看报告'
+    featureDetails: '要素详情'
   },
   common: {
     cancel: '取消',
@@ -71,23 +70,43 @@ export default {
     },
     layers: {
       efsm20Faults: 'EFSM20 地壳断层',
-      emscQuakes: 'EMSC 地震（M ≥ 4.5）',
-      activeFaults: '活动断层',
-      trenchSites: '古地震探槽',
-      earthquakes: '地震',
-      capableFaults: '能动断层（ITHACA）',
-      facZones: '活动与能动断层区（FAC）',
-      sequence2016: '2016年阿马特里切—诺尔恰地震序列',
-      quaternaryFaults: '第四纪活动断层（QAFI）'
+      emscQuakes: 'EMSC 地震（M ≥ 4.5，1990年以来）',
+      earthquakes: '地震（EMSC，1990年以来）',
+      sequence2016: '2016年阿马特里切—诺尔恰地震序列（M ≥ 3）',
+      quaternaryFaults: '第四纪活动断层（QAFI）',
+      noaFaults: '活动断层（NOAFaults）'
     },
     themes: {
       faults: '断层',
-      sites: '探测点位',
-      zones: '危险区',
       quakes: '地震'
-    }
+    },
+    loadFailed: '图层数据加载失败。'
   },
-  fields: {},
+  fields: {
+    name: '名称',
+    code: '编号',
+    faultType: '断层类型',
+    kinematics: '运动性质',
+    dip: '倾角 (°)',
+    rake: '滑动角 (°)',
+    lengthKm: '长度 (km)',
+    depthMinKm: '最小深度 (km)',
+    depthMaxKm: '最大深度 (km)',
+    slipRate: '平均滑动速率 (mm/a)',
+    mwMax: '最大震级 (Mw，均值)',
+    setting: '地质构造单元',
+    reliability: '位置可靠性',
+    paleoseismology: '古地震研究',
+    section: '断层段',
+    compiler: '编录者',
+    source: '数据来源',
+    time: '发震时刻',
+    mag: '震级',
+    magType: '震级类型',
+    depthKm: '震源深度 (km)',
+    region: '地区',
+    eventId: '事件编号'
+  },
   tools: {
     point: '标绘',
     line: '折线',
@@ -494,5 +513,11 @@ export default {
       test: '测试地震',
       real: '正式地震'
     }
+  },
+  faultTypes: {
+    N: '正断层',
+    R: '逆断层',
+    LL: '左旋走滑断层',
+    RL: '右旋走滑断层'
   }
 }

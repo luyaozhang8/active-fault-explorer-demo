@@ -1,4 +1,9 @@
 import i18n from '@/i18n'
+
+// HTML 转义
+function escapeHtml(v) {
+  return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 import ol_Overlay from 'ol/Overlay'
 import ol_Feature from 'ol/Feature'
 import ol_ext_element from 'ol-ext/util/element'
@@ -476,7 +481,7 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
   });
   if (this._select.getLayer(feature).getSource().getFormat() instanceof KML) {
     titlehtml = feature.get('name')
-    headerTitleDIV.innerHTML = `<h3>${titlehtml}</h3>`
+    headerTitleDIV.innerHTML = `<h3>${escapeHtml(titlehtml)}</h3>`
     if (this.get('minibar')) {
       ol_ext_element.scrollDiv(bodyDIV, {
         vertical: true,
@@ -529,8 +534,15 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
       for (var i in feature.getProperties())
         if (i != 'geometry') {
           template.attributes[i] = i;
+          // 默认模板：字段名走 i18n（fields.*），值转义后输出（数据来自外部文件）
+          const key = i;
           template.attributes_.push({
-            key: i,
+            key: key,
+            title: () => i18n.te(`fields.${key}`) ? i18n.t(`fields.${key}`) : escapeHtml(key),
+            format: (v) => {
+              if (key === 'faultType' && i18n.te(`faultTypes.${v}`)) return i18n.t(`faultTypes.${v}`);
+              return v === undefined || v === null ? v : escapeHtml(v);
+            }
           })
         }
     }
@@ -544,7 +556,7 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
     } else {
       titlehtml = feature.get('title') || feature.get('name') || feature.get('id') || feature.get('label') || feature.get('text') || ''
     }
-    headerTitleDIV.innerHTML = `<h3>${titlehtml}</h3>`
+    headerTitleDIV.innerHTML = `<h3>${escapeHtml(titlehtml)}</h3>`
 
     // BodyDIV setting
     if (this.get('minibar')) {
@@ -593,7 +605,7 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
                   parent: tr,
                   className: 'popup-td-key'
                 });
-                if (val) {
+                if (val !== undefined && val !== null && val !== '') {
                   // Show image or content
                   if (this.get('showImage') && a.type == 'image') {
                     content = ol_ext_element.create('DIV', {
@@ -710,7 +722,7 @@ ol_Overlay_Popup.prototype._getHtml = function (feature) {
                   parent: tr,
                   className: 'popup-td-key'
                 });
-                if (val) {
+                if (val !== undefined && val !== null && val !== '') {
                   // Show image or content
                   if (this.get('showImage') && a.type == 'image') {
                     content = ol_ext_element.create('DIV', {

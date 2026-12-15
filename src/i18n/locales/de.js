@@ -44,8 +44,7 @@ export default {
     lon: 'Länge',
     lat: 'Breite',
     footer: 'Portfolio-Demo · offene Daten',
-    featureDetails: 'Objektdetails',
-    viewReport: 'Bericht anzeigen'
+    featureDetails: 'Objektdetails'
   },
   common: {
     cancel: 'Abbrechen',
@@ -71,23 +70,43 @@ export default {
     },
     layers: {
       efsm20Faults: 'EFSM20 Krustenstörungen',
-      emscQuakes: 'EMSC-Erdbeben (M ≥ 4,5)',
-      activeFaults: 'Aktive Störungen',
-      trenchSites: 'Paläoseismologische Schürfe',
-      earthquakes: 'Erdbeben',
-      capableFaults: 'Oberflächenbrechende Störungen (ITHACA)',
-      facZones: 'Zonen aktiver Störungen (FAC)',
-      sequence2016: 'Erdbebensequenz Amatrice–Norcia 2016',
-      quaternaryFaults: 'Quartäre aktive Störungen (QAFI)'
+      emscQuakes: 'EMSC-Erdbeben (M ≥ 4,5, seit 1990)',
+      earthquakes: 'Erdbeben (EMSC, seit 1990)',
+      sequence2016: 'Sequenz Amatrice–Norcia 2016 (M ≥ 3)',
+      quaternaryFaults: 'Quartäre aktive Störungen (QAFI)',
+      noaFaults: 'Aktive Störungen (NOAFaults)'
     },
     themes: {
       faults: 'Störungen',
-      sites: 'Untersuchungsstandorte',
-      zones: 'Gefährdungszonen',
       quakes: 'Erdbeben'
-    }
+    },
+    loadFailed: 'Die Ebenendaten konnten nicht geladen werden.'
   },
-  fields: {},
+  fields: {
+    name: 'Name',
+    code: 'Kennung',
+    faultType: 'Störungstyp',
+    kinematics: 'Kinematik',
+    dip: 'Einfallen (°)',
+    rake: 'Rake (°)',
+    lengthKm: 'Länge (km)',
+    depthMinKm: 'Min. Tiefe (km)',
+    depthMaxKm: 'Max. Tiefe (km)',
+    slipRate: 'Versatzrate, Mittel (mm/a)',
+    mwMax: 'Max. Magnitude (Mw, Mittel)',
+    setting: 'Geologische Einheit',
+    reliability: 'Lagegenauigkeit',
+    paleoseismology: 'Paläoseismologie',
+    section: 'Störungsabschnitt',
+    compiler: 'Bearbeitet von',
+    source: 'Quelle',
+    time: 'Herdzeit',
+    mag: 'Magnitude',
+    magType: 'Magnitudentyp',
+    depthKm: 'Tiefe (km)',
+    region: 'Region',
+    eventId: 'Ereignis-ID'
+  },
   tools: {
     point: 'Punkt',
     line: 'Linie',
@@ -494,5 +513,11 @@ export default {
       test: 'Testbeben',
       real: 'Echtes Erdbeben'
     }
+  },
+  faultTypes: {
+    N: 'Abschiebung',
+    R: 'Aufschiebung',
+    LL: 'Sinistrale Seitenverschiebung',
+    RL: 'Dextrale Seitenverschiebung'
   }
 }

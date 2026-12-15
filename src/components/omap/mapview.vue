@@ -62,8 +62,13 @@ import "../../ols/overlay/Popup.css";
 import { click } from "ol/events/condition";
 import QiuSuo1 from "@/ols/layer/qiusuo1";
 import { mapActions, mapGetters } from "vuex";
-import { SPATIAL_DATA } from '@/public/data/sidebardata.js';
+import { DATA_FILES, DATA_ATTRIBUTION } from '@/public/data/sidebardata.js';
 
+
+// HTML 转义（弹窗内容来自外部数据）
+function escapeHtml(v) {
+  return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 
 export default {
   name: "omap",
@@ -338,14 +343,15 @@ export default {
                 if (!hiddenKeys.includes(key)) {
                   // 字段名翻译：locales 中有 fields.<key> 则用翻译，否则显示原字段名
                   const label = this.$te(`fields.${key}`) ? this.$t(`fields.${key}`) : key;
-                  const value = (props[key] !== null && props[key] !== undefined) ? props[key] : '-';
-                  content += `<tr><th class="info-label">${label}</th><td class="info-value">${value}</td></tr>`;
+                  let value = (props[key] !== null && props[key] !== undefined) ? props[key] : '-';
+                  // 断层类型代码（N/R/LL/RL）翻译为文字
+                  if (key === 'faultType' && this.$te(`faultTypes.${value}`)) value = this.$t(`faultTypes.${value}`);
+                  // 外部数据写入 HTML 前转义，防止注入
+                  content += `<tr><th class="info-label">${escapeHtml(label)}</th><td class="info-value">${escapeHtml(value)}</td></tr>`;
                 }
               });
 
               content += '</table></div>';
-              // 底部操作栏
-              content += `<div class="popup-actions"><button class="btn-primary">${this.$t('map.viewReport')}</button></div>`;
               content += '</div>';
 
               if (this.popup && typeof this.popup.show === 'function') {
@@ -379,7 +385,7 @@ export default {
     /**
      * 侧边栏数据上图逻辑
      */
-    updateLayerVisibility({ id, visible, data }) {
+    async updateLayerVisibility({ id, visible, data }) {
       if (!this.map) return;
 
       const layers = this.map.getLayers().getArray();
@@ -389,35 +395,63 @@ export default {
       if (visible) {
         this.activeVectorLayers.add(id);
 
-        const dataMap = SPATIAL_DATA || {};
-        const geojsonData = dataMap[id];
-
-        if (!geojsonData) {
-          // 该图层的数据尚未加入
+        const file = DATA_FILES[id];
+        if (!file) {
+          // 该图层没有对应数据文件
           this.$message.info(this.$t('catalog.noData'));
           return;
         }
 
+        // 按需加载 public/data 下的 GeoJSON（首次加载后缓存）
+        this.layerCache = this.layerCache || {};
+        const load = this.layerCache[id] || (this.layerCache[id] = fetch(`${process.env.BASE_URL}data/${file}`).then(r => {
+          if (!r.ok) throw new Error(r.status);
+          return r.json();
+        }));
+        let geojsonData;
+        try {
+          geojsonData = await load;
+        } catch (err) {
+          delete this.layerCache[id];
+          this.$message.error(this.$t('catalog.loadFailed'));
+          return;
+        }
+        // 加载期间用户可能已取消勾选
+        if (!this.activeVectorLayers.has(id)) return;
+        // 加载期间可能已重复添加，先移除同 id 图层
+        this.map.getLayers().getArray().filter(l => l.get('my_id') === id).forEach(l => this.map.removeLayer(l));
+
         const vectorSource = new VectorSource({
+          attributions: DATA_ATTRIBUTION[id] || '',
           features: new GeoJSON().readFeatures(geojsonData, {
             dataProjection: 'EPSG:4326',
             featureProjection: 'EPSG:3857'
           })
         });
 
+        const color = data.color || '#ff4d4f';
+        const isPoint = data.dataType === 'point';
+        const styleCache = {};
         const vectorLayer = new VectorLayer({
           source: vectorSource,
-          style: new Style({
-            stroke: new Stroke({ color: data.color || '#ff4d4f', width: 3 }),
-            image: new Circle({
-              radius: 7,
-              fill: new Fill({ color: data.color || '#ff4d4f' }),
-              stroke: new Stroke({ color: '#fff', width: 2 })
-            })
-          })
+          // 地震点按震级缩放半径，断层线固定样式
+          style: isPoint
+            ? (f) => {
+                const m = Math.round((f.get('mag') || 3) * 2) / 2;
+                return styleCache[m] || (styleCache[m] = new Style({
+                  image: new Circle({
+                    radius: Math.max(2, (m - 2) * 1.8),
+                    fill: new Fill({ color: color + 'B3' }),
+                    stroke: new Stroke({ color: '#fff', width: 0.8 })
+                  })
+                }));
+              }
+            : new Style({ stroke: new Stroke({ color, width: 2.5 }) })
         });
 
         vectorLayer.set('my_id', id);
+        // 断层线在地震点之下
+        vectorLayer.setZIndex(isPoint ? 20 : 10);
         this.map.addLayer(vectorLayer);
 
         const extent = vectorSource.getExtent();

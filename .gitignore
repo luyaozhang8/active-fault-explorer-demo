@@ -21,3 +21,6 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# 原始下载数据（由 scripts/fetch_data.py 生成）
+data-raw/
