@@ -8,6 +8,8 @@
  * 在 100 km 以内误差远小于断层迹线本身的定位误差，足够用于演示。
  */
 
+import { catalogueSupplement } from './emscLive'
+
 const DEG = Math.PI / 180
 const KM_PER_DEG_LAT = 110.574
 const KM_PER_DEG_LON_EQ = 111.32
@@ -121,7 +123,11 @@ function toQuake(f) {
     date: String(p.time).slice(0, 10),
     year: Number(String(p.time).slice(0, 4)),
     region: p.region,
-    id: p.eventId
+    id: p.eventId,
+    // 由 EMSC 实时补齐的地震（快照之后）
+    live: !!p.live,
+    isoTime: p.isoTime,
+    lastUpdate: p.lastUpdate
   }
 }
 
@@ -156,8 +162,13 @@ function catalogueSpan(quakes) {
   return [a, b]
 }
 
-// 读取全部数据；baseUrl 为 public/data 的访问路径
-export async function loadAnalysisData(baseUrl) {
+// 历史目录模式：URL 中 cat=snapshot 表示只用快照（结果可复现）；否则用快照 + EMSC 实时补齐
+export function catalogueModeOf(query) {
+  return query && query.cat === 'snapshot' ? 'snapshot' : 'live'
+}
+
+// 读取全部数据；baseUrl 为 public/data 的访问路径；mode 见 catalogueModeOf
+export async function loadAnalysisData(baseUrl, mode = 'live') {
   const get = (file) => fetch(baseUrl + file).then(r => {
     if (!r.ok) throw new Error(file + ' ' + r.status)
     return r.json()
@@ -171,7 +182,22 @@ export async function loadAnalysisData(baseUrl) {
   const faults = []
   faultSets.forEach((fc, i) => fc.features.forEach((f, j) => faults.push(toFault(f, FAULT_FILES[i].db, j))))
 
-  const quakes = euQuakes.features.map(toQuake)
+  // 欧洲目录：快照之后的地震由 EMSC 实时补齐（失败时只用快照，并记录状态）
+  const catalogue = { mode, snapshotEnd: '', added: 0, checkedAt: '', error: false }
+  let euFeatures = euQuakes.features
+  catalogue.snapshotEnd = euFeatures.reduce((a, f) => (f.properties.time > a ? f.properties.time : a), '').slice(0, 10)
+  if (mode === 'live') {
+    try {
+      const sup = await catalogueSupplement(euFeatures)
+      euFeatures = euFeatures.concat(sup.features)
+      catalogue.added = sup.features.length
+      catalogue.checkedAt = sup.checkedAt
+    } catch (e) {
+      console.warn('EMSC supplement', e)
+      catalogue.error = true
+    }
+  }
+  const quakes = euFeatures.map(toQuake)
   const areas = CASE_AREAS.map((a, i) => {
     const qs = regional[i].features.map(toQuake)
     return { ...a, quakes: qs, grid: buildGrid(qs), span: catalogueSpan(qs) }
@@ -183,6 +209,7 @@ export async function loadAnalysisData(baseUrl) {
     quakes,
     grid: buildGrid(quakes),
     span: catalogueSpan(quakes),
+    catalogue,
     areas
   }
 }
@@ -315,10 +342,11 @@ export function rankFaults(data, rKm, extent = null) {
 /* ---------------- 情景用到的辅助函数 ---------------- */
 
 // 页面之间共用一份数据，避免重复下载
-let cachedLoad = null
-export function loadAnalysisDataCached(baseUrl) {
-  if (!cachedLoad) cachedLoad = loadAnalysisData(baseUrl).catch(e => { cachedLoad = null; throw e })
-  return cachedLoad
+// 页面之间共用一份数据（快照、快照 + 实时补齐各一份）
+const cachedLoad = {}
+export function loadAnalysisDataCached(baseUrl, mode = 'live') {
+  if (!cachedLoad[mode]) cachedLoad[mode] = loadAnalysisData(baseUrl, mode).catch(e => { delete cachedLoad[mode]; throw e })
+  return cachedLoad[mode]
 }
 
 // 按 EMSC 事件编号查找（先查全欧目录，再查各案例区目录）

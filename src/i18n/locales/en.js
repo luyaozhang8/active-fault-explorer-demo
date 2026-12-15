@@ -865,7 +865,7 @@ export default {
       exposure: 'Exposure: predicted intensity ±1σ for every GeoNames town within 300 km; population per intensity class from the GHS-POP 2020 grid, aggregated from 1 km to 5 km cells, each cell classified by the intensity at its centre.',
       checklist: 'Checklist: rules in a separate data file turn intensities and exposed towns into generic, illustrative actions in four time windows.',
       activity: 'Fault activity: number of EMSC earthquakes (M ≥ 4.5, since 1998) within 10, 20 or 30 km of each EFSM20 fault trace.',
-      live: 'Real-time earthquakes: the page queries the EMSC event service directly (last 7, 30 or 90 days) and subscribes to its WebSocket feed, keeping natural earthquakes in the study area only. The selected earthquake\'s parameters are stored in the URL, so reloading and sharing do not depend on the live service.'
+      live: 'Real-time earthquakes: the page queries the EMSC event service directly and subscribes to its WebSocket feed, keeping natural earthquakes in the study area only. Events after the European catalogue snapshot (M ≥ 4.5) are added from EMSC when a page opens, and the snapshot date is shown; adding cat=snapshot to the URL uses the snapshot only, so results are reproducible. A selected live earthquake\'s parameters are stored in the URL.'
     },
     limitsTitle: 'Limitations',
     limits: {
@@ -925,5 +925,14 @@ export default {
     notFoundRemote: 'EMSC no longer lists this earthquake (it may have been deleted or merged).',
     unchanged: 'No change in parameters.',
     changed: 'Updated to the latest EMSC parameters.'
+  },
+  catStatus: {
+    live: 'Catalogue: snapshot to {d}, plus {n} later events from EMSC real-time (checked {t} UTC).',
+    snapshot: 'Catalogue: snapshot only (to {d}); results are reproducible.',
+    error: 'Catalogue: snapshot to {d}; EMSC real-time update currently unavailable.',
+    useSnapshot: 'Snapshot only',
+    useLive: 'Include real-time update',
+    mapLive: 'catalogue snapshot to {d}, plus {n} later events (real-time, checked {t} UTC)',
+    mapSnapshot: 'catalogue snapshot to {d}'
   }
 }

@@ -12,6 +12,7 @@
         <template v-else-if="tab === 'site'">
           <h2>{{ $t('site.site.title') }}</h2>
           <p class="lead">{{ $t('site.site.lead') }}</p>
+          <CatalogueStatus :catalogue="catalogue"></CatalogueStatus>
 
           <div class="search">
             <el-input v-model="query" size="small" clearable :placeholder="$t('site.site.placeholder')"
@@ -92,6 +93,7 @@
         <template v-else>
           <h2>{{ $t('site.activity.title') }}</h2>
           <p class="lead">{{ $t('site.activity.lead') }}</p>
+          <CatalogueStatus :catalogue="catalogue"></CatalogueStatus>
 
           <div class="controls">
             <span>{{ $t('site.activity.radius') }}</span>
@@ -203,8 +205,10 @@ import OL3Parser from 'jsts/org/locationtech/jts/io/OL3Parser.js'
 import 'jsts/org/locationtech/jts/monkey.js'
 import * as echarts from 'echarts'
 import AnalysisHeader from '@/components/AnalysisHeader.vue'
+import CatalogueStatus from '@/components/CatalogueStatus.vue'
+import { quakeScenarioQuery } from '@/utils/scenario'
 import Overlay from 'ol/Overlay'
-import { loadAnalysisDataCached, siteReport, rankFaults, faultQuakes, annualCounts, faultRegion } from '@/utils/faultAnalysis'
+import { loadAnalysisDataCached, siteReport, rankFaults, faultQuakes, annualCounts, faultRegion, catalogueModeOf, findQuake } from '@/utils/faultAnalysis'
 
 const ESRI_ATTR = 'Tiles © <a href="https://www.esri.com" target="_blank">Esri</a>'
 const DATA_ATTR = 'Faults: <a href="https://doi.org/10.13127/efsm20" target="_blank">EFSM20</a>, NOAFaults, QAFI · Earthquakes: <a href="https://www.emsc-csem.org" target="_blank">EMSC</a>'
@@ -235,13 +239,14 @@ function quakeStyle(mag, color) {
 
 export default {
   name: 'SiteCheck',
-  components: { AnalysisHeader },
+  components: { AnalysisHeader, CatalogueStatus },
   data() {
     return {
       tab: this.$route.query.tab === 'activity' ? 'activity' : 'site',
       loading: true,
       loadError: false,
       span: [0, 0],
+      catalogue: null,
       // 场地查询
       query: '',
       searching: false,
@@ -299,8 +304,9 @@ export default {
     this.olFaults = {}
     this.initMap()
     try {
-      this.ad = await loadAnalysisDataCached(process.env.BASE_URL + 'data/')
+      this.ad = await loadAnalysisDataCached(process.env.BASE_URL + 'data/', catalogueModeOf(this.$route.query))
       this.span = this.ad.span
+      this.catalogue = this.ad.catalogue
       this.addDataLayers()
       this.loading = false
       if (this.tab === 'activity') {
@@ -388,6 +394,11 @@ export default {
       this.runSite(q.lon, q.lat)
     },
     toScenario(query) {
+      // 实时补齐的地震：把参数写入 URL（见 quakeScenarioQuery）
+      if (query.src === 'emsc') {
+        const q = this.ad && findQuake(this.ad, query.id)
+        if (q) query = quakeScenarioQuery(q)
+      }
       this.$router.push({ path: '/scenario', query })
     },
     faultStyle(f) {
@@ -487,7 +498,7 @@ export default {
       }
       this.drawSite(r, fit)
       if (this.$route.query.lon !== lon.toFixed(4)) {
-        this.$router.replace({ path: '/siteCheck', query: { tab: 'site', lon: lon.toFixed(4), lat: lat.toFixed(4) } })
+        this.$router.replace({ path: '/siteCheck', query: { tab: 'site', lon: lon.toFixed(4), lat: lat.toFixed(4), cat: this.$route.query.cat } })
       }
     },
     drawSite(r, fit) {

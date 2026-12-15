@@ -145,7 +145,10 @@ export const GUIDE = {
             '速报参数会修订：情景页显示「EMSC 参数更新」时间，点「刷新参数」可取最新值，结果随之重算。',
             '所选地震的参数写在网址里：刷新或分享链接时，即使实时服务不可用，看到的结果也不变。'
           ] },
-          { note: '不需要也不支持上传文件。地图上的历史地震图层仍是数据快照，由维护者定期更新；实时列表不受影响。' },
+          { h: '历史目录：快照 + 实时补齐' },
+          { p: '地图图层、场地查询和断层活动性使用的欧洲地震目录（M ≥ 4.5）是预先处理好的快照。页面打开时，系统会向 EMSC 补查快照之后的地震，一并显示和统计。页面上的绿色提示条会写明「快照截至某日，另实时补齐 N 次」。' },
+          { p: '点提示条上的「仅用快照」，网址会加上 cat=snapshot，所有统计只用快照，同一链接任何时候打开结果都一样。需要写进报告或分享给别人复核时，建议用这种方式。案例区的小地震目录始终是快照。' },
+          { note: '不需要也不支持上传文件。' },
           { note: 'EMSC 速报给出的震级不一定是矩震级 Mw（也可能是 mb、ML），本系统按 Mw 近似处理。震后最初几小时内，速报参数还可能修订。' }
         ]
       },
@@ -192,7 +195,7 @@ export const GUIDE = {
           { ul: [
             '烈度公式不考虑场地放大；断层情景用断层迹线近似破裂面。',
             '人口格网为 5 km 分辨率，烈度区边界附近的人口是近似值。',
-            '地图上的历史地震目录是快照；实时列表为 EMSC 速报，参数可能修订。断层附近的地震不一定发生在该断层上。',
+            '实时补齐的地震和实时列表都是 EMSC 速报，参数可能修订；用「仅用快照」可以得到可复现的结果。断层附近的地震不一定发生在该断层上。',
             '清单为通用示例，不能用于真实应急决策。'
           ] },
           { links: [{ label: '数据来源、方法与局限性（完整版）', route: '/dataSources' }] }
@@ -338,7 +341,10 @@ export const GUIDE = {
             'Rapid parameters are revised: the scenario page shows the "EMSC update" time, and "Refresh parameters" loads the latest values and recomputes the results.',
             'The selected earthquake\'s parameters are stored in the URL, so reloading or sharing the link gives the same result even if the live service is unavailable.'
           ] },
-          { note: 'No file upload is needed or supported. The historical earthquake layer on the maps is still a snapshot updated by the maintainer; the live list is not affected.' },
+          { h: 'Catalogue: snapshot plus real-time update' },
+          { p: 'The European catalogue (M ≥ 4.5) used by the map layers, site check and fault activity is a pre-processed snapshot. When a page opens, the system asks EMSC for earthquakes after the snapshot and includes them in maps and statistics. A green bar states "snapshot to <date>, plus N later events".' },
+          { p: 'Click "Snapshot only" on that bar to add cat=snapshot to the URL: all statistics then use the snapshot only, and the same link always gives the same result. Use this for reports or links that others should be able to check. The detailed case-study catalogues are always snapshots.' },
+          { note: 'No file upload is needed or supported.' },
           { note: 'Magnitudes in EMSC bulletins are not always moment magnitude Mw (they may be mb or ML); the system treats them as Mw. Parameters may also be revised in the first hours after an earthquake.' }
         ]
       },
@@ -385,7 +391,7 @@ export const GUIDE = {
           { ul: [
             'The intensity equation ignores site amplification; fault scenarios approximate the rupture by the fault trace.',
             'The population grid has 5 km cells, so totals near class boundaries are approximate.',
-            'The historical catalogue on the maps is a snapshot; the live list shows EMSC rapid solutions that may be revised. An earthquake near a fault did not necessarily occur on it.',
+            'Real-time additions and the live list are EMSC rapid solutions that may be revised; "Snapshot only" gives reproducible results. An earthquake near a fault did not necessarily occur on it.',
             'The checklist is a generic example and must not be used for real emergency decisions.'
           ] },
           { links: [{ label: 'Data sources, methods and limitations (full version)', route: '/dataSources' }] }
@@ -531,7 +537,10 @@ export const GUIDE = {
             'Schnellparameter werden überarbeitet: Die Szenarioseite zeigt den „EMSC-Stand“; „Parameter aktualisieren“ lädt die neuesten Werte und berechnet neu.',
             'Die Parameter des gewählten Erdbebens stehen in der URL: Neuladen oder Teilen ergibt dasselbe Ergebnis, auch wenn der Echtzeitdienst nicht erreichbar ist.'
           ] },
-          { note: 'Ein Hochladen von Dateien ist weder nötig noch vorgesehen. Die Ebene der historischen Erdbeben in den Karten bleibt ein Datenstand, der vom Betreuer aktualisiert wird; die Echtzeitliste ist davon unabhängig.' },
+          { h: 'Katalog: Datenstand plus Echtzeitergänzung' },
+          { p: 'Der europäische Katalog (M ≥ 4,5) für Kartenebenen, Standortcheck und Störungsaktivität ist ein vorab aufbereiteter Datenstand. Beim Öffnen einer Seite fragt das System beim EMSC die Erdbeben nach diesem Stand ab und bezieht sie in Karten und Statistiken ein. Ein grüner Hinweis nennt „Datenstand bis <Datum>, dazu N spätere Ereignisse“.' },
+          { p: 'Ein Klick auf „Nur Datenstand“ ergänzt die URL um cat=snapshot: Alle Statistiken verwenden dann nur den Datenstand, und derselbe Link liefert immer dasselbe Ergebnis. Das empfiehlt sich für Berichte oder Links, die andere nachprüfen sollen. Die detaillierten Kataloge der Fallstudiengebiete sind immer ein Datenstand.' },
+          { note: 'Ein Hochladen von Dateien ist weder nötig noch vorgesehen.' },
           { note: 'Magnituden in EMSC-Meldungen sind nicht immer Momentmagnituden Mw (auch mb oder ML möglich); das System behandelt sie als Mw. In den ersten Stunden nach einem Beben können sich die Parameter noch ändern.' }
         ]
       },
@@ -578,7 +587,7 @@ export const GUIDE = {
           { ul: [
             'Die Intensitätsgleichung berücksichtigt keine Standorteffekte; Störungsszenarien nähern den Bruch durch die Störungsspur an.',
             'Das Bevölkerungsraster hat 5-km-Zellen, Summen nahe den Klassengrenzen sind daher nur näherungsweise.',
-            'Der historische Katalog in den Karten ist ein Datenstand; die Echtzeitliste zeigt EMSC-Schnellbestimmungen, die sich ändern können. Ein Erdbeben nahe einer Störung muss nicht an ihr stattgefunden haben.',
+            'Echtzeitergänzungen und die Echtzeitliste sind EMSC-Schnellbestimmungen, die sich ändern können; „Nur Datenstand“ liefert reproduzierbare Ergebnisse. Ein Erdbeben nahe einer Störung muss nicht an ihr stattgefunden haben.',
             'Die Checkliste ist ein allgemeines Beispiel und darf nicht für echte Einsatzentscheidungen verwendet werden.'
           ] },
           { links: [{ label: 'Datenquellen, Methoden und Grenzen (vollständig)', route: '/dataSources' }] }

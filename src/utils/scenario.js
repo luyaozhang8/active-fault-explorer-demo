@@ -30,6 +30,15 @@ export function modelOf(s) {
   return s.source === 'fault' ? 'rrup' : 'rhyp'
 }
 
+// 目录中的地震 → 情景 URL 参数（实时补齐的地震带上参数，刷新和分享时不依赖实时服务）
+export function quakeScenarioQuery(q) {
+  if (!q.live) return { src: 'emsc', id: q.id }
+  return {
+    src: 'emsc', id: q.id, lon: String(q.lon), lat: String(q.lat), depth: String(q.depthKm), mag: String(q.mag),
+    mt: q.magType || undefined, t: q.isoTime || q.time, region: q.region || undefined, upd: q.lastUpdate || undefined
+  }
+}
+
 // 情景类型文案键：scenario.kind.<key>
 export function kindKey(s) {
   return s.live ? 'emscLive' : s.source
@@ -50,7 +59,9 @@ export function resolveScenario(data, q) {
     }
     return {
       source: 'emsc', emscId: e.id, lon: e.lon, lat: e.lat, depthKm: e.depthKm, mw: e.mag,
-      magType: e.magType, timeUtc: e.time, region: e.region, date: e.date
+      magType: e.magType, timeUtc: e.isoTime || e.time, region: e.region, date: e.date,
+      // 快照之后由 EMSC 实时补齐的地震，按实时地震处理（参数写入 URL）
+      live: e.live || undefined, lastUpdate: e.lastUpdate || ''
     }
   }
   if (q.src === 'fault' && q.fault) {

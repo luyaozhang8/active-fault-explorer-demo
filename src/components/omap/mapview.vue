@@ -63,6 +63,7 @@ import { click } from "ol/events/condition";
 import QiuSuo1 from "@/ols/layer/qiusuo1";
 import { mapActions, mapGetters } from "vuex";
 import { DATA_FILES, DATA_ATTRIBUTION } from '@/public/data/sidebardata.js';
+import { catalogueSupplement } from '@/utils/emscLive';
 
 
 // HTML 转义（弹窗内容来自外部数据）
@@ -407,6 +408,12 @@ export default {
         const load = this.layerCache[id] || (this.layerCache[id] = fetch(`${process.env.BASE_URL}data/${file}`).then(r => {
           if (!r.ok) throw new Error(r.status);
           return r.json();
+        }).then(fc => {
+          // 欧洲地震目录：快照之后的地震由 EMSC 实时补齐（URL 中 cat=snapshot 时只用快照；补齐失败时只用快照）
+          if (id !== 'eu_quakes' || this.$route.query.cat === 'snapshot') return fc;
+          return catalogueSupplement(fc.features)
+            .then(sup => ({ ...fc, features: fc.features.concat(sup.features) }))
+            .catch(err => { console.warn('EMSC supplement', err); return fc; });
         }));
         let geojsonData;
         try {

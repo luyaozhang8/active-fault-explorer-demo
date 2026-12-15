@@ -15,6 +15,7 @@
         </span>
       </div>
       <p class="lead">{{ $t('charting.maker.lead.' + kind) }}</p>
+      <CatalogueStatus v-if="kind !== 'impact'" :catalogue="catalogue"></CatalogueStatus>
 
       <div v-if="loading" class="state"><i class="el-icon-loading"></i> {{ $t('site.loading') }}</div>
       <template v-else>
@@ -131,7 +132,8 @@ import { buffer as bufferExtent, getWidth, getHeight, getCenter } from 'ol/exten
 import { Style, Stroke, Fill, Text, RegularShape, Circle as CircleStyle } from 'ol/style'
 import { defaults as defaultControls, ScaleLine } from 'ol/control'
 import DragBox from 'ol/interaction/DragBox'
-import { loadAnalysisDataCached, siteReport, rankFaults, CASE_AREAS } from '@/utils/faultAnalysis'
+import { loadAnalysisDataCached, siteReport, rankFaults, CASE_AREAS, catalogueModeOf } from '@/utils/faultAnalysis'
+import CatalogueStatus from '@/components/CatalogueStatus.vue'
 import { MMI_CLASSES, inRange, toRoman, predictMMI } from '@/utils/ipe'
 import { resolveScenario, scenarioQuery, modelOf, fmtMw, loadTowns, computeExposure, lastScenarioQuery } from '@/utils/scenario'
 import { computeIntensity } from '@/utils/intensityClient'
@@ -174,6 +176,7 @@ const KIND_OF_ROUTE = { activeFaultSurvey: 'survey', lossAssessmentMaps: 'impact
 
 export default {
   name: 'ChartMaker',
+  components: { CatalogueStatus },
   props: {
     routeId: { type: String, required: true }
   },
@@ -198,6 +201,7 @@ export default {
       result: null,
       exposure: null,
       lastScenario: null,
+      catalogue: null, // 历史目录的数据状态（ad 不放入 data，单独保存这一项）
       // activity
       radius: 20,
       countMap: null,
@@ -276,7 +280,8 @@ export default {
       this.initMap()
       try {
         const base = process.env.BASE_URL + 'data/'
-        this.ad = await loadAnalysisDataCached(base)
+        this.ad = await loadAnalysisDataCached(base, catalogueModeOf(q))
+        this.catalogue = this.ad.catalogue
         if (this.kind === 'impact') this.towns = (await loadTowns(base)).rows
       } catch (e) {
         console.error(e)
@@ -591,6 +596,7 @@ export default {
       if (this.info.org) q.org = this.info.org
       if (this.info.author) q.author = this.info.author
       if (!this.overview) q.ov = '0'
+      if (this.$route.query.cat === 'snapshot') q.cat = 'snapshot' // 历史目录模式（见 CatalogueStatus）
       Object.keys(q).forEach(k => q[k] === undefined && delete q[k])
       const cur = this.$route.query
       const same = Object.keys(q).length === Object.keys(cur).length && Object.keys(q).every(k => String(q[k]) === String(cur[k]))
@@ -658,7 +664,11 @@ export default {
     sources() {
       const t = k => this.$t('charting.maker.src.' + k)
       const efsm = `${t('faults')}: EFSM20 — European Fault-Source Model 2020 (EFEHR/INGV), doi:10.13127/efsm20, CC BY 4.0`
-      const emsc = `${t('quakes')}: EMSC-CSEM, SeismicPortal FDSN event service (seismicportal.eu), CC BY 4.0`
+      // 历史目录的数据状态：快照截至日期，以及实时补齐（如有）
+      const c = this.ad && this.ad.catalogue
+      const cs = !c ? '' : c.mode === 'snapshot' || c.error ? this.$t('catStatus.mapSnapshot', { d: c.snapshotEnd })
+        : this.$t('catStatus.mapLive', { d: c.snapshotEnd, n: c.added, t: String(c.checkedAt).replace('T', ' ').slice(0, 16) })
+      const emsc = `${t('quakes')}: EMSC-CSEM, SeismicPortal FDSN event service (seismicportal.eu), CC BY 4.0${cs ? '; ' + cs : ''}`
       const base = `${t('basemap')}: Esri World Light Gray Canvas — ${ESRI_COPYRIGHT}`
       if (this.kind === 'survey') {
         return [

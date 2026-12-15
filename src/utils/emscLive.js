@@ -129,3 +129,65 @@ export function liveQuery(e) {
     upd: e.lastUpdate || undefined
   }
 }
+
+/* ---------------- 历史目录的实时补齐 ---------------- */
+
+// "2026-11-24 15:39:45 UTC" → "2026-11-24T15:39:45Z"
+function snapshotTimeToIso(t) {
+  return String(t).replace(' UTC', 'Z').replace(' ', 'T')
+}
+
+// 实时地震 → 与 eu_quakes.geojson（scripts/build_data.py）相同格式的要素，另加 live / lastUpdate / isoTime
+export function toCatalogueFeature(e) {
+  return {
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [e.lon, e.lat] },
+    properties: {
+      time: String(e.time).replace('T', ' ').slice(0, 19) + ' UTC',
+      mag: e.mag, magType: e.magType, depthKm: e.depthKm, region: e.region, eventId: e.id, source: 'EMSC',
+      live: true, lastUpdate: e.lastUpdate, isoTime: e.time
+    }
+  }
+}
+
+const supplementCache = {}
+
+/*
+ * 欧洲目录快照（M ≥ 4.5，范围同 LIVE_BBOX）之后的新地震。
+ * 从快照中最晚一次地震的时刻起查询 EMSC，去掉快照中已有的事件编号。
+ * 返回 { features, snapshotEnd, checkedAt }；同一快照只查询一次（页面之间共用）。
+ */
+export function catalogueSupplement(snapshotFeatures, { minMag = 4.5, timeoutMs = 6000 } = {}) {
+  let last = ''
+  const ids = new Set()
+  for (const f of snapshotFeatures) {
+    const t = f.properties.time
+    if (t > last) last = t
+    ids.add(f.properties.eventId)
+  }
+  const startIso = snapshotTimeToIso(last)
+  if (!supplementCache[startIso]) {
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+    const [w, s, e, n] = LIVE_BBOX
+    const q = new URLSearchParams({
+      format: 'json', start: startIso.replace('Z', ''), minmag: String(minMag), orderby: 'time', limit: '1000',
+      minlat: String(s), maxlat: String(n), minlon: String(w), maxlon: String(e)
+    })
+    supplementCache[startIso] = fetch(FDSN + '?' + q, { signal: ctrl.signal })
+      .then(async r => {
+        if (r.status === 204) return []
+        if (!r.ok) throw new Error('EMSC ' + r.status)
+        const d = await r.json()
+        return (d.features || []).map(parseFeature).filter(x => keep(x, minMag))
+      })
+      .then(list => ({
+        features: list.filter(x => !ids.has(x.id)).map(toCatalogueFeature),
+        snapshotEnd: last.slice(0, 10),
+        checkedAt: new Date().toISOString()
+      }))
+      .catch(err => { delete supplementCache[startIso]; throw err })
+      .finally(() => clearTimeout(timer))
+  }
+  return supplementCache[startIso]
+}

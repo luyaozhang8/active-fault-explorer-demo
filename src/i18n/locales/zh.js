@@ -865,7 +865,7 @@ export default {
       exposure: '暴露：300 km 内每个 GeoNames 城镇计算预测烈度 ±1σ；各烈度区人口取自 GHS-POP 2020 人口格网，由 1 km 汇总为 5 km 格子，每个格子按中心点的预测烈度归类。',
       checklist: '清单：独立数据文件中的规则把烈度和受影响城镇转换为四个时段的通用示例行动。',
       activity: '断层活动性：每条 EFSM20 断层迹线 10、20 或 30 km 内的 EMSC 地震次数（M ≥ 4.5，1998 年以来）。',
-      live: '实时地震：网页直接调用 EMSC 地震查询服务（最近 7、30 或 90 天）并订阅 WebSocket 推送，只保留研究区内的天然地震；所选地震的参数写入网址，刷新和分享时不依赖实时服务。'
+      live: '实时地震：网页直接调用 EMSC 地震查询服务并订阅 WebSocket 推送，只保留研究区内的天然地震。欧洲目录（M ≥ 4.5）在快照之后的地震会在页面打开时由 EMSC 补齐，并注明快照截至日期；网址加 cat=snapshot 时只用快照，结果可复现。所选实时地震的参数写入网址。'
     },
     limitsTitle: '局限性',
     limits: {
@@ -925,5 +925,14 @@ export default {
     notFoundRemote: 'EMSC 中找不到这次地震（可能已被删除或合并）。',
     unchanged: '参数没有变化。',
     changed: '已更新为 EMSC 最新参数。'
+  },
+  catStatus: {
+    live: '历史目录：快照截至 {d}，另由 EMSC 实时补齐 {n} 次（查询于 {t} UTC）。',
+    snapshot: '历史目录：仅用快照（截至 {d}），结果可复现。',
+    error: '历史目录：快照截至 {d}；EMSC 实时补齐暂不可用。',
+    useSnapshot: '仅用快照',
+    useLive: '包含实时补齐',
+    mapLive: '目录快照截至 {d}，另实时补齐 {n} 次（查询于 {t} UTC）',
+    mapSnapshot: '目录快照截至 {d}'
   }
 }

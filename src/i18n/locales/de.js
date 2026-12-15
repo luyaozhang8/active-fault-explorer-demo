@@ -865,7 +865,7 @@ export default {
       exposure: 'Exposition: vorhergesagte Intensität ±1σ für jeden GeoNames-Ort innerhalb von 300 km; Bevölkerung je Intensitätsklasse aus dem GHS-POP-Raster 2020, von 1-km- zu 5-km-Zellen zusammengefasst und jede Zelle nach der Intensität im Mittelpunkt eingeordnet.',
       checklist: 'Checkliste: Regeln in einer separaten Datendatei setzen Intensitäten und betroffene Orte in allgemeine, beispielhafte Maßnahmen in vier Zeitfenstern um.',
       activity: 'Störungsaktivität: Anzahl der EMSC-Erdbeben (M ≥ 4,5, seit 1998) im Umkreis von 10, 20 oder 30 km um jede EFSM20-Störungsspur.',
-      live: 'Echtzeit-Erdbeben: Die Seite fragt den EMSC-Ereignisdienst direkt ab (letzte 7, 30 oder 90 Tage) und abonniert dessen WebSocket; berücksichtigt werden nur natürliche Erdbeben im Untersuchungsgebiet. Die Parameter des gewählten Erdbebens stehen in der URL, sodass Neuladen und Teilen nicht vom Echtzeitdienst abhängen.'
+      live: 'Echtzeit-Erdbeben: Die Seite fragt den EMSC-Ereignisdienst direkt ab und abonniert dessen WebSocket; berücksichtigt werden nur natürliche Erdbeben im Untersuchungsgebiet. Ereignisse nach dem Stand des europäischen Katalogs (M ≥ 4,5) werden beim Öffnen einer Seite aus dem EMSC ergänzt, der Datenstand wird angezeigt; mit cat=snapshot in der URL wird nur der Datenstand verwendet, die Ergebnisse sind dann reproduzierbar. Die Parameter eines gewählten Echtzeit-Erdbebens stehen in der URL.'
     },
     limitsTitle: 'Grenzen',
     limits: {
@@ -925,5 +925,14 @@ export default {
     notFoundRemote: 'Das EMSC führt dieses Erdbeben nicht mehr (möglicherweise gelöscht oder zusammengeführt).',
     unchanged: 'Die Parameter sind unverändert.',
     changed: 'Auf die neuesten EMSC-Parameter aktualisiert.'
+  },
+  catStatus: {
+    live: 'Katalog: Datenstand bis {d}, dazu {n} spätere Ereignisse aus EMSC-Echtzeit (abgefragt {t} UTC).',
+    snapshot: 'Katalog: nur Datenstand (bis {d}); Ergebnisse sind reproduzierbar.',
+    error: 'Katalog: Datenstand bis {d}; EMSC-Echtzeitergänzung derzeit nicht verfügbar.',
+    useSnapshot: 'Nur Datenstand',
+    useLive: 'Mit Echtzeitergänzung',
+    mapLive: 'Katalogstand bis {d}, dazu {n} spätere Ereignisse (Echtzeit, abgefragt {t} UTC)',
+    mapSnapshot: 'Katalogstand bis {d}'
   }
 }
