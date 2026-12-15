@@ -736,7 +736,8 @@ export default {
     kind: {
       emsc: '真实地震（EMSC 目录）',
       fault: '假设情景，并非预测',
-      manual: '手动输入，假设情景'
+      manual: '手动输入，假设情景',
+      emscLive: '真实地震（EMSC 实时速报）'
     },
     manualName: '情景地震 Mw {mw}',
     toChecklist: '生成震后 12 小时行动清单',
@@ -838,7 +839,7 @@ export default {
       credit: '署名 / 引用'
     },
     use: {
-      emsc: '地震点、真实地震情景、断层活动性统计',
+      emsc: '地震点、真实地震情景、断层活动性；最新地震列表与新地震推送（实时）',
       efsm20: '欧洲断层；情景震级（模型最大震级）和深度',
       qafi: '第四纪断层，穆尔西亚 / 洛尔卡案例区',
       noafaults: '活动断层，科林斯湾案例区',
@@ -863,7 +864,8 @@ export default {
       grid: '烈度分区：震中 300 km 内 2.5 km 网格，在 Web Worker 中按 MMI 分级生成等值面。',
       exposure: '暴露：300 km 内每个 GeoNames 城镇计算预测烈度 ±1σ；各烈度区人口取自 GHS-POP 2020 人口格网，由 1 km 汇总为 5 km 格子，每个格子按中心点的预测烈度归类。',
       checklist: '清单：独立数据文件中的规则把烈度和受影响城镇转换为四个时段的通用示例行动。',
-      activity: '断层活动性：每条 EFSM20 断层迹线 10、20 或 30 km 内的 EMSC 地震次数（M ≥ 4.5，1998 年以来）。'
+      activity: '断层活动性：每条 EFSM20 断层迹线 10、20 或 30 km 内的 EMSC 地震次数（M ≥ 4.5，1998 年以来）。',
+      live: '实时地震：网页直接调用 EMSC 地震查询服务（最近 7、30 或 90 天）并订阅 WebSocket 推送，只保留研究区内的天然地震；所选地震的参数写入网址，刷新和分享时不依赖实时服务。'
     },
     limitsTitle: '局限性',
     limits: {
@@ -898,5 +900,30 @@ export default {
   },
   guide: {
     nav: '使用说明'
+  },
+  live: {
+    title: '最新地震（EMSC 实时）',
+    status: {
+      connecting: '正在连接…',
+      live: '实时推送已连接',
+      offline: '推送未连接，正在重试'
+    },
+    days: '最近 {n} 天',
+    refresh: '刷新',
+    error: '无法连接 EMSC，请稍后重试。',
+    none: '最近 {n} 天内研究区没有 M ≥ {m} 的地震。',
+    new: '新',
+    note: '范围：欧洲及周边（经度 −25° 至 45°，纬度 34° 至 72°）。速报参数可能修订，震级类型不一定是 Mw。烈度公式只适用于 M 5.0–7.9，灰色震级低于 5.0，不计算烈度。',
+    credit: '数据：EMSC-CSEM 实时服务（地震查询 + WebSocket 推送），CC BY 4.0',
+    loadedAt: '列表获取于 {t}',
+    notifyTitle: '新地震（EMSC）',
+    backToList: '← 最新地震',
+    updated: 'EMSC 参数更新',
+    refreshParams: '刷新参数',
+    prelim: '这是 EMSC 实时速报，参数在震后数小时内可能修订。点「刷新参数」获取最新值。',
+    deep: '震源深度 {d} km，可能不是地壳内的浅源地震；Allen et al. (2012) 针对活动地壳区地震，结果仅供参考。',
+    notFoundRemote: 'EMSC 中找不到这次地震（可能已被删除或合并）。',
+    unchanged: '参数没有变化。',
+    changed: '已更新为 EMSC 最新参数。'
   }
 }

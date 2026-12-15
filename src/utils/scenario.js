@@ -5,7 +5,7 @@
  *   source: 'emsc' | 'fault' | 'manual'  // 真实地震 / 断层情景 / 手动输入（应急表单）
  *   name, lon, lat, depthKm, mw
  *   timeUtc?    真实地震的发震时刻（ISO 或 EMSC 字符串）
- *   emscId?     source = 'emsc'
+ *   emscId?     source = 'emsc'；live = true 表示 EMSC 实时地震（不在本地目录，参数来自 URL）
  *   faultId?    source = 'fault'，按断层迹线计算 R_rup
  * }
  */
@@ -30,11 +30,24 @@ export function modelOf(s) {
   return s.source === 'fault' ? 'rrup' : 'rhyp'
 }
 
+// 情景类型文案键：scenario.kind.<key>
+export function kindKey(s) {
+  return s.live ? 'emscLive' : s.source
+}
+
 // 由 URL 参数生成情景对象；找不到时返回 null
 export function resolveScenario(data, q) {
   if (q.src === 'emsc' && q.id) {
     const e = findQuake(data, q.id)
-    if (!e) return null
+    if (!e) {
+      // 不在本地目录中：EMSC 实时地震，参数来自 URL（见 utils/emscLive.js liveQuery）
+      const lon = Number(q.lon); const lat = Number(q.lat); const mag = Number(q.mag); const depthKm = Number(q.depth)
+      if (![lon, lat, mag, depthKm].every(isFinite)) return null
+      return {
+        source: 'emsc', live: true, emscId: q.id, lon, lat, depthKm, mw: mag, magType: q.mt || '',
+        timeUtc: q.t || null, region: q.region || '', date: String(q.t || '').slice(0, 10), lastUpdate: q.upd || ''
+      }
+    }
     return {
       source: 'emsc', emscId: e.id, lon: e.lon, lat: e.lat, depthKm: e.depthKm, mw: e.mag,
       magType: e.magType, timeUtc: e.time, region: e.region, date: e.date
@@ -70,6 +83,12 @@ export function resolveScenario(data, q) {
 
 // 情景 → URL 参数（与 resolveScenario 对应）
 export function scenarioQuery(s) {
+  if (s.source === 'emsc' && s.live) {
+    return {
+      src: 'emsc', id: s.emscId, lon: String(s.lon), lat: String(s.lat), depth: String(s.depthKm), mag: String(s.mw),
+      mt: s.magType || undefined, t: s.timeUtc || undefined, region: s.region || undefined, upd: s.lastUpdate || undefined
+    }
+  }
   if (s.source === 'emsc') return { src: 'emsc', id: s.emscId }
   if (s.source === 'fault') return { src: 'fault', fault: s.faultId, mw: fmtMw(s.mw), depth: String(s.depthKm) }
   return { src: 'manual', lon: String(s.lon), lat: String(s.lat), mw: fmtMw(s.mw), depth: String(s.depthKm), name: s.manualName || undefined }

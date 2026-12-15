@@ -34,6 +34,14 @@ A scenario starts from a real EMSC earthquake (click it on any map) or from an E
 ("Simulate an earthquake on this fault"). Its state is in the URL, e.g.
 `#/scenario?src=emsc&id=20161030_0000029` or `#/scenario?src=fault&fault=ITCF00Q&mw=6.66`.
 
+Real-time earthquakes (`src/utils/emscLive.js`): with no scenario selected, the page lists recent
+earthquakes in Europe and surroundings from the EMSC FDSN event service (last 7/30/90 days,
+M ≥ 4.0/4.5/5.0) and subscribes to the EMSC WebSocket feed
+(`wss://www.seismicportal.eu/standing_order/websocket`, CC BY 4.0) for new events, called
+directly from the browser. A selected live event is encoded in the URL
+(`src=emsc&id=…&lon=…&lat=…&depth=…&mag=…&mt=…&t=…`), so reloads and shared links do not depend
+on the live service; "Refresh parameters" fetches the latest EMSC solution by `eventid`.
+
 - Intensity: the Allen, Wald & Worden (2012) intensity prediction equation for active crustal
   regions (J. Seismol. 16, 409–433), valid for Mw 5.0–7.9 within 300 km. Real earthquakes use the
   hypocentral-distance version. Fault scenarios use the rupture-distance version, with the rupture

@@ -736,7 +736,8 @@ export default {
     kind: {
       emsc: 'Reales Erdbeben (EMSC-Katalog)',
       fault: 'Hypothetisches Szenario – keine Vorhersage',
-      manual: 'Manuelle Eingabe – hypothetisch'
+      manual: 'Manuelle Eingabe – hypothetisch',
+      emscLive: 'Reales Erdbeben (EMSC-Echtzeit)'
     },
     manualName: 'Szenariobeben Mw {mw}',
     toChecklist: '12-Stunden-Checkliste erstellen',
@@ -838,7 +839,7 @@ export default {
       credit: 'Namensnennung / Zitat'
     },
     use: {
-      emsc: 'Erdbebenpunkte, Szenarien realer Erdbeben, Zählung der Störungsaktivität',
+      emsc: 'Erdbebenpunkte, Szenarien realer Erdbeben, Störungsaktivität; Liste aktueller Erdbeben und Meldung neuer Ereignisse (Echtzeit)',
       efsm20: 'Störungen in ganz Europa; Szenario-Magnitude (Modellmaximum) und Tiefe',
       qafi: 'Quartäre Störungen, Fallstudie Murcia / Lorca',
       noafaults: 'Aktive Störungen, Fallstudie Golf von Korinth',
@@ -863,7 +864,8 @@ export default {
       grid: 'Intensitätszonen: 2,5-km-Raster im Umkreis von 300 km um das Epizentrum, in einem Web Worker in MMI-Klassen konturiert.',
       exposure: 'Exposition: vorhergesagte Intensität ±1σ für jeden GeoNames-Ort innerhalb von 300 km; Bevölkerung je Intensitätsklasse aus dem GHS-POP-Raster 2020, von 1-km- zu 5-km-Zellen zusammengefasst und jede Zelle nach der Intensität im Mittelpunkt eingeordnet.',
       checklist: 'Checkliste: Regeln in einer separaten Datendatei setzen Intensitäten und betroffene Orte in allgemeine, beispielhafte Maßnahmen in vier Zeitfenstern um.',
-      activity: 'Störungsaktivität: Anzahl der EMSC-Erdbeben (M ≥ 4,5, seit 1998) im Umkreis von 10, 20 oder 30 km um jede EFSM20-Störungsspur.'
+      activity: 'Störungsaktivität: Anzahl der EMSC-Erdbeben (M ≥ 4,5, seit 1998) im Umkreis von 10, 20 oder 30 km um jede EFSM20-Störungsspur.',
+      live: 'Echtzeit-Erdbeben: Die Seite fragt den EMSC-Ereignisdienst direkt ab (letzte 7, 30 oder 90 Tage) und abonniert dessen WebSocket; berücksichtigt werden nur natürliche Erdbeben im Untersuchungsgebiet. Die Parameter des gewählten Erdbebens stehen in der URL, sodass Neuladen und Teilen nicht vom Echtzeitdienst abhängen.'
     },
     limitsTitle: 'Grenzen',
     limits: {
@@ -898,5 +900,30 @@ export default {
   },
   guide: {
     nav: 'Handbuch'
+  },
+  live: {
+    title: 'Aktuelle Erdbeben (EMSC-Echtzeit)',
+    status: {
+      connecting: 'Verbinde…',
+      live: 'Echtzeitdienst verbunden',
+      offline: 'Nicht verbunden, neuer Versuch'
+    },
+    days: 'Letzte {n} Tage',
+    refresh: 'Aktualisieren',
+    error: 'EMSC ist nicht erreichbar. Bitte später erneut versuchen.',
+    none: 'Keine Erdbeben mit M ≥ {m} im Untersuchungsgebiet in den letzten {n} Tagen.',
+    new: 'Neu',
+    note: 'Gebiet: Europa und Umgebung (Länge −25° bis 45°, Breite 34° bis 72°). Schnellparameter können sich ändern, und der Magnitudentyp ist nicht immer Mw. Die Intensitätsgleichung gilt für M 5,0–7,9; grau dargestellte Magnituden liegen unter 5,0, dafür wird keine Intensität berechnet.',
+    credit: 'Daten: EMSC-CSEM-Echtzeitdienste (Ereignisabfrage + WebSocket), CC BY 4.0',
+    loadedAt: 'Liste geladen um {t}',
+    notifyTitle: 'Neues Erdbeben (EMSC)',
+    backToList: '← Aktuelle Erdbeben',
+    updated: 'EMSC-Stand',
+    refreshParams: 'Parameter aktualisieren',
+    prelim: 'Dies ist eine EMSC-Schnellbestimmung; die Parameter können sich in den ersten Stunden ändern. Mit „Parameter aktualisieren“ die neuesten Werte laden.',
+    deep: 'Herdtiefe {d} km: möglicherweise kein flaches Krustenbeben. Allen et al. (2012) gilt für aktive Krustenregionen; das Ergebnis ist daher nur eingeschränkt aussagekräftig.',
+    notFoundRemote: 'Das EMSC führt dieses Erdbeben nicht mehr (möglicherweise gelöscht oder zusammengeführt).',
+    unchanged: 'Die Parameter sind unverändert.',
+    changed: 'Auf die neuesten EMSC-Parameter aktualisiert.'
   }
 }

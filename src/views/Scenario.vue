@@ -15,10 +15,15 @@
             <el-button size="small" @click="open({ src: 'emsc', id: NORCIA_ID })">{{ $t('scenario.exampleQuake') }}</el-button>
             <el-button size="small" @click="open({ src: 'fault', fault: 'ITCF00Q' })">{{ $t('scenario.exampleFault') }}</el-button>
           </div>
+          <!-- EMSC 实时地震：选择一次最近的地震生成情景 -->
+          <LiveQuakes :days="liveDays" :min-mag="liveMinMag" @open="openLive" @params="setLiveParams"></LiveQuakes>
         </template>
 
         <template v-else>
-          <div class="kind" :class="scenario.source">{{ $t('scenario.kind.' + scenario.source) }}</div>
+          <div class="kind-row">
+            <div class="kind" :class="[scenario.source, { live: scenario.live }]">{{ $t('scenario.kind.' + kindKey(scenario)) }}</div>
+            <a class="to-list" @click="open({})">{{ $t('live.backToList') }}</a>
+          </div>
           <h2>{{ scenarioName }}</h2>
           <p class="terms">{{ $t('scenario.terms') }}</p>
 
@@ -54,6 +59,15 @@
               <span>{{ $t('scenario.model') }}</span>
               <span>{{ scenario.source === 'fault' ? $t('scenario.modelRrup') : $t('scenario.modelRhyp') }}</span>
             </div>
+            <div v-if="scenario.live" class="row">
+              <span>{{ $t('live.updated') }}</span>
+              <span>{{ scenario.lastUpdate ? utcText(scenario.lastUpdate) + ' UTC' : '—' }}
+                <el-button type="text" size="mini" icon="el-icon-refresh" :loading="refreshing" @click="refreshLive">{{ $t('live.refreshParams') }}</el-button>
+              </span>
+            </div>
+            <p v-if="refreshMsg" class="muted small">{{ refreshMsg }}</p>
+            <p v-if="scenario.live" class="note">{{ $t('live.prelim') }}</p>
+            <p v-if="deepNote" class="note">{{ deepNote }}</p>
             <p v-if="magTypeNote" class="note">{{ magTypeNote }}</p>
             <p v-if="scenario.source === 'fault'" class="note">{{ faultNote }}</p>
           </section>
@@ -156,7 +170,9 @@ import ScenarioMap from '@/components/ScenarioMap.vue'
 import FeltComparison, { FELT_DATA } from '@/components/FeltComparison.vue'
 import { loadAnalysisDataCached } from '@/utils/faultAnalysis'
 import { MMI_CLASSES, inRange, toRoman, predictMMI } from '@/utils/ipe'
-import { resolveScenario, scenarioQuery, modelOf, fmtMw, loadTowns, computeExposure, loadPopCells, levelPop } from '@/utils/scenario'
+import { resolveScenario, scenarioQuery, modelOf, fmtMw, loadTowns, computeExposure, loadPopCells, levelPop, kindKey } from '@/utils/scenario'
+import LiveQuakes from '@/components/LiveQuakes.vue'
+import { liveQuery, fetchEvent } from '@/utils/emscLive'
 import { computeIntensity } from '@/utils/intensityClient'
 
 // 2016-10-30 诺尔恰 M6.5（EMSC 事件编号，用于示例入口）
@@ -164,7 +180,7 @@ const NORCIA_ID = '20161030_0000029'
 
 export default {
   name: 'Scenario',
-  components: { AnalysisHeader, ScenarioMap, FeltComparison },
+  components: { AnalysisHeader, ScenarioMap, FeltComparison, LiveQuakes },
   data() {
     return {
       NORCIA_ID,
@@ -179,13 +195,28 @@ export default {
       exposure: null,
       classes: MMI_CLASSES,
       copied: false,
-      feltOpen: false
+      feltOpen: false,
+      refreshing: false,
+      refreshMsg: ''
     }
   },
   computed: {
     hasFelt() {
       const s = this.scenario
       return !!(s && s.source === 'emsc' && FELT_DATA[s.emscId])
+    },
+    liveDays() {
+      const d = Number(this.$route.query.days)
+      return [7, 30, 90].includes(d) ? d : 30
+    },
+    liveMinMag() {
+      const m = Number(this.$route.query.minmag)
+      return [4, 4.5, 5].includes(m) ? m : 4.5
+    },
+    // 深源地震提示：Allen et al. (2012) 针对活动地壳区（浅源）地震；40 km 为本演示采用的提示阈值
+    deepNote() {
+      const s = this.scenario
+      return s && s.source === 'emsc' && s.depthKm > 40 ? this.$t('live.deep', { d: Math.round(s.depthKm) }) : ''
     },
     inRange() {
       return this.scenario ? inRange(this.scenario.mw) : false
@@ -245,6 +276,7 @@ export default {
       this.result = null
       this.exposure = null
       const s = resolveScenario(this.ad, q)
+      if (!s || !this.scenario || s.emscId !== this.scenario.emscId) this.refreshMsg = ''
       this.scenario = s
       if (!s) {
         this.notFound = !!q.src
@@ -290,6 +322,39 @@ export default {
     },
     fmtMw(v) {
       return fmtMw(v)
+    },
+    kindKey(s) {
+      return kindKey(s)
+    },
+    utcText(t) {
+      return String(t).replace('T', ' ').slice(0, 19)
+    },
+    openLive(e) {
+      this.$router.push({ path: '/scenario', query: liveQuery(e) })
+    },
+    setLiveParams({ days, minMag }) {
+      this.$router.replace({ path: '/scenario', query: { days: String(days), minmag: String(minMag) } })
+    },
+    // 从 EMSC 取该地震的最新参数（速报参数可能修订），有变化时更新 URL 并重算
+    async refreshLive() {
+      const s = this.scenario
+      this.refreshing = true
+      this.refreshMsg = ''
+      try {
+        const e = await fetchEvent(s.emscId)
+        if (!e) {
+          this.refreshMsg = this.$t('live.notFoundRemote')
+        } else {
+          const q = liveQuery(e)
+          const same = ['lon', 'lat', 'depth', 'mag', 'mt'].every(k => String(q[k] || '') === String(this.$route.query[k] || ''))
+          this.refreshMsg = same ? this.$t('live.unchanged') : this.$t('live.changed')
+          if (!same || q.upd !== this.$route.query.upd) this.$router.replace({ path: '/scenario', query: q })
+        }
+      } catch (err) {
+        console.warn(err)
+        this.refreshMsg = this.$t('live.error')
+      }
+      this.refreshing = false
     },
     levelPop(e, level) {
       return levelPop(e, level)
@@ -383,6 +448,26 @@ export default {
 .kind.emsc {
   background: #e8f1fb;
   color: #1F60A7;
+}
+.kind-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.to-list {
+  font-size: 12px;
+  color: #1F60A7;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.to-list:hover {
+  text-decoration: underline;
+}
+.kind.emsc.live {
+  background: #fff1e6;
+  color: #b54708;
+  border: 1px solid #f9c99a;
 }
 .kind.fault,
 .kind.manual {

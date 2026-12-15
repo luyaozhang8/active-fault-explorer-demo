@@ -59,7 +59,7 @@ export const GUIDE = {
           { h: '地震情景与影响预评估' },
           { p: '情景有三种来源：' },
           { ul: [
-            '真实地震：取自 EMSC 目录。',
+            '真实地震：取自 EMSC 目录，或「最新地震」列表中的 EMSC 实时速报。',
             '断层情景：假设在某条断层上发生地震。',
             '手动输入：自己填写参数。'
           ] },
@@ -134,12 +134,18 @@ export const GUIDE = {
           } },
           { h: '如何录入一次真实地震' },
           { ol: [
-            '目录里已有的地震：在场地查询或断层活动性的地图上点击该地震，选「以此地震生成情景」。',
-            '刚发生、目录里还没有的地震：打开「震后 12 小时清单」表单，类型选「手动输入」。填入经纬度、震级、深度和发震时刻（UTC），这些参数从官方速报中抄录，如 EMSC、USGS 或当地地震部门。生成清单后，点「在情景页打开」查看烈度分区，再到「专题制图」出图。'
+            '刚发生的地震（推荐）：打开「地震情景」页（不选情景时），左侧面板下方是「最新地震（EMSC 实时）」列表。页面打开期间，新地震会通过 EMSC 实时推送自动出现，并弹出提示。点击一行即生成情景。',
+            '本地目录中的历史地震：在场地查询或断层活动性的地图上点击该地震，选「以此地震生成情景」。',
+            '其他来源的地震（例如 USGS 或本国地震部门的速报）：打开「震后 12 小时清单」表单，类型选「手动输入」，填入经纬度、震级、深度和发震时刻（UTC）。生成清单后，点「在情景页打开」查看烈度分区，再到「专题制图」出图。'
           ] },
-          { note: '目前不支持上传文件，也不会自动接收新地震：地震目录是数据快照，维护者重新运行数据脚本并重新部署后才会更新。' },
-          { h: '能否实时获取？' },
-          { p: '技术上可行。EMSC 提供实时推送新地震的接口（WebSocket，CC BY 4.0），它的地震查询接口也允许网页直接调用。接入后，系统可以在新地震发生几分钟内自动列出它，并一键生成情景。这一功能目前没有实现，属于可扩展项。' },
+          { h: '实时数据是怎么来的' },
+          { ul: [
+            '列表：网页直接查询 EMSC 地震服务，可选最近 7、30 或 90 天，最低震级 M 4.0、4.5 或 5.0。只列出欧洲及周边（与城镇、人口数据范围一致）。',
+            '推送：页面通过 WebSocket 订阅 EMSC 实时服务，新地震通常在发生后几分钟内到达。列表标题旁的绿点表示推送已连接。',
+            '速报参数会修订：情景页显示「EMSC 参数更新」时间，点「刷新参数」可取最新值，结果随之重算。',
+            '所选地震的参数写在网址里：刷新或分享链接时，即使实时服务不可用，看到的结果也不变。'
+          ] },
+          { note: '不需要也不支持上传文件。地图上的历史地震图层仍是数据快照，由维护者定期更新；实时列表不受影响。' },
           { note: 'EMSC 速报给出的震级不一定是矩震级 Mw（也可能是 mb、ML），本系统按 Mw 近似处理。震后最初几小时内，速报参数还可能修订。' }
         ]
       },
@@ -186,7 +192,7 @@ export const GUIDE = {
           { ul: [
             '烈度公式不考虑场地放大；断层情景用断层迹线近似破裂面。',
             '人口格网为 5 km 分辨率，烈度区边界附近的人口是近似值。',
-            '地震目录是快照，不是实时数据；断层附近的地震不一定发生在该断层上。',
+            '地图上的历史地震目录是快照；实时列表为 EMSC 速报，参数可能修订。断层附近的地震不一定发生在该断层上。',
             '清单为通用示例，不能用于真实应急决策。'
           ] },
           { links: [{ label: '数据来源、方法与局限性（完整版）', route: '/dataSources' }] }
@@ -246,7 +252,7 @@ export const GUIDE = {
           { h: 'Earthquake scenario & impact pre-assessment' },
           { p: 'A scenario can come from three sources:' },
           { ul: [
-            'A real earthquake from the EMSC catalogue.',
+            'A real earthquake from the EMSC catalogue, or an EMSC rapid solution from the "Latest earthquakes" list.',
             'A fault scenario: a hypothetical earthquake on a chosen fault.',
             'Manual input: you enter the parameters yourself.'
           ] },
@@ -321,12 +327,18 @@ export const GUIDE = {
           } },
           { h: 'How to enter a real earthquake' },
           { ol: [
-            'Already in the catalogue: click it on the site-check or fault-activity map and choose "Generate scenario from this earthquake".',
-            'A new earthquake that is not yet in the catalogue: open the 12-hour checklist form and choose type "Manual input". Enter coordinates, magnitude, depth and origin time (UTC), copied from an official bulletin such as EMSC, USGS or the national seismological service. After generating the checklist, click "Open in scenario page" to see the intensity map, then make a map under "Thematic maps".'
+            'A recent earthquake (recommended): open the "Scenario" page without a scenario selected; the panel shows "Latest earthquakes (EMSC real-time)". While the page is open, new earthquakes appear automatically through the EMSC live feed and a notification pops up. Click a row to create the scenario.',
+            'A historical earthquake in the local catalogue: click it on the site-check or fault-activity map and choose "Generate scenario from this earthquake".',
+            'An earthquake from another source (e.g. a USGS or national bulletin): open the 12-hour checklist form, choose type "Manual input" and enter coordinates, magnitude, depth and origin time (UTC). After generating the checklist, click "Open in scenario page" to see the intensity map, then make a map under "Thematic maps".'
           ] },
-          { note: 'File upload is not supported and new earthquakes are not received automatically: the catalogue is a snapshot that is updated when the maintainer re-runs the data scripts and redeploys.' },
-          { h: 'Can data be fetched in real time?' },
-          { p: 'Technically yes. EMSC offers a real-time push service for new earthquakes (WebSocket, CC BY 4.0), and its event query service can be called directly from a web page. With this connected, the system could list a new earthquake within minutes and create a scenario with one click. This is not implemented yet; it is a possible extension.' },
+          { h: 'Where the real-time data comes from' },
+          { ul: [
+            'List: the page queries the EMSC event service directly, for the last 7, 30 or 90 days and a minimum magnitude of M 4.0, 4.5 or 5.0. Only Europe and its surroundings are listed (the area covered by the town and population data).',
+            'Feed: the page subscribes to the EMSC real-time service over WebSocket; new earthquakes usually arrive within minutes. A green dot means the feed is connected.',
+            'Rapid parameters are revised: the scenario page shows the "EMSC update" time, and "Refresh parameters" loads the latest values and recomputes the results.',
+            'The selected earthquake\'s parameters are stored in the URL, so reloading or sharing the link gives the same result even if the live service is unavailable.'
+          ] },
+          { note: 'No file upload is needed or supported. The historical earthquake layer on the maps is still a snapshot updated by the maintainer; the live list is not affected.' },
           { note: 'Magnitudes in EMSC bulletins are not always moment magnitude Mw (they may be mb or ML); the system treats them as Mw. Parameters may also be revised in the first hours after an earthquake.' }
         ]
       },
@@ -373,7 +385,7 @@ export const GUIDE = {
           { ul: [
             'The intensity equation ignores site amplification; fault scenarios approximate the rupture by the fault trace.',
             'The population grid has 5 km cells, so totals near class boundaries are approximate.',
-            'The catalogue is a snapshot, not real-time; an earthquake near a fault did not necessarily occur on it.',
+            'The historical catalogue on the maps is a snapshot; the live list shows EMSC rapid solutions that may be revised. An earthquake near a fault did not necessarily occur on it.',
             'The checklist is a generic example and must not be used for real emergency decisions.'
           ] },
           { links: [{ label: 'Data sources, methods and limitations (full version)', route: '/dataSources' }] }
@@ -433,7 +445,7 @@ export const GUIDE = {
           { h: 'Erdbebenszenario & Auswirkungsabschätzung' },
           { p: 'Ein Szenario kann aus drei Quellen stammen:' },
           { ul: [
-            'Ein reales Erdbeben aus dem EMSC-Katalog.',
+            'Ein reales Erdbeben aus dem EMSC-Katalog oder eine EMSC-Schnellbestimmung aus der Liste „Aktuelle Erdbeben“.',
             'Ein Störungsszenario: ein angenommenes Erdbeben an einer gewählten Störung.',
             'Manuelle Eingabe: Sie geben die Parameter selbst ein.'
           ] },
@@ -508,12 +520,18 @@ export const GUIDE = {
           } },
           { h: 'Ein reales Erdbeben eingeben' },
           { ol: [
-            'Bereits im Katalog: in der Karte von Standortcheck oder Störungsaktivität anklicken und „Szenario aus diesem Erdbeben erstellen“ wählen.',
-            'Ein neues Erdbeben, das noch nicht im Katalog ist: das Formular der 12-Stunden-Checkliste öffnen und als Typ „Manuelle Eingabe“ wählen. Koordinaten, Magnitude, Tiefe und Herdzeit (UTC) eintragen, übernommen aus einer amtlichen Schnellmeldung, z. B. EMSC, USGS oder dem nationalen Erdbebendienst. Nach dem Erstellen der Checkliste „Im Szenario öffnen“ klicken, um die Intensitätskarte zu sehen, und dann unter „Thematische Karten“ eine Karte erstellen.'
+            'Ein aktuelles Erdbeben (empfohlen): die Seite „Szenario“ ohne gewähltes Szenario öffnen; im Seitenbereich steht die Liste „Aktuelle Erdbeben (EMSC-Echtzeit)“. Solange die Seite offen ist, erscheinen neue Erdbeben automatisch über den EMSC-Echtzeitdienst, mit einem Hinweis. Ein Klick auf eine Zeile erstellt das Szenario.',
+            'Ein historisches Erdbeben im lokalen Katalog: in der Karte von Standortcheck oder Störungsaktivität anklicken und „Szenario aus diesem Erdbeben erstellen“ wählen.',
+            'Ein Erdbeben aus einer anderen Quelle (z. B. USGS oder nationaler Erdbebendienst): das Formular der 12-Stunden-Checkliste öffnen, als Typ „Manuelle Eingabe“ wählen und Koordinaten, Magnitude, Tiefe und Herdzeit (UTC) eintragen. Nach dem Erstellen der Checkliste „Im Szenario öffnen“ klicken, um die Intensitätskarte zu sehen, und dann unter „Thematische Karten“ eine Karte erstellen.'
           ] },
-          { note: 'Ein Hochladen von Dateien ist nicht vorgesehen, und neue Erdbeben werden nicht automatisch empfangen: Der Katalog ist ein Datenstand, der aktualisiert wird, wenn die Datenskripte erneut ausgeführt und die Seite neu veröffentlicht wird.' },
-          { h: 'Geht es auch in Echtzeit?' },
-          { p: 'Technisch ja. Das EMSC bietet einen Echtzeitdienst für neue Erdbeben (WebSocket, CC BY 4.0), und sein Abfragedienst kann direkt aus einer Webseite aufgerufen werden. Damit könnte das System ein neues Erdbeben wenige Minuten danach anzeigen und mit einem Klick ein Szenario erstellen. Das ist noch nicht umgesetzt; es ist eine mögliche Erweiterung.' },
+          { h: 'Woher die Echtzeitdaten kommen' },
+          { ul: [
+            'Liste: Die Seite fragt den EMSC-Ereignisdienst direkt ab, für die letzten 7, 30 oder 90 Tage und eine Mindestmagnitude von M 4,0, 4,5 oder 5,0. Gezeigt werden nur Europa und Umgebung (das Gebiet der Orts- und Bevölkerungsdaten).',
+            'Meldungen: Die Seite abonniert den EMSC-Echtzeitdienst per WebSocket; neue Erdbeben kommen meist innerhalb weniger Minuten an. Ein grüner Punkt zeigt die Verbindung an.',
+            'Schnellparameter werden überarbeitet: Die Szenarioseite zeigt den „EMSC-Stand“; „Parameter aktualisieren“ lädt die neuesten Werte und berechnet neu.',
+            'Die Parameter des gewählten Erdbebens stehen in der URL: Neuladen oder Teilen ergibt dasselbe Ergebnis, auch wenn der Echtzeitdienst nicht erreichbar ist.'
+          ] },
+          { note: 'Ein Hochladen von Dateien ist weder nötig noch vorgesehen. Die Ebene der historischen Erdbeben in den Karten bleibt ein Datenstand, der vom Betreuer aktualisiert wird; die Echtzeitliste ist davon unabhängig.' },
           { note: 'Magnituden in EMSC-Meldungen sind nicht immer Momentmagnituden Mw (auch mb oder ML möglich); das System behandelt sie als Mw. In den ersten Stunden nach einem Beben können sich die Parameter noch ändern.' }
         ]
       },
@@ -560,7 +578,7 @@ export const GUIDE = {
           { ul: [
             'Die Intensitätsgleichung berücksichtigt keine Standorteffekte; Störungsszenarien nähern den Bruch durch die Störungsspur an.',
             'Das Bevölkerungsraster hat 5-km-Zellen, Summen nahe den Klassengrenzen sind daher nur näherungsweise.',
-            'Der Katalog ist ein Datenstand, keine Echtzeitquelle; ein Erdbeben nahe einer Störung muss nicht an ihr stattgefunden haben.',
+            'Der historische Katalog in den Karten ist ein Datenstand; die Echtzeitliste zeigt EMSC-Schnellbestimmungen, die sich ändern können. Ein Erdbeben nahe einer Störung muss nicht an ihr stattgefunden haben.',
             'Die Checkliste ist ein allgemeines Beispiel und darf nicht für echte Einsatzentscheidungen verwendet werden.'
           ] },
           { links: [{ label: 'Datenquellen, Methoden und Grenzen (vollständig)', route: '/dataSources' }] }

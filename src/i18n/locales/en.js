@@ -736,7 +736,8 @@ export default {
     kind: {
       emsc: 'Real earthquake (EMSC catalogue)',
       fault: 'Hypothetical scenario — not a prediction',
-      manual: 'Manual input — hypothetical'
+      manual: 'Manual input — hypothetical',
+      emscLive: 'Real earthquake (EMSC real-time)'
     },
     manualName: 'Scenario earthquake Mw {mw}',
     toChecklist: 'Generate 12-hour response checklist',
@@ -838,7 +839,7 @@ export default {
       credit: 'Attribution / citation'
     },
     use: {
-      emsc: 'Earthquake points, real-earthquake scenarios, fault activity counts',
+      emsc: 'Earthquake points, real-earthquake scenarios, fault activity; latest-earthquake list and new-event feed (real-time)',
       efsm20: 'Faults across Europe; scenario magnitude (model maximum) and depth',
       qafi: 'Quaternary faults, Murcia / Lorca case study',
       noafaults: 'Active faults, Gulf of Corinth case study',
@@ -863,7 +864,8 @@ export default {
       grid: 'Intensity bands: a 2.5 km grid within 300 km of the epicentre, contoured into MMI classes in a Web Worker.',
       exposure: 'Exposure: predicted intensity ±1σ for every GeoNames town within 300 km; population per intensity class from the GHS-POP 2020 grid, aggregated from 1 km to 5 km cells, each cell classified by the intensity at its centre.',
       checklist: 'Checklist: rules in a separate data file turn intensities and exposed towns into generic, illustrative actions in four time windows.',
-      activity: 'Fault activity: number of EMSC earthquakes (M ≥ 4.5, since 1998) within 10, 20 or 30 km of each EFSM20 fault trace.'
+      activity: 'Fault activity: number of EMSC earthquakes (M ≥ 4.5, since 1998) within 10, 20 or 30 km of each EFSM20 fault trace.',
+      live: 'Real-time earthquakes: the page queries the EMSC event service directly (last 7, 30 or 90 days) and subscribes to its WebSocket feed, keeping natural earthquakes in the study area only. The selected earthquake\'s parameters are stored in the URL, so reloading and sharing do not depend on the live service.'
     },
     limitsTitle: 'Limitations',
     limits: {
@@ -898,5 +900,30 @@ export default {
   },
   guide: {
     nav: 'User guide'
+  },
+  live: {
+    title: 'Latest earthquakes (EMSC real-time)',
+    status: {
+      connecting: 'Connecting…',
+      live: 'Live feed connected',
+      offline: 'Feed disconnected, retrying'
+    },
+    days: 'Last {n} days',
+    refresh: 'Refresh',
+    error: 'Cannot reach EMSC. Please try again later.',
+    none: 'No M ≥ {m} earthquakes in the study area in the last {n} days.',
+    new: 'New',
+    note: 'Area: Europe and surroundings (lon −25° to 45°, lat 34° to 72°). Rapid parameters may be revised, and the magnitude type is not always Mw. The intensity equation applies to M 5.0–7.9; magnitudes in grey are below 5.0 and no intensity is computed.',
+    credit: 'Data: EMSC-CSEM real-time services (event query + WebSocket feed), CC BY 4.0',
+    loadedAt: 'list loaded at {t}',
+    notifyTitle: 'New earthquake (EMSC)',
+    backToList: '← Latest earthquakes',
+    updated: 'EMSC update',
+    refreshParams: 'Refresh parameters',
+    prelim: 'This is an EMSC rapid solution; parameters may be revised in the first hours. Click "Refresh parameters" to get the latest values.',
+    deep: 'Focal depth {d} km: this may not be a shallow crustal earthquake. Allen et al. (2012) is for active crustal regions, so treat the result with caution.',
+    notFoundRemote: 'EMSC no longer lists this earthquake (it may have been deleted or merged).',
+    unchanged: 'No change in parameters.',
+    changed: 'Updated to the latest EMSC parameters.'
   }
 }

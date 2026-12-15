@@ -19,7 +19,7 @@
       <div class="ck-top">
         <!-- 情景摘要卡片 -->
         <div class="summary">
-          <div class="kind" :class="scenario.source">{{ $t('scenario.kind.' + scenario.source) }}</div>
+          <div class="kind" :class="scenario.source">{{ $t('scenario.kind.' + kindKey(scenario)) }}</div>
           <div class="stats">
             <div><span class="big">M{{ mwText }}</span><span class="lbl">{{ $t('scenario.magnitude') }}</span></div>
             <div><span class="big">{{ scenario.depthKm }} km</span><span class="lbl">{{ $t('scenario.depth') }}</span></div>
@@ -66,7 +66,7 @@
 import ScenarioMap from '@/components/ScenarioMap.vue'
 import { loadAnalysisDataCached, siteReport } from '@/utils/faultAnalysis'
 import { MMI_CLASSES, inRange, toRoman } from '@/utils/ipe'
-import { resolveScenario, fmtMw, loadTowns, computeExposure, atLeast, nearestTown, timeZoneOf, formatTimes, parseUtc, modelOf, loadPopCells } from '@/utils/scenario'
+import { resolveScenario, fmtMw, loadTowns, computeExposure, atLeast, nearestTown, timeZoneOf, formatTimes, parseUtc, modelOf, loadPopCells, kindKey } from '@/utils/scenario'
 import { computeIntensity } from '@/utils/intensityClient'
 import { buildChecklist, SHELTER_POP_THRESHOLD } from '@/data/checklistRules'
 import { checklistMarkdown, offsetText } from '@/utils/checklistExport'
@@ -206,6 +206,9 @@ export default {
     },
     print() {
       window.print()
+    },
+    kindKey(s) {
+      return kindKey(s)
     },
     // 在情景页打开同一地震（手动输入的真实地震也可以继续查看烈度分区、制作成果图）
     toScenario() {

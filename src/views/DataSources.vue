@@ -111,7 +111,7 @@ export default {
           credit: 'Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community'
         }
       ],
-      methods: ['ipe', 'distance', 'grid', 'exposure', 'checklist', 'activity'],
+      methods: ['ipe', 'distance', 'grid', 'exposure', 'checklist', 'activity', 'live'],
       limits: ['catalogue', 'traces', 'exposure', 'checklist']
     }
   }
