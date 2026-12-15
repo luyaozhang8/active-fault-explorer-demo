@@ -11,13 +11,22 @@ export default {
       thematicMapping: 'Thematische Kartierung',
       emergencyOutput: 'Erdbebeninformation & Notfallprodukte',
       responseChecklist: 'Checkliste für die ersten 12 Stunden nach einem Erdbeben',
-      systemAdmin: 'Systemverwaltung'
+      systemAdmin: 'Systemverwaltung',
+      siteCheck: 'Standortcheck',
+      faultActivity: 'Störungsaktivität',
+      faultMap: 'Karte: Störungen & Erdbeben'
     },
     footer: {
       demo: 'Demoversion',
       data: 'Offene Daten & offene Basiskarten',
       origin: 'Demo eines Informationssystems für aktive Störungen in Städten – Originaldaten durch offene Daten ersetzt'
-    }
+    },
+    desc: {
+      siteCheck: 'Wie weit ist die nächste aktive Störung entfernt, und wie viele Erdbeben gab es in der Nähe?',
+      faultActivity: 'Welche Störungen zeigen aktuelle Seismizität? Rangliste und Zeitreihe pro Jahr.',
+      faultMap: 'Layerkatalog, vier Fallstudien, EFSM20-Störungen und EMSC-Erdbeben.'
+    },
+    legacy: 'Weitere Module des ursprünglichen Systems – Oberflächenvorschau mit Beispielinhalten'
   },
   header: {
     projects: 'Projekte',
@@ -70,8 +79,8 @@ export default {
     },
     layers: {
       efsm20Faults: 'EFSM20 Krustenstörungen',
-      emscQuakes: 'EMSC-Erdbeben (M ≥ 4,5, seit 1990)',
-      earthquakes: 'Erdbeben (EMSC, seit 1990)',
+      emscQuakes: 'EMSC-Erdbeben (M ≥ 4,5, seit 1998)',
+      earthquakes: 'Erdbeben (EMSC, seit 1998)',
       sequence2016: 'Sequenz Amatrice–Norcia 2016 (M ≥ 3)',
       quaternaryFaults: 'Quartäre aktive Störungen (QAFI)',
       noaFaults: 'Aktive Störungen (NOAFaults)'
@@ -519,5 +528,82 @@ export default {
     R: 'Aufschiebung',
     LL: 'Sinistrale Seitenverschiebung',
     RL: 'Dextrale Seitenverschiebung'
+  },
+  site: {
+    tabs: {
+      site: 'Standortcheck',
+      activity: 'Störungsaktivität',
+      map: 'Karte'
+    },
+    loading: 'Störungs- und Erdbebendaten werden geladen …',
+    loadError: 'Die Daten konnten nicht geladen werden. Bitte laden Sie die Seite neu.',
+    site: {
+      title: 'Standortcheck',
+      lead: 'Wie nah ist die nächste kartierte aktive Störung, und wie viele Erdbeben gab es in der Umgebung? Suchen Sie einen Ort oder klicken Sie in die Karte.',
+      placeholder: 'Adresse, Ort oder „Breite, Länge“',
+      search: 'Suchen',
+      examples: 'Beispiele:',
+      clickHint: 'Oder klicken Sie an eine beliebige Stelle der Karte.',
+      noResult: 'Kein Ort gefunden.',
+      searchFailed: 'Die Ortssuche ist gerade nicht verfügbar. Geben Sie „Breite, Länge“ ein oder klicken Sie in die Karte.',
+      outside: 'Dieser Punkt liegt außerhalb des Datengebiets (Europa und Umgebung).',
+      searchAttribution: 'Ortssuche: © OpenStreetMap-Mitwirkende (Nominatim)',
+      selectedPoint: 'Gewählter Punkt',
+      nearestFault: 'Nächste kartierte aktive Störung',
+      faultsWithin: 'Aktive Störungen im Umkreis von {r} km',
+      more: 'und {n} weitere',
+      quakesWithin: 'Erdbeben im Umkreis von {r} km',
+      catalogue: 'EMSC-Katalog, M ≥ {m}, {from}–{to}',
+      withinR: 'im Umkreis von {r} km',
+      localCatalogue: 'Detaillierter lokaler Katalog: {area}',
+      largest: 'Stärkstes',
+      latest: 'Jüngstes',
+      none: 'Keine gefunden',
+      slipRate: 'Versatzrate',
+      mwMax: 'Max. Magnitude (Modell)',
+      summaryFault: 'Die nächste kartierte aktive Störung ({name}) ist {d} km entfernt.',
+      summaryQuakes: 'Seit {from} wurden im Umkreis von {r} km {n} Erdbeben mit M ≥ {m} registriert; das stärkste hatte M{max} am {date}.',
+      summaryNoQuakes: 'Seit {from} wurde im Umkreis von {r} km kein Erdbeben mit M ≥ {m} registriert. Eine ruhige Aufzeichnung bedeutet keine geringe Gefährdung: Starke Beben an einer Störung können Hunderte bis Tausende Jahre auseinanderliegen.'
+    },
+    activity: {
+      title: 'Störungsaktivität',
+      lead: 'An welchen Störungen gab es in jüngerer Zeit Erdbeben? Jede EFSM20-Störung wird nach der Anzahl der Erdbeben mit M ≥ 4,5 in einem festen Abstand zu ihrer Spur gereiht.',
+      radius: 'Abstand zur Störung',
+      viewOnly: 'Nur Störungen im aktuellen Kartenausschnitt reihen',
+      count: '{n} Störungen mit mindestens einem Ereignis',
+      clickHint: 'Zeile oder Störung in der Karte anklicken',
+      fault: 'Störung',
+      events: 'Beben',
+      maxMag: 'Max.',
+      last: 'Jüngstes',
+      length: 'Länge',
+      close: 'Schließen',
+      noEvents: 'Keine Erdbeben im Umkreis von {r} km um diese Störung.',
+      perYear: 'Erdbeben pro Jahr im Umkreis von {r} km',
+      method: 'Methode: Ein Erdbeben wird einer Störung zugerechnet, wenn sein Epizentrum höchstens {r} km von der Störungsspur entfernt liegt (EMSC, M ≥ 4,5, {from}–{to}). Ein Erdbeben kann mehreren benachbarten Störungen zugerechnet werden.'
+    },
+    legend: {
+      activity: 'Beben im Umkreis von {r} km',
+      faults: 'Aktive Störungen',
+      quakes: 'Erdbeben (M ≥ 4,5)',
+      radius: 'Suchradius {r} km'
+    },
+    disclaimer: {
+      title: 'Einschränkungen',
+      text: 'Eine Demonstration auf Basis öffentlicher Daten – kein Ersatz für eine fachliche, standortspezifische Erdbebengefährdungsanalyse. Störungsspuren sind im regionalen Maßstab kartiert (EFSM20 zeigt die Oberkante der modellierten Störungsfläche). Der Katalog umfasst nur mittlere und stärkere Erdbeben seit 1998. Ein Erdbeben nahe einer Störung liegt nicht zwingend auf dieser Störung: Häufungen können auch von vulkanischer Aktivität (z. B. Island) oder tiefen Subduktionsbeben stammen.'
+    },
+    examples: {
+      vienna: 'Wien',
+      norcia: 'Norcia',
+      aigio: 'Aigio',
+      lorca: 'Lorca',
+      istanbul: 'Istanbul'
+    },
+    areas: {
+      vienna: 'Wiener Becken',
+      italy: 'Mittelitalien, Sequenz 2016–17',
+      corinth: 'Golf von Korinth',
+      murcia: 'Murcia'
+    }
   }
 }

@@ -20,64 +20,41 @@
         <span class="text">{{ $t('app.title') }}</span>
       </div>
       <div class="content">
+        <!-- 主要功能：断层与地震数据的叠加分析 -->
         <div class="line">
+          <div class="card" @click="$router.push('/siteCheck')">
+            <div class="pic">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg>
+            </div>
+            <span class="text">{{ $t('home.modules.siteCheck') }}</span>
+            <span class="desc">{{ $t('home.desc.siteCheck') }}</span>
+          </div>
+          <div class="card" @click="$router.push({ path: '/siteCheck', query: { tab: 'activity' } })">
+            <div class="pic">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4" /></svg>
+            </div>
+            <span class="text">{{ $t('home.modules.faultActivity') }}</span>
+            <span class="desc">{{ $t('home.desc.faultActivity') }}</span>
+          </div>
           <div class="card" @click="jumpTo(1)">
             <div class="pic">
               <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-15v15" />
               </svg>
             </div>
-            <span class="text">{{ $t('home.modules.faultHazard') }}</span>
-          </div>
-          <div class="card" @click="jumpTo(2)">
-            <div class="pic">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M23 6l-9.5 9.5-5-5L1 18" /><path d="M17 6h6v6" />
-              </svg>
-            </div>
-            <span class="text">{{ $t('home.modules.lossAssessment') }}</span>
-          </div>
-          <div class="card" @click="jumpTo(3)">
-            <div class="pic">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-            </div>
-            <span class="text">{{ $t('home.modules.riskSurvey') }}</span>
-          </div>
-          <div class="card" @click="jumpTo(4)">
-            <div class="pic">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" />
-              </svg>
-            </div>
-            <span class="text">{{ $t('home.modules.thematicMapping') }}</span>
+            <span class="text">{{ $t('home.modules.faultMap') }}</span>
+            <span class="desc">{{ $t('home.desc.faultMap') }}</span>
           </div>
         </div>
-        <div class="line">
-          <div class="card" @click="jumpTo(5)">
-            <div class="pic">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-              </svg>
-            </div>
-            <span class="text">{{ $t('home.modules.emergencyOutput') }}</span>
-          </div>
-          <div class="card" @click="jumpTo(6)">
-            <div class="pic">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-              </svg>
-            </div>
-            <span class="text">{{ $t('home.modules.responseChecklist') }}</span>
-          </div>
-          <div class="card">
-            <div class="pic">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-              </svg>
-            </div>
-            <span class="text">{{ $t('home.modules.systemAdmin') }}</span>
+        <!-- 原系统其他模块：仅界面预览（示例内容），弱化显示 -->
+        <div class="legacy">
+          <div class="legacy-title">{{ $t('home.legacy') }}</div>
+          <div class="legacy-list">
+            <div class="chip" @click="jumpTo(2)">{{ $t('home.modules.lossAssessment') }}</div>
+            <div class="chip" @click="jumpTo(3)">{{ $t('home.modules.riskSurvey') }}</div>
+            <div class="chip" @click="jumpTo(4)">{{ $t('home.modules.thematicMapping') }}</div>
+            <div class="chip" @click="jumpTo(5)">{{ $t('home.modules.emergencyOutput') }}</div>
+            <div class="chip" @click="jumpTo(6)">{{ $t('home.modules.responseChecklist') }}</div>
           </div>
         </div>
       </div>
@@ -257,9 +234,9 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* 卡片尺寸随屏幕宽度缩放，4 张卡片在 1280px 屏幕上也能放下 */
-  width: clamp(220px, 21vw, 340px);
-  height: clamp(170px, 15vw, 240px);
+  /* 卡片尺寸随屏幕宽度缩放，3 张卡片在 1280px 屏幕上也能放下 */
+  width: clamp(260px, 24vw, 360px);
+  height: clamp(230px, 17vw, 270px);
   background: url(https://lanhu.oss-cn-beijing.aliyuncs.com/SketchPng13fdec929bc8c404a654977d5f6cab5b514e16e67dca1d9d4ef6442374c23242) 100% no-repeat;
   background-size: 100% 100%;
   margin-left: clamp(20px, 3vw, 50px);
@@ -282,7 +259,7 @@ export default {
   width: 88px;
   height: 88px;
   border-radius: 12px;
-  margin: clamp(24px, 3vw, 48px) auto clamp(12px, 1.3vw, 20px);
+  margin: clamp(22px, 2.4vw, 36px) auto clamp(12px, 1.2vw, 18px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -296,7 +273,6 @@ export default {
 }
 
 .content .line .card .text {
-  min-height: 40px;
   font-weight: 600;
   font-size: clamp(14px, 1.1vw, 17px);
   line-height: 1.3;
@@ -306,11 +282,55 @@ export default {
   text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 
-/* 页脚 */
+/* 卡片说明文字 */
+.content .line .card .desc {
+  margin-top: 8px;
+  padding: 0 22px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* 原系统其他模块（界面预览）：弱化显示 */
+.legacy {
+  margin: 34px auto 0;
+  text-align: center;
+  max-width: 90vw;
+}
+.legacy-title {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 10px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.legacy-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.legacy .chip {
+  padding: 6px 14px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.legacy .chip:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* 页脚：靠左 */
 .footer {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding: 0 28px;
   height: 72px;
   flex-shrink: 0;
   background: rgba(0, 0, 0, 0.3);

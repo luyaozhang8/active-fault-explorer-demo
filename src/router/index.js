@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import NavigationPage from '../views/NavigationPage.vue'
+import SiteCheck from '../views/SiteCheck.vue'
 import ProjectBrowse from '../components/HazardAssessment/ProjectBrowse.vue'
 import ThematicBrowse from '../components/HazardAssessment/ThematicBrowse.vue'
 import DataServe from '../components/HazardAssessment/DataServe.vue'
@@ -36,6 +37,12 @@ const routes = [
       path: '/',
       name: 'NavigationPage',
       component: NavigationPage
+    },
+    // 场地查询 / 断层活动性（断层与地震目录叠加分析）
+    {
+      path: '/siteCheck',
+      name: 'SiteCheck',
+      component: SiteCheck
     },
     // 城市活动断层探测与地震危险性评价
     {

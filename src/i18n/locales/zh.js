@@ -11,13 +11,22 @@ export default {
       thematicMapping: '专题制图',
       emergencyOutput: '地震信息与应急产出',
       responseChecklist: '震后12小时应急服务响应清单',
-      systemAdmin: '系统管理'
+      systemAdmin: '系统管理',
+      siteCheck: '场地查询',
+      faultActivity: '断层活动性排行',
+      faultMap: '断层与地震地图'
     },
     footer: {
       demo: '演示版',
       data: '开放数据与开放底图',
       origin: '城市活动断层信息系统的演示版，原始数据已替换为开放数据'
-    }
+    },
+    desc: {
+      siteCheck: '最近的活动断层有多远？周边发生过多少次地震？',
+      faultActivity: '哪些断层近期有地震活动？排行榜与逐年时间序列。',
+      faultMap: '图层目录、四个案例区、EFSM20 断层与 EMSC 地震。'
+    },
+    legacy: '原系统的其他模块 — 界面预览，内容为示例'
   },
   header: {
     projects: '项目浏览',
@@ -70,8 +79,8 @@ export default {
     },
     layers: {
       efsm20Faults: 'EFSM20 地壳断层',
-      emscQuakes: 'EMSC 地震（M ≥ 4.5，1990年以来）',
-      earthquakes: '地震（EMSC，1990年以来）',
+      emscQuakes: 'EMSC 地震（M ≥ 4.5，1998年以来）',
+      earthquakes: '地震（EMSC，1998年以来）',
       sequence2016: '2016年阿马特里切—诺尔恰地震序列（M ≥ 3）',
       quaternaryFaults: '第四纪活动断层（QAFI）',
       noaFaults: '活动断层（NOAFaults）'
@@ -519,5 +528,82 @@ export default {
     R: '逆断层',
     LL: '左旋走滑断层',
     RL: '右旋走滑断层'
+  },
+  site: {
+    tabs: {
+      site: '场地查询',
+      activity: '断层活动性',
+      map: '地图'
+    },
+    loading: '正在加载断层与地震数据…',
+    loadError: '数据加载失败，请刷新页面。',
+    site: {
+      title: '场地查询',
+      lead: '最近的已知活动断层有多远？周边历史上发生过多少次地震？搜索一个地点，或直接在地图上点击。',
+      placeholder: '地址、城市或“纬度, 经度”',
+      search: '搜索',
+      examples: '示例：',
+      clickHint: '也可以直接点击地图上的任意位置。',
+      noResult: '未找到该地点。',
+      searchFailed: '地点搜索暂不可用，请输入“纬度, 经度”或点击地图。',
+      outside: '该位置超出数据覆盖范围（欧洲及周边）。',
+      searchAttribution: '地点搜索：© OpenStreetMap 贡献者（Nominatim）',
+      selectedPoint: '所选位置',
+      nearestFault: '最近的已知活动断层',
+      faultsWithin: '{r} 公里内的活动断层',
+      more: '另有 {n} 条',
+      quakesWithin: '{r} 公里内的地震',
+      catalogue: 'EMSC 目录，M ≥ {m}，{from}–{to}',
+      withinR: '{r} 公里内',
+      localCatalogue: '区域详细目录：{area}',
+      largest: '最大',
+      latest: '最近',
+      none: '无',
+      slipRate: '滑动速率',
+      mwMax: '最大震级（模型）',
+      summaryFault: '最近的已知活动断层（{name}）距离 {d} 公里。',
+      summaryQuakes: '{from} 年以来，{r} 公里内共记录到 {n} 次 M ≥ {m} 地震，最大为 {date} 的 M{max}。',
+      summaryNoQuakes: '{from} 年以来，{r} 公里内没有记录到 M ≥ {m} 的地震。记录平静不代表危险性低：同一条断层上的大地震间隔可达数百至数千年。'
+    },
+    activity: {
+      title: '断层活动性',
+      lead: '哪些断层附近近期发生过地震？按断层迹线一定距离内 M ≥ 4.5 地震的次数，对每条 EFSM20 断层排序。',
+      radius: '距断层距离',
+      viewOnly: '只对当前地图视野内的断层排序',
+      count: '{n} 条断层至少有一次地震',
+      clickHint: '点击表格行或地图上的断层',
+      fault: '断层',
+      events: '次数',
+      maxMag: '最大',
+      last: '最近一次',
+      length: '长度',
+      close: '关闭',
+      noEvents: '该断层 {r} 公里内没有地震。',
+      perYear: '{r} 公里内逐年地震次数',
+      method: '方法：震中距断层迹线 {r} 公里以内的地震计入该断层（EMSC，M ≥ 4.5，{from}–{to}）。同一次地震可能同时计入相邻的几条断层。'
+    },
+    legend: {
+      activity: '{r} 公里内地震次数',
+      faults: '活动断层',
+      quakes: '地震（M ≥ 4.5）',
+      radius: '{r} 公里查询半径'
+    },
+    disclaimer: {
+      title: '局限性说明',
+      text: '基于公开数据的演示，不能替代专业的场地地震危险性评估。断层迹线为区域尺度制图（EFSM20 表示模型断层面的上边缘）；地震目录仅包含 1998 年以来的中强地震；断层附近的地震不一定发生在该断层上，地震丛集也可能来自火山活动（如冰岛）或深部俯冲带地震。'
+    },
+    examples: {
+      vienna: '维也纳',
+      norcia: '诺尔恰',
+      aigio: '埃吉奥',
+      lorca: '洛尔卡',
+      istanbul: '伊斯坦布尔'
+    },
+    areas: {
+      vienna: '维也纳盆地',
+      italy: '意大利中部 2016–17 地震序列',
+      corinth: '科林斯湾',
+      murcia: '穆尔西亚'
+    }
   }
 }

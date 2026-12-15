@@ -11,13 +11,22 @@ export default {
       thematicMapping: 'Thematic Mapping',
       emergencyOutput: 'Earthquake Information & Emergency Products',
       responseChecklist: '12-hour Post-earthquake Response Checklist',
-      systemAdmin: 'System Administration'
+      systemAdmin: 'System Administration',
+      siteCheck: 'Site Check',
+      faultActivity: 'Fault Activity Ranking',
+      faultMap: 'Fault & Earthquake Map'
     },
     footer: {
       demo: 'Demo version',
       data: 'Open data & open basemaps',
       origin: 'Demo of an urban active-fault information system, with the original data replaced by open data'
-    }
+    },
+    desc: {
+      siteCheck: 'How far is the nearest active fault, and how many earthquakes have occurred nearby?',
+      faultActivity: 'Which faults show recent seismicity? Ranking and yearly time series.',
+      faultMap: 'Layer catalogue, four case studies, EFSM20 faults and EMSC earthquakes.'
+    },
+    legacy: 'Other modules of the original system — interface preview with sample content'
   },
   header: {
     projects: 'Projects',
@@ -70,8 +79,8 @@ export default {
     },
     layers: {
       efsm20Faults: 'EFSM20 crustal faults',
-      emscQuakes: 'EMSC earthquakes (M ≥ 4.5, since 1990)',
-      earthquakes: 'Earthquakes (EMSC, since 1990)',
+      emscQuakes: 'EMSC earthquakes (M ≥ 4.5, since 1998)',
+      earthquakes: 'Earthquakes (EMSC, since 1998)',
       sequence2016: '2016 Amatrice–Norcia sequence (M ≥ 3)',
       quaternaryFaults: 'Quaternary active faults (QAFI)',
       noaFaults: 'Active faults (NOAFaults)'
@@ -519,5 +528,82 @@ export default {
     R: 'Reverse',
     LL: 'Left-lateral strike-slip',
     RL: 'Right-lateral strike-slip'
+  },
+  site: {
+    tabs: {
+      site: 'Site check',
+      activity: 'Fault activity',
+      map: 'Map'
+    },
+    loading: 'Loading fault and earthquake data…',
+    loadError: 'The data could not be loaded. Please reload the page.',
+    site: {
+      title: 'Site check',
+      lead: 'How close is the nearest mapped active fault, and how many earthquakes have occurred nearby? Search for a place or click on the map.',
+      placeholder: 'Address, city or "lat, lon"',
+      search: 'Search',
+      examples: 'Try:',
+      clickHint: 'Or click anywhere on the map.',
+      noResult: 'No place found.',
+      searchFailed: 'Place search is unavailable right now. Enter "lat, lon" or click on the map.',
+      outside: 'This point is outside the data coverage (Europe and surroundings).',
+      searchAttribution: 'Place search: © OpenStreetMap contributors (Nominatim)',
+      selectedPoint: 'Selected point',
+      nearestFault: 'Nearest mapped active fault',
+      faultsWithin: 'Active faults within {r} km',
+      more: 'and {n} more',
+      quakesWithin: 'Earthquakes within {r} km',
+      catalogue: 'EMSC catalogue, M ≥ {m}, {from}–{to}',
+      withinR: 'within {r} km',
+      localCatalogue: 'Detailed local catalogue: {area}',
+      largest: 'Largest',
+      latest: 'Most recent',
+      none: 'None found',
+      slipRate: 'Slip rate',
+      mwMax: 'Max. magnitude (model)',
+      summaryFault: 'The nearest mapped active fault ({name}) is {d} km away.',
+      summaryQuakes: 'Since {from}, {n} earthquakes of M ≥ {m} have been recorded within {r} km; the largest was M{max} on {date}.',
+      summaryNoQuakes: 'No earthquakes of M ≥ {m} have been recorded within {r} km since {from}. A quiet record does not mean low hazard: large earthquakes on one fault can be hundreds to thousands of years apart.'
+    },
+    activity: {
+      title: 'Fault activity',
+      lead: 'Which faults have had earthquakes close to them recently? Each EFSM20 fault is ranked by the number of M ≥ 4.5 earthquakes within a set distance of its trace.',
+      radius: 'Distance from fault',
+      viewOnly: 'Rank only faults in the current map view',
+      count: '{n} faults with at least one event',
+      clickHint: 'Click a row or a fault on the map',
+      fault: 'Fault',
+      events: 'Events',
+      maxMag: 'Max.',
+      last: 'Latest',
+      length: 'Length',
+      close: 'Close',
+      noEvents: 'No earthquakes within {r} km of this fault.',
+      perYear: 'Earthquakes per year within {r} km',
+      method: 'Method: an earthquake is counted for a fault if its epicentre lies within {r} km of the fault trace (EMSC, M ≥ 4.5, {from}–{to}). One earthquake can be counted for several neighbouring faults.'
+    },
+    legend: {
+      activity: 'Events within {r} km',
+      faults: 'Active faults',
+      quakes: 'Earthquakes (M ≥ 4.5)',
+      radius: '{r} km search radius'
+    },
+    disclaimer: {
+      title: 'Limitations',
+      text: 'A demonstration based on public data, not a substitute for a professional site-specific seismic hazard assessment. Fault traces are mapped at regional scale (EFSM20 shows the upper edge of the modelled fault plane). The catalogue covers only moderate and larger earthquakes since 1998. An earthquake near a fault is not necessarily on that fault: clusters can also come from volcanic activity (e.g. Iceland) or deep subduction earthquakes.'
+    },
+    examples: {
+      vienna: 'Vienna',
+      norcia: 'Norcia',
+      aigio: 'Aigio',
+      lorca: 'Lorca',
+      istanbul: 'Istanbul'
+    },
+    areas: {
+      vienna: 'Vienna Basin',
+      italy: 'Central Italy 2016–17 sequence',
+      corinth: 'Gulf of Corinth',
+      murcia: 'Murcia'
+    }
   }
 }
