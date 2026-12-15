@@ -839,7 +839,8 @@ export default {
       geonames: '暴露分析的城镇与人口',
       allen: '情景的预测烈度（MMI）',
       shakemap: '烈度配色与震感描述',
-      esri: '底图'
+      esri: '底图',
+      felt: '模型 vs 实测（诺尔恰 2016）'
     },
     licence: {
       qafi: 'CC BY-SA 4.0（处理后的数据按相同许可共享）',
@@ -864,5 +865,28 @@ export default {
       exposure: '人口为 GeoNames 城镇人口之和（人口 1000 以上的城镇或行政中心），不是人口格网；GeoNames 有时只给出镇中心的人口。',
       checklist: '清单措辞为通用示例，不是任何主管部门的官方应急预案。'
     }
+  },
+  felt: {
+    title: '模型 vs 实测',
+    teaser: 'EMSC 有感报告与预测的烈度–距离曲线对比。',
+    open: '查看对比',
+    xAxis: '震源距 R_hyp（km）',
+    yAxis: '烈度',
+    lgReports: '单条报告（校正后）',
+    lgBins: '分段平均（校正后）',
+    lgModel: 'Allen et al. (2012)，R_hyp',
+    lgSigma: '±1σ',
+    tipObs: '实测（EMS-98，校正后）',
+    tipModel: '模型（MMI）',
+    tipDiff: '实测 − 模型',
+    scaleTitle: '尺度不同：',
+    scaleNote: 'EMSC 有感报告使用基于欧洲地震烈度表（EMS-98）的 12 张示意图；Allen et al. (2012) 预测的是修订麦卡利烈度（MMI）。两者在中等烈度范围大致可比，但不是同一尺度。EMSC 的校正以 USGS “Did You Feel It?” 数据为基准标定，并把 MMI 视为与 EMS-98 等价（Bossu et al. 2017）。',
+    conclusionTitle: '结论',
+    c1: '在约 32–300 km 范围内，{n} 个距离段中有 {below} 个的分段平均烈度低于模型预测：实测 − 模型在 {split} km 以内为 {a1} 至 {a2}，{split} km 以外为 {b1} 至 {b2}；{n} 个距离段中有 {inside} 个落在模型 ±1σ 范围内。',
+    c2: '震中附近的对比意义有限：32 km 以内只有 {n} 条报告。',
+    c3: '报告者分布不均：{total} 条报告中有 {rome} 条来自罗马 20 km 范围内（距震中约 110 km），因此 100–126 km 段主要反映的是一座城市。',
+    c4: '偏差还随方位变化：东北和东侧（亚得里亚海一侧）约 −0.1 至 +0.2，西侧和西北侧约 −0.9。可能的原因包括震源方向性、区域衰减和场地条件（仅凭这些数据无法区分），以及烈度尺度不同和有感报告的经验校正。',
+    method: '方法（EMSC Felt Report Correction Procedure，Steed 2024）：共 {total} 条报告，没有 11、12 级；距离与模型一致使用震源距；按 0.1 个对数单位分段，每段至少 {min} 条报告；校正（I ≥ 2.5 时 1.3·I − 0.75）作用于分段平均值。灰色点为逐条校正的报告，仅供参考。图中显示 300 km 内的 {inside} 条报告，另有 {beyond} 条超出模型适用范围。',
+    credit: '有感报告：EMSC-CSEM，CC BY 4.0，https://www.seismicportal.eu。本页不发布报告者位置，只使用距离。'
   }
 }

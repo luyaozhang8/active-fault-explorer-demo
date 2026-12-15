@@ -99,6 +99,7 @@ python scripts/build_data.py   # clip to study areas, write public/data/*.geojso
 | Data | Used for | Licence | Attribution / citation |
 |---|---|---|---|
 | [EMSC](https://www.seismicportal.eu/fdsn-wsevent.html) earthquake catalogue (FDSN event service) | Earthquake points, real-earthquake scenarios, fault activity | CC BY 4.0 ([terms](https://seismicportal.eu/terms.html)) | Credit: EMSC-CSEM, https://www.emsc-csem.org |
+| [EMSC felt reports](https://www.seismicportal.eu/testimonies-ws/) (Norcia 2016) | Model vs observed | CC BY 4.0 ([terms](https://seismicportal.eu/terms.html)) | Credit: EMSC-CSEM; correction after Steed (2024), doi:10.5281/zenodo.12570295 |
 | [EFSM20](https://doi.org/10.13127/efsm20), European Fault-Source Model 2020 | Faults (Europe, Vienna Basin, Central Italy), scenario magnitude and depth | CC BY 4.0 | Basili R. et al. (2022), INGV, doi:10.13127/efsm20 |
 | [QAFI v4](https://info.igme.es/QAFI) | Quaternary faults, Murcia / Lorca | CC BY-SA 4.0 (processed data shared under the same licence) | IGME (2022). QAFI: Quaternary Active Faults Database of Iberia |
 | [NOAFaults v7.0](https://doi.org/10.5281/zenodo.16728922) | Active faults, Gulf of Corinth | CC BY 4.0 | Ganas A. (2025), National Observatory of Athens, doi:10.5281/zenodo.16728922 |

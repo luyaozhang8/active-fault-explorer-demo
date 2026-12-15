@@ -839,7 +839,8 @@ export default {
       geonames: 'Orte und Einwohnerzahlen für die Expositionsanalyse',
       allen: 'Vorhergesagte Intensität (MMI) für Szenarien',
       shakemap: 'Intensitätsfarben und Beschreibungen der Erschütterung',
-      esri: 'Grundkarte'
+      esri: 'Grundkarte',
+      felt: 'Modell vs. Beobachtung (Norcia 2016)'
     },
     licence: {
       qafi: 'CC BY-SA 4.0 (aufbereitete Daten unter gleicher Lizenz)',
@@ -864,5 +865,28 @@ export default {
       exposure: 'Die Einwohnerzahl ist die Summe der GeoNames-Einwohnerzahlen der Orte (über 1.000 Einwohner oder Verwaltungssitze), kein Bevölkerungsraster; GeoNames gibt teils nur die Einwohner des Ortskerns an.',
       checklist: 'Die Formulierungen der Checkliste sind allgemein und beispielhaft; sie sind kein offizieller Notfallplan einer Behörde.'
     }
+  },
+  felt: {
+    title: 'Modell vs. Beobachtung',
+    teaser: 'EMSC-Fühlbarkeitsmeldungen im Vergleich mit der vorhergesagten Intensitäts-Entfernungs-Kurve.',
+    open: 'Vergleich anzeigen',
+    xAxis: 'Hypozentralentfernung R_hyp (km)',
+    yAxis: 'Intensität',
+    lgReports: 'Einzelmeldungen (korrigiert)',
+    lgBins: 'Klassenmittel (korrigiert)',
+    lgModel: 'Allen et al. (2012), R_hyp',
+    lgSigma: '±1σ',
+    tipObs: 'Beobachtet (EMS-98, korrigiert)',
+    tipModel: 'Modell (MMI)',
+    tipDiff: 'Beobachtet − Modell',
+    scaleTitle: 'Unterschiedliche Skalen:',
+    scaleNote: 'Die EMSC-Meldungen verwenden 12 Bilder auf Grundlage der Europäischen Makroseismischen Skala (EMS-98); Allen et al. (2012) sagen die Modifizierte Mercalli-Intensität (MMI) vorher. Beide Skalen sind bei mittleren Intensitäten grob vergleichbar, aber nicht dieselbe Skala. Die EMSC-Korrektur wurde an den USGS-Daten „Did You Feel It?“ kalibriert, wobei MMI als gleichwertig mit EMS-98 betrachtet wurde (Bossu et al. 2017).',
+    conclusionTitle: 'Ergebnisse',
+    c1: 'Zwischen etwa 32 und 300 km liegen die klassierten Meldungen in {below} von {n} Entfernungsklassen unter der Vorhersage: Beobachtung − Modell reicht bis {split} km von {a1} bis {a2} und darüber von {b1} bis {b2}; {inside} von {n} Klassen liegen innerhalb von ±1σ des Modells.',
+    c2: 'Nahe dem Epizentrum ist der Vergleich wenig aussagekräftig: Nur {n} Meldungen liegen innerhalb von 32 km.',
+    c3: 'Die Meldungen sind ungleich verteilt: {rome} von {total} stammen aus einem Umkreis von 20 km um Rom (etwa 110 km entfernt), sodass die Klasse 100–126 km weitgehend eine einzige Stadt widerspiegelt.',
+    c4: 'Die Abweichungen hängen auch von der Richtung ab: etwa −0,1 bis +0,2 nach Nordosten und Osten (Adriaseite), etwa −0,9 nach Westen und Nordwesten. Mögliche Gründe sind Richtwirkung der Quelle, regionale Dämpfung und Standorteffekte, die sich mit diesen Daten allein nicht trennen lassen, sowie die unterschiedlichen Intensitätsskalen und die empirische Korrektur der Meldungen.',
+    method: 'Methode (EMSC Felt Report Correction Procedure, Steed 2024): {total} Meldungen, keine mit Intensität 11 oder 12; Hypozentralentfernung wie im Modell; logarithmische Entfernungsklassen von 0,1 Dekaden mit mindestens {min} Meldungen; die Korrektur (I ≥ 2,5: 1,3·I − 0,75) wird auf die Klassenmittel angewandt. Graue Punkte sind einzeln korrigierte Meldungen (nur zur Orientierung). Gezeigt werden {inside} Meldungen innerhalb von 300 km; {beyond} weiter entfernte liegen außerhalb des Gültigkeitsbereichs.',
+    credit: 'Fühlbarkeitsmeldungen: EMSC-CSEM, CC BY 4.0, https://www.seismicportal.eu. Standorte der Meldenden werden hier nicht veröffentlicht; verwendet werden nur Entfernungen.'
   }
 }

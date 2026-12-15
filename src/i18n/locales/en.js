@@ -839,7 +839,8 @@ export default {
       geonames: 'Towns and population for the exposure analysis',
       allen: 'Predicted intensity (MMI) for scenarios',
       shakemap: 'Intensity colours and shaking descriptions',
-      esri: 'Basemap'
+      esri: 'Basemap',
+      felt: 'Model vs observed (Norcia 2016)'
     },
     licence: {
       qafi: 'CC BY-SA 4.0 (processed data shared under the same licence)',
@@ -864,5 +865,28 @@ export default {
       exposure: 'Population is the sum of GeoNames town populations (towns over 1,000 inhabitants or administrative seats), not a population grid; GeoNames sometimes gives the population of the town centre only.',
       checklist: 'The checklist wording is generic and illustrative; it is not any authority\'s official emergency plan.'
     }
+  },
+  felt: {
+    title: 'Model vs observed',
+    teaser: 'EMSC felt reports compared with the predicted intensity–distance curve.',
+    open: 'Show comparison',
+    xAxis: 'Hypocentral distance R_hyp (km)',
+    yAxis: 'Intensity',
+    lgReports: 'Single reports (corrected)',
+    lgBins: 'Binned mean (corrected)',
+    lgModel: 'Allen et al. (2012), R_hyp',
+    lgSigma: '±1σ',
+    tipObs: 'Observed (EMS-98, corrected)',
+    tipModel: 'Model (MMI)',
+    tipDiff: 'Observed − model',
+    scaleTitle: 'Different scales:',
+    scaleNote: 'EMSC felt reports use 12 thumbnails based on the European Macroseismic Scale (EMS-98); Allen et al. (2012) predict the Modified Mercalli Intensity (MMI). The two scales are broadly comparable at moderate intensities but are not the same scale. The EMSC correction was calibrated against USGS “Did You Feel It?” data, treating MMI as equivalent to EMS-98 (Bossu et al. 2017).',
+    conclusionTitle: 'Findings',
+    c1: 'Between about 32 and 300 km the binned felt-report intensities are below the prediction in {below} of {n} distance bins: observed − model ranges from {a1} to {a2} up to {split} km and from {b1} to {b2} beyond; {inside} of {n} bins lie within ±1σ of the model.',
+    c2: 'Close to the epicentre the comparison says little: only {n} reports lie within 32 km.',
+    c3: 'Reports are unevenly distributed: {rome} of {total} come from within 20 km of Rome (about 110 km away), so the 100–126 km bin largely reflects a single city.',
+    c4: 'The differences also vary with direction: about −0.1 to +0.2 towards the north-east and east (Adriatic side), about −0.9 towards the west and north-west. Possible reasons are source directivity, regional attenuation and site conditions, which these data alone cannot separate, as well as the different intensity scales and the empirical correction of the felt reports.',
+    method: 'Method (EMSC Felt Report Correction Procedure, Steed 2024): {total} reports, none at intensity 11 or 12; hypocentral distance as in the model; log-distance bins of 0.1 decades with at least {min} reports; the correction (I ≥ 2.5: 1.3·I − 0.75) is applied to the bin averages. Grey points are individually corrected reports (indicative only). {inside} reports within 300 km are shown; {beyond} further away are outside the model\'s range.',
+    credit: 'Felt reports: EMSC-CSEM, CC BY 4.0, https://www.seismicportal.eu. Reporter locations are not published here; only distances are used.'
   }
 }

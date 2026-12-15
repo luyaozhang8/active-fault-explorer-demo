@@ -114,6 +114,13 @@
               <p v-if="exposure.towns.length > 60" class="muted small">{{ $t('exposure.more', { n: exposure.towns.length - 60 }) }}</p>
             </section>
 
+            <!-- 模型 vs 实测：仅对已预处理有感报告的真实地震显示 -->
+            <section v-if="hasFelt" class="felt-box">
+              <h3>{{ $t('felt.title') }}</h3>
+              <p class="muted small">{{ $t('felt.teaser') }}</p>
+              <el-button size="mini" icon="el-icon-data-analysis" @click="feltOpen = true">{{ $t('felt.open') }}</el-button>
+            </section>
+
             <el-button type="primary" size="small" icon="el-icon-document-checked" class="cta" @click="toChecklist">{{ $t('scenario.toChecklist') }}</el-button>
           </template>
 
@@ -131,6 +138,10 @@
         </template>
       </aside>
 
+      <el-dialog v-if="hasFelt" :visible.sync="feltOpen" :title="$t('felt.title') + ' · ' + scenarioName" width="min(900px, 94vw)" top="5vh" append-to-body>
+        <FeltComparison v-if="feltOpen" :event-id="scenario.emscId" :mw="scenario.mw"></FeltComparison>
+      </el-dialog>
+
       <div class="sn-map">
         <ScenarioMap ref="smap" :scenario="scenario" :bands="inRange && result ? result.bands : null"
           :towns="exposure ? exposure.towns : []"></ScenarioMap>
@@ -142,6 +153,7 @@
 <script>
 import AnalysisHeader, { LAST_SCENARIO_KEY } from '@/components/AnalysisHeader.vue'
 import ScenarioMap from '@/components/ScenarioMap.vue'
+import FeltComparison, { FELT_DATA } from '@/components/FeltComparison.vue'
 import { loadAnalysisDataCached } from '@/utils/faultAnalysis'
 import { MMI_CLASSES, inRange, toRoman, predictMMI } from '@/utils/ipe'
 import { resolveScenario, scenarioQuery, modelOf, fmtMw, loadTowns, computeExposure } from '@/utils/scenario'
@@ -152,7 +164,7 @@ const NORCIA_ID = '20161030_0000029'
 
 export default {
   name: 'Scenario',
-  components: { AnalysisHeader, ScenarioMap },
+  components: { AnalysisHeader, ScenarioMap, FeltComparison },
   data() {
     return {
       NORCIA_ID,
@@ -166,10 +178,15 @@ export default {
       result: null,
       exposure: null,
       classes: MMI_CLASSES,
-      copied: false
+      copied: false,
+      feltOpen: false
     }
   },
   computed: {
+    hasFelt() {
+      const s = this.scenario
+      return !!(s && s.source === 'emsc' && FELT_DATA[s.emscId])
+    },
     inRange() {
       return this.scenario ? inRange(this.scenario.mw) : false
     },
@@ -457,6 +474,15 @@ export default {
 }
 .towns >>> tr {
   cursor: pointer;
+}
+.felt-box {
+  border: 1px solid #e3e7ec;
+  border-radius: 6px;
+  padding: 8px 12px 10px;
+  margin-bottom: 12px;
+}
+.felt-box p {
+  margin: 0 0 8px;
 }
 .cta {
   display: block;

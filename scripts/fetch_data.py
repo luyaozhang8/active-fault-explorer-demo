@@ -8,6 +8,7 @@
   NOAFaults v7.0  https://zenodo.org/records/16728922      （NOA，CC BY 4.0）
   QAFI v4  https://mapas.igme.es/gis/rest/services/BasesDatos/IGME_QAFI_v4/MapServer （IGME）
   GeoNames https://download.geonames.org/export/dump/cities1000.zip （CC BY 4.0，城镇与人口）
+  EMSC 有感报告 https://www.seismicportal.eu/testimonies-ws/ （CC BY 4.0，诺尔恰地震“模型 vs 实测”）
 """
 import os, sys, urllib.request, urllib.parse
 
@@ -63,6 +64,11 @@ def main():
     # 5. GeoNames 城镇（暴露分析）
     os.makedirs(os.path.join(RAW, "geonames"), exist_ok=True)
     get("https://download.geonames.org/export/dump/cities1000.zip", os.path.join("geonames", "cities1000.zip"))
+    # EMSC 有感报告：诺尔恰 2016-10-30 M6.5（按时间与位置查询；按 evid 查询时服务返回 500）
+    os.makedirs(os.path.join(RAW, "felt"), exist_ok=True)
+    get("https://www.seismicportal.eu/testimonies-ws/api/search?starttime=2016-10-30T06:39:00&endtime=2016-10-30T06:42:00"
+        "&lat=42.84&lon=13.11&maxradius=0.5&includeTestimonies=true&testimonyformat=text&includeDoc=true",
+        os.path.join("felt", "testimonies-export.zip"))
 
 if __name__ == "__main__":
     sys.exit(main())

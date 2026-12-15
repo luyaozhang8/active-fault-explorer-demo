@@ -69,6 +69,11 @@ export default {
           credit: 'Credit: EMSC-CSEM, https://www.emsc-csem.org (SeismicPortal FDSN event service)'
         },
         {
+          id: 'felt', name: 'EMSC felt reports (testimonies)', url: 'https://www.seismicportal.eu/testimonies-ws/',
+          licence: 'CC BY 4.0', licenceUrl: 'https://seismicportal.eu/terms.html',
+          credit: 'Credit: EMSC-CSEM, https://www.emsc-csem.org. Correction: Steed (2024), EMSC Felt Report Correction Procedure, doi:10.5281/zenodo.12570295'
+        },
+        {
           id: 'efsm20', name: 'EFSM20 — European Fault-Source Model 2020', url: 'https://doi.org/10.13127/efsm20',
           licence: 'CC BY 4.0', licenceUrl: CC_BY,
           credit: 'Basili R. et al. (2022). European Fault-Source Model 2020 (EFSM20): online data on fault geometry and activity parameters. INGV. doi:10.13127/efsm20'
