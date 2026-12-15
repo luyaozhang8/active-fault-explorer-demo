@@ -18,10 +18,8 @@ import history from '../components/emergencyService/history.vue'
 import quakeDetail from '../components/emergencyService/quakeDetail.vue'
 import checklist from '../components/emergencyService/checklist.vue'
 import thematicTop from '../components/thematicCharting/thematicTop.vue'
-import activeFaultSurvey from '../components/thematicCharting/activeFaultSurvey.vue'
 import mapsRecords from '../components/thematicCharting/mapsRecords.vue'
-import lossAssessment from '../components/thematicCharting/lossAssessment.vue'
-import riskScreening from '../components/thematicCharting/riskScreening.vue'
+import ChartMaker from '../components/thematicCharting/ChartMaker.vue'
 // import TriggerHistory from '../components/output/TriggerHistory.vue'
 
 Vue.use(VueRouter)
@@ -150,7 +148,8 @@ const routes = [
       children: [{
         path: 'activeFaultSurvey',
         name: 'activeFaultSurvey',
-        component: activeFaultSurvey,
+        component: ChartMaker,
+        props: { routeId: 'activeFaultSurvey' },
       },{
         path: 'mapsRecords',
         name: 'mapsRecords',
@@ -158,11 +157,13 @@ const routes = [
       },{
         path: 'lossAssessment',
         name: 'lossAssessmentMaps',
-        component: lossAssessment,
+        component: ChartMaker,
+        props: { routeId: 'lossAssessmentMaps' },
       },{
         path: 'riskScreening',
         name: 'riskScreeningMaps',
-        component: riskScreening,
+        component: ChartMaker,
+        props: { routeId: 'riskScreeningMaps' },
       }]
     },
     // // 地震信息与应急产出

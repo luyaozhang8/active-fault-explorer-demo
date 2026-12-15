@@ -246,14 +246,14 @@ export default {
   },
   charting: {
     tabs: {
-      activeFaultSurvey: 'Aktive Störungen',
-      lossAssessmentMaps: 'Schadensprognose',
-      riskScreeningMaps: 'Risikoerhebung'
+      activeFaultSurvey: 'Karte aktiver Störungen',
+      lossAssessmentMaps: 'Karte zur Erdbebenauswirkung',
+      riskScreeningMaps: 'Karte der Störungsaktivität'
     },
     titles: {
-      activeFaultSurvey: 'Karten aktiver Störungen',
-      lossAssessmentMaps: 'Karten zur Schadensprognose',
-      riskScreeningMaps: 'Karten zur Erdbebenrisikoerhebung'
+      activeFaultSurvey: 'Karte der aktiven Störungen (Standortabfrage)',
+      lossAssessmentMaps: 'Karte zur Abschätzung der Erdbebenauswirkung',
+      riskScreeningMaps: 'Karte der Störungsaktivität'
     },
     records: 'Protokoll',
     typeConfig: 'Kartentyp',
@@ -304,6 +304,74 @@ export default {
       casualties: 'Karte der Personenschäden',
       casualtyLevel: 'Stufenkarte der Personenschäden',
       riskPrevention: 'Risikozonierung & Vorsorge'
+    },
+    maker: {
+      lead: {
+        survey: 'Ergebnis der Standortabfrage: Abfragepunkt, 50-km-Radius, kartierte Störungen und Erdbeben.',
+        impact: 'Erdbebenszenario: vorhergesagte Intensitätszonen, Epizentrum, Störung und betroffene Orte.',
+        activity: 'EFSM20-Störungen, eingefärbt nach der Zahl der Erdbeben in ihrer Nähe.'
+      },
+      content: 'Karteninhalt',
+      clickMap: 'Klicken Sie in die Karte, um den Abfragepunkt zu verschieben.',
+      siteSummary: 'Nächste Störung {fault} ({d} km); {n} Erdbeben im Umkreis von 50 km',
+      editScenario: 'In der Szenario-Ansicht anpassen →',
+      noScenario: 'Kein Szenario gewählt. Wählen Sie ein Beispiel oder öffnen Sie zuerst ein Szenario.',
+      lastScenario: 'Letztes Szenario',
+      radius: 'Erdbeben zählen im Umkreis von',
+      area: 'Gebiet',
+      europe: 'Europa (Übersicht)',
+      extView: 'Aktueller Kartenausschnitt',
+      extContent: {
+        survey: 'Abfragegebiet (50 km)',
+        impact: 'Szenario-Ausdehnung',
+        activity: 'Gewähltes Gebiet'
+      },
+      extBox: 'Eigenes Rechteck',
+      drawBox: 'Rechteck zeichnen',
+      drawing: 'Abbrechen',
+      drawTip: 'In der Karte ziehen, um den Ausschnitt festzulegen',
+      overview: 'Übersichtskarte einfügen',
+      preview: 'Kartenlayout (A4 quer)',
+      exportNote: '300 dpi · A4 quer',
+      overviewTitle: 'Übersicht',
+      crs: 'Koordinatenbezugssystem',
+      crsText: 'Web Mercator (EPSG:3857); Gradnetzbeschriftung in WGS 84 (EPSG:4326).',
+      scaleNote: 'Maßstab gilt in der Kartenmitte',
+      sourcesTitle: 'Datenquellen und Lizenzen',
+      generated: 'Erstellt mit Urban Active Fault DB — Demo',
+      noExtent: 'Kein Kartenausschnitt verfügbar.',
+      renderError: 'Die Karte konnte nicht erstellt werden. Bitte erneut versuchen.',
+      corsError: 'Die Grundkarte erlaubt keinen Export (CORS). Bitte später erneut versuchen.',
+      sub: {
+        survey: 'Abfragepunkt {lat}, {lon}',
+        impact: '{name} · {line} · max. vorhergesagte Intensität {max} · {n} Orte mit Intensität VI oder höher',
+        activity: 'EFSM20-Störungen nach Erdbeben im Umkreis von {r} km · {n} Störungen mit mindestens einem Ereignis'
+      },
+      lg: {
+        title: 'Legende',
+        mmi: 'Vorhergesagte Intensität (MMI)',
+        other: 'Weitere Elemente',
+        scenarioFault: 'Szenario-Störung (EFSM20)',
+        otherFaults: 'Weitere Störungen (EFSM20)',
+        towns: 'Orte mit Intensität VI oder höher',
+        impactNote: 'MMI = Modifizierte Mercalli-Intensität, vorhergesagt mit der Intensitätsgleichung (IPE) von Allen et al. (2012); Unsicherheit ±1σ ≈ {s} Intensitätsstufen. Standorteffekte sind nicht berücksichtigt.',
+        site: 'Abfragepunkt',
+        nearest: 'Nächste Störung',
+        quakes: 'Erdbeben (EMSC)',
+        quakesIn: 'im Umkreis von 50 km',
+        quakesOut: 'weiter entfernt',
+        localCatalogue: 'Innerhalb von 50 km: detaillierter regionaler Katalog (M ≥ {m}); sonst europäischer Katalog (M ≥ 4,5, seit 1998).',
+        catalogue: 'Europäischer Katalog: M ≥ 4,5, seit 1998.',
+        activityNote: 'Erdbeben (EMSC, M ≥ 4,5, seit 1998) im Umkreis jeder EFSM20-Störungsspur. Ein Erdbeben nahe einer Störung liegt nicht unbedingt auf dieser Störung.',
+        townsV: 'Größte Orte mit Intensität V (zur Orientierung)'
+      },
+      src: {
+        faults: 'Störungen',
+        quakes: 'Erdbeben',
+        towns: 'Orte',
+        ipe: 'Intensität',
+        basemap: 'Grundkarte'
+      }
     }
   },
   assessment: {

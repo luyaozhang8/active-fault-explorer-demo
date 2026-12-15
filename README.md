@@ -68,6 +68,20 @@ professional site-specific seismic hazard assessment.
 - The wording is generic and illustrative; it is **not** any authority's official plan.
   The checklist is for demonstration and training only and must not be used for real emergency decisions.
 
+## Thematic maps (`/thematicCharting`)
+
+Three map products, each with a print layout (A4 landscape, 300 dpi) exported as PNG or PDF:
+
+- **Urban active fault survey map**: site-check result: query point, 50 km radius, faults, earthquakes.
+- **Earthquake impact pre-assessment map**: scenario intensity bands, epicentre, fault, affected towns.
+- **Fault activity map**: EFSM20 faults coloured by the number of earthquakes within 10/20/30 km.
+
+Map extent: current view, the content's extent, or a box drawn on the map. The layout has title, main
+map with graticule labels, legend, scale bar, north arrow, coordinate reference system, data sources and
+licences, disclaimer, map information (date, organisation, cartographer) and an optional overview map.
+The main map is rendered off-screen with OpenLayers at 300 dpi (`rendercomplete`, layer canvases
+composited); the PDF is written with jsPDF (loaded on demand). All settings are kept in the URL.
+
 ## Basemaps
 
 - Esri World Imagery, World Topo Map and Light Gray Canvas (keyless tile services, attribution shown on the map)
@@ -86,8 +100,10 @@ python scripts/build_data.py   # clip to study areas, write public/data/*.geojso
 |---|---|---|
 | Crustal faults – Europe, Vienna Basin, Central Italy | [EFSM20](https://doi.org/10.13127/efsm20), European Fault-Source Model 2020 (EFEHR/INGV) | CC BY 4.0 |
 | Active faults – Gulf of Corinth | [NOAFaults v7.0](https://zenodo.org/records/16728922) (National Observatory of Athens) | CC BY 4.0 |
-| Quaternary faults – Murcia / Lorca | [QAFI v4](https://info.igme.es/qafi/) (IGME) | see source |
-| Earthquakes | [EMSC](https://www.seismicportal.eu/fdsn-wsevent.html) FDSN event service | see source |
+| Quaternary faults – Murcia / Lorca | [QAFI v4](https://info.igme.es/qafi/) (IGME) | CC BY-SA 4.0 |
+| Earthquakes | [EMSC](https://www.seismicportal.eu/fdsn-wsevent.html) FDSN event service | CC BY 4.0 ([terms](https://seismicportal.eu/terms.html)) |
+| Towns and population | [GeoNames](https://www.geonames.org) `cities1000` | CC BY 4.0 |
+| Basemap | Esri World Light Gray Canvas (Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community) | Esri terms |
 
 Earthquake selections: Europe M ≥ 4.5 (catalogue returns events from 1998); Vienna Basin M ≥ 2.0, Gulf of Corinth M ≥ 3.0,
 Murcia M ≥ 2.5 (queried from 1990; earliest returned events are from 1998–99); Central Italy: the 2016 Amatrice–Norcia sequence, M ≥ 3.0

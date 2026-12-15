@@ -246,14 +246,14 @@ export default {
   },
   charting: {
     tabs: {
-      activeFaultSurvey: 'Active faults',
-      lossAssessmentMaps: 'Loss pre-assessment',
-      riskScreeningMaps: 'Risk survey'
+      activeFaultSurvey: 'Active fault survey map',
+      lossAssessmentMaps: 'Earthquake impact pre-assessment map',
+      riskScreeningMaps: 'Fault activity map'
     },
     titles: {
-      activeFaultSurvey: 'Active fault maps',
-      lossAssessmentMaps: 'Loss pre-assessment maps',
-      riskScreeningMaps: 'Seismic risk survey maps'
+      activeFaultSurvey: 'Urban active fault survey map',
+      lossAssessmentMaps: 'Earthquake impact pre-assessment map',
+      riskScreeningMaps: 'Fault activity map'
     },
     records: 'Records',
     typeConfig: 'Map type settings',
@@ -304,6 +304,74 @@ export default {
       casualties: 'Casualty map',
       casualtyLevel: 'Casualty level map',
       riskPrevention: 'Risk zoning & mitigation map'
+    },
+    maker: {
+      lead: {
+        survey: 'Site check result: query point, 50 km radius, mapped faults and earthquakes.',
+        impact: 'Earthquake scenario: predicted intensity bands, epicentre, fault and affected towns.',
+        activity: 'EFSM20 faults coloured by the number of earthquakes near each fault.'
+      },
+      content: 'Map content',
+      clickMap: 'Click on the map to move the query point.',
+      siteSummary: 'Nearest fault {fault} ({d} km); {n} earthquakes within 50 km',
+      editScenario: 'Adjust in the scenario view →',
+      noScenario: 'No scenario selected. Choose an example or open a scenario first.',
+      lastScenario: 'Last scenario',
+      radius: 'Count earthquakes within',
+      area: 'Area',
+      europe: 'Europe (overview)',
+      extView: 'Current map view',
+      extContent: {
+        survey: 'Query area (50 km)',
+        impact: 'Scenario extent',
+        activity: 'Selected area'
+      },
+      extBox: 'Custom box',
+      drawBox: 'Draw box',
+      drawing: 'Cancel',
+      drawTip: 'Drag on the map to draw the map extent',
+      overview: 'Add overview map',
+      preview: 'Map layout (A4 landscape)',
+      exportNote: '300 dpi · A4 landscape',
+      overviewTitle: 'Overview',
+      crs: 'Coordinate reference system',
+      crsText: 'Web Mercator (EPSG:3857); graticule labels in WGS 84 (EPSG:4326) degrees.',
+      scaleNote: 'Scale true at map centre',
+      sourcesTitle: 'Data sources and licences',
+      generated: 'Created with Urban Active Fault DB — Demo',
+      noExtent: 'No map extent available.',
+      renderError: 'The map could not be rendered. Please try again.',
+      corsError: 'The basemap does not allow export (CORS). Please try again later.',
+      sub: {
+        survey: 'Query point {lat}, {lon}',
+        impact: '{name} · {line} · max. predicted intensity {max} · {n} towns at intensity VI or higher',
+        activity: 'EFSM20 faults coloured by earthquakes within {r} km · {n} faults with at least one event'
+      },
+      lg: {
+        title: 'Legend',
+        mmi: 'Predicted intensity (MMI)',
+        other: 'Other features',
+        scenarioFault: 'Scenario fault (EFSM20)',
+        otherFaults: 'Other faults (EFSM20)',
+        towns: 'Towns, intensity VI or higher',
+        impactNote: 'MMI = Modified Mercalli Intensity, predicted with the Allen et al. (2012) intensity prediction equation (IPE); uncertainty ±1σ ≈ {s} intensity units. Site amplification is not included.',
+        site: 'Query point',
+        nearest: 'Nearest fault',
+        quakes: 'Earthquakes (EMSC)',
+        quakesIn: 'within 50 km',
+        quakesOut: 'further away',
+        localCatalogue: 'Within 50 km: detailed regional catalogue (M ≥ {m}); elsewhere: European catalogue (M ≥ 4.5, since 1998).',
+        catalogue: 'European catalogue: M ≥ 4.5, since 1998.',
+        activityNote: 'Earthquakes (EMSC, M ≥ 4.5, since 1998) within the radius of each EFSM20 fault trace. An earthquake near a fault is not necessarily on that fault.',
+        townsV: 'Largest towns at intensity V (orientation)'
+      },
+      src: {
+        faults: 'Faults',
+        quakes: 'Earthquakes',
+        towns: 'Towns',
+        ipe: 'Intensity',
+        basemap: 'Basemap'
+      }
     }
   },
   assessment: {

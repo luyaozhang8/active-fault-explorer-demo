@@ -247,13 +247,13 @@ export default {
   charting: {
     tabs: {
       activeFaultSurvey: '城市活动断层探测成果图',
-      lossAssessmentMaps: '地震灾害损失预评估成果图',
-      riskScreeningMaps: '地震灾害风险普查成果图'
+      lossAssessmentMaps: '地震影响预评估成果图',
+      riskScreeningMaps: '断层活动性成果图'
     },
     titles: {
       activeFaultSurvey: '城市活动断层探测成果图',
-      lossAssessmentMaps: '地震灾害损失预评估成果图',
-      riskScreeningMaps: '地震灾害风险普查成果图'
+      lossAssessmentMaps: '地震影响预评估成果图',
+      riskScreeningMaps: '断层活动性成果图'
     },
     records: '制图记录',
     typeConfig: '类型配置',
@@ -304,6 +304,74 @@ export default {
       casualties: '人员伤亡图',
       casualtyLevel: '人员伤亡等级图',
       riskPrevention: '区划风险防治图'
+    },
+    maker: {
+      lead: {
+        survey: '场地查询结果：查询点、50 km 范围、已知断层和地震。',
+        impact: '地震情景：预测烈度分区、震中、断层和受影响城镇。',
+        activity: 'EFSM20 断层按附近地震次数着色。'
+      },
+      content: '图件内容',
+      clickMap: '在地图上点击可移动查询点。',
+      siteSummary: '最近断层 {fault}（{d} km）；50 km 内 {n} 次地震',
+      editScenario: '到情景页调整 →',
+      noScenario: '尚未选择情景。请选择示例，或先打开一个情景。',
+      lastScenario: '上次的情景',
+      radius: '统计范围（距断层）',
+      area: '区域',
+      europe: '欧洲（总览）',
+      extView: '当前地图视野',
+      extContent: {
+        survey: '查询范围（50 km）',
+        impact: '情景范围',
+        activity: '所选区域'
+      },
+      extBox: '自定义框选',
+      drawBox: '框选范围',
+      drawing: '取消',
+      drawTip: '在地图上拖动以框选制图范围',
+      overview: '加入概览小地图',
+      preview: '版面预览（A4 横版）',
+      exportNote: '300 dpi · A4 横版',
+      overviewTitle: '位置概览',
+      crs: '坐标参考系',
+      crsText: 'Web 墨卡托投影（EPSG:3857）；经纬度注记为 WGS 84（EPSG:4326）。',
+      scaleNote: '比例尺以图幅中心为准',
+      sourcesTitle: '数据来源与许可',
+      generated: '由 Urban Active Fault DB — Demo 生成',
+      noExtent: '没有可用的制图范围。',
+      renderError: '地图渲染失败，请重试。',
+      corsError: '底图不允许导出（CORS），请稍后再试。',
+      sub: {
+        survey: '查询点 {lat}, {lon}',
+        impact: '{name} · {line} · 最高预测烈度 {max} · {n} 个城镇达到 VI 度及以上',
+        activity: 'EFSM20 断层按 {r} km 内地震次数着色 · {n} 条断层附近至少有一次地震'
+      },
+      lg: {
+        title: '图例',
+        mmi: '预测烈度（MMI）',
+        other: '其他要素',
+        scenarioFault: '情景断层（EFSM20）',
+        otherFaults: '其他断层（EFSM20）',
+        towns: 'VI 度及以上城镇',
+        impactNote: 'MMI 即修订麦卡利烈度，按 Allen et al. (2012) 烈度预测方程（IPE）计算；不确定性 ±1σ 约 {s} 度。未考虑场地放大效应。',
+        site: '查询点',
+        nearest: '最近断层',
+        quakes: '地震（EMSC）',
+        quakesIn: '50 km 范围内',
+        quakesOut: '范围外',
+        localCatalogue: '50 km 内使用区域详细目录（M ≥ {m}）；其余为欧洲目录（M ≥ 4.5，1998 年以来）。',
+        catalogue: '欧洲目录：M ≥ 4.5，1998 年以来。',
+        activityNote: '统计每条 EFSM20 断层迹线一定距离内的地震（EMSC，M ≥ 4.5，1998 年以来）。断层附近的地震不一定发生在该断层上。',
+        townsV: 'V 度区人口最多的城镇（方位参考）'
+      },
+      src: {
+        faults: '断层',
+        quakes: '地震',
+        towns: '城镇',
+        ipe: '烈度',
+        basemap: '底图'
+      }
     }
   },
   assessment: {

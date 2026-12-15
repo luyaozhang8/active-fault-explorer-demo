@@ -26,7 +26,8 @@
         </div>
       </div>
     </div>
-    <router-view></router-view>
+    <!-- 三个标签共用制图组件：按路由名重建 -->
+    <router-view :key="$route.name"></router-view>
   </div>
   
 </template>
