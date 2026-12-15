@@ -10,7 +10,7 @@
             <div>
                 <mapview class="mapview" ref="mapview">
                     <div class='map-tool'>
-                        <div @click="draw()" class="tool-button" title="标绘">
+                        <div @click="draw()" class="tool-button" :title="$t('map.draw')">
                         <img
                             :src=" isUseDraw ? require('@/assets/images/绘制.png') : require('@/assets/images/tool_draw_icon.png')"
                             alt
@@ -21,7 +21,7 @@
                         <div
                         @click="measure()"
                         class="tool-button"
-                        title="测量工具"
+                        :title="$t('map.measure')"
                         >
                         <img
                             :src=" isUseMeasure ? require('@/assets/images/测量.png') : require('@/assets/images/tool_measure_icon.png')"
@@ -34,7 +34,7 @@
                         @click="queryDraw()"
                         class="tool-button"
                         :class="{ toolButtonPress: isUseQuery }"
-                        title="空间查询"
+                        :title="$t('map.spatialQuery')"
                         >
                         <img
                             :src="require('@/assets/icon/空间查询@2x.png')"

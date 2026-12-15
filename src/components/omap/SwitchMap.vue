@@ -8,11 +8,11 @@
             <el-checkbox 
               v-model="lwValue"
               @change="lwSwitchChange"
-              :active-value = "1"
-              :inactive-value= "0"
+              :true-label="1"
+              :false-label="0"
             >
             </el-checkbox>
-            <div style="font-size: 8px; color: #777777">Labels</div>
+            <div style="font-size: 8px; color: #777777">{{ $t('map.labels') }}</div>
           </div>
         <!-- </div> -->
         <el-radio-group
@@ -20,24 +20,33 @@
           v-model="radioValue"
           @change="mapChange"
         >
+          <!-- 缩略图自带中文字样，用当前语言的标题覆盖 -->
           <el-radio class="radio-item" :label="2">
-                <img src="@/assets/logos/map2.png" style="width:36px;height:36px"></img>
+                <span class="thumb">
+                  <img src="@/assets/logos/map2.png">
+                  <span class="thumb-caption">{{ $t('map.basemaps.terrain') }}</span>
+                </span>
             </el-radio>
             <el-radio class="radio-item" :label="3">
-                <img src="@/assets/logos/map3.png" style="width:36px;height:36px"></img>
+                <span class="thumb">
+                  <img src="@/assets/logos/map3.png">
+                  <span class="thumb-caption">{{ $t('map.basemaps.gray') }}</span>
+                </span>
             </el-radio>
             <el-radio class="radio-item" :label="1">
-                <img src="@/assets/logos/map1.png" style="width:36px;height:36px"></img>
+                <span class="thumb">
+                  <img src="@/assets/logos/map1.png">
+                  <span class="thumb-caption">{{ $t('map.basemaps.imagery') }}</span>
+                </span>
             </el-radio>
         </el-radio-group>
       </div>
       <div>
-        <div class="switch-button" @click="showSwitchPop" title="Switch basemap">
-          <img
-            src="@/assets/logos/map1.png"
-            width="36px"
-            height="36px"
-          />
+        <div class="switch-button" @click="showSwitchPop" :title="$t('map.switchBasemap')">
+          <span class="thumb">
+            <img src="@/assets/logos/map1.png">
+            <span class="thumb-caption">{{ $t(currentLabelKey) }}</span>
+          </span>
         </div>
       </div>
     </div>
@@ -56,9 +65,15 @@ export default {
       OMEvent: {},
     };
   },
+  computed: {
+    // 按钮上显示当前底图名称
+    currentLabelKey() {
+      const keys = { 1: "map.basemaps.imagery", 2: "map.basemaps.terrain", 3: "map.basemaps.gray" };
+      return keys[this.radioValue];
+    },
+  },
   mounted() {
     this.omEvent = new OMEvent(this);
-    console.log(typeof(this.lwValue))
   },
   methods: {
     showSwitchPop() {
@@ -72,8 +87,6 @@ export default {
 
     lwSwitchChange() {
       this.omEvent.emit("luwuvisible", this.lwValue == 1 ? true : false);
-      console.log("是什么")
-      console.log(typeof(this.lwValue))
     },
 
     mapChange() {
@@ -89,7 +102,6 @@ export default {
         key = "gray";
         name = "Esri Light Gray";
       }
-      console.log(key);
       this.omEvent.switchBaseLayer(key, name);
       this.isPopOpen = false;
     },
@@ -155,6 +167,34 @@ export default {
     right: 45px;
     padding-top: 3px;
     bottom: 109px;
+}
+/* 缩略图 + 覆盖标题 */
+.thumb {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.thumb img {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+.thumb-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 13px;
+  line-height: 13px;
+  font-size: 8px;
+  text-align: center;
+  color: #ffffff;
+  background: #1f60a7;
+  white-space: nowrap;
+  overflow: hidden;
 }
 .luwang{
   display: flex;

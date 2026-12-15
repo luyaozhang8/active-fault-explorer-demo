@@ -2,10 +2,9 @@
   <div class="info">
     <div>
       <!-- <span style="margin-left:10px">当前底图类型：{{type}}</span> -->
-      <span style="margin-left: 20px">经度：{{ lon }},&nbsp;&nbsp;</span>
-      <span style="">纬度：{{ lat }}</span>
-      <span style="margin-left: 10px">版权单位：新疆维吾尔自治区地震局</span>
-      <span style="margin-left: 10px">技术支持：第四纪数字地球(北京)科技有限公司</span>
+      <span style="margin-left: 20px">{{ $t('map.lon') }}: {{ lon }},&nbsp;&nbsp;</span>
+      <span style="">{{ $t('map.lat') }}: {{ lat }}</span>
+      <span style="margin-left: 16px; margin-right: 20px">{{ $t('map.footer') }}</span>
       <!-- <span style="margin-left:50px">级别：{{level}}</span> -->
       <!-- <span style="margin-left: 20px">比例尺：{{ scasle }}</span>
       <span style="margin-left: 0px" id="scale"></span> -->
@@ -28,7 +27,7 @@ export default {
   },
   data() {
     return {
-      type: "天地图",
+      type: "Esri World Imagery",
       lat: "0.0000",
       lon: "0.0000",
       level: 0,

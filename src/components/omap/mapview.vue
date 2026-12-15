@@ -13,7 +13,7 @@
       id="map-capture"
       class="map-capture"
       @click="mapCapture('ok')"
-      title="截图"
+      :title="$t('map.capture')"
     >
       <img src="../../assets/icon/截图.png" alt />
     </div>
@@ -167,6 +167,7 @@ export default {
     //对外报漏接口
     this.omEvent.on(EventConst.SWITCH_BASE_LAYER, this.switchBaseLayer);
     this.omEvent.on(EventConst.LU_WU_VISIBLE, this.lwLayerVisible);
+    this.$watch("$i18n.locale", this.updateControlLabels);
     // const mapElement = this.$refs.rootmap;
 
     // if (this.ind === 5) {
@@ -267,8 +268,8 @@ export default {
       //放大缩小图片
       let zoom = new Zoom({
         target: "zoomin",
-        zoomInTipLabel: "放大",
-        zoomOutTipLabel: "缩小",
+        zoomInTipLabel: this.$t("map.zoomIn"),
+        zoomOutTipLabel: this.$t("map.zoomOut"),
       });
 
       //指北针
@@ -279,12 +280,12 @@ export default {
         autoHide: false,
         label: rotateIcon,
         target: "rotate",
-        tipLabel: "指北针",
+        tipLabel: this.$t("map.north"),
       });
       //全屏
       let screen = new FullScreen({
         target: "fullscreen",
-        tipLabel: "全屏",
+        tipLabel: this.$t("map.fullscreen"),
         source: "map",
         // label:<img src='../assets/icon/full.png'/>
       });
@@ -327,7 +328,7 @@ export default {
               // 构建弹窗 HTML 结构
               let content = '<div class="popup-wrapper">';
               // 标题栏
-              content += '<div class="popup-header"><span class="header-title">要素详情</span></div>';
+              content += `<div class="popup-header"><span class="header-title">${this.$t('map.featureDetails')}</span></div>`;
               // 内容表格
               content += '<div class="popup-scroll"><table class="info-table">';
 
@@ -344,7 +345,7 @@ export default {
 
               content += '</table></div>';
               // 底部操作栏
-              content += '<div class="popup-actions"><button class="btn-primary">查看报告</button></div>';
+              content += `<div class="popup-actions"><button class="btn-primary">${this.$t('map.viewReport')}</button></div>`;
               content += '</div>';
 
               if (this.popup && typeof this.popup.show === 'function') {
@@ -435,6 +436,22 @@ export default {
       }
     },
 
+
+    /**
+     * 语言切换后刷新地图控件的提示文字
+     */
+    updateControlLabels() {
+      const root = this.$refs.rootmap;
+      if (!root) return;
+      const setTitle = (selector, key) => {
+        const el = root.querySelector(selector);
+        if (el) el.title = this.$t(key);
+      };
+      setTitle("#zoomin .ol-zoom-in", "map.zoomIn");
+      setTitle("#zoomin .ol-zoom-out", "map.zoomOut");
+      setTitle("#rotate button", "map.north");
+      setTitle("#fullscreen button", "map.fullscreen");
+    },
 
     /**
      * 底图切换

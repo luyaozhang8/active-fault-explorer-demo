@@ -2,27 +2,30 @@
     <div class="header">
         <div class="left">
             <!-- <img src=""></img> -->
-            <img src="@/assets/logos/logo.png"></span>
-            <span class="title">城市活动断层探测与地震危险性评价信息系统</span>
+            <img src="@/assets/logos/logo.png">
+            <span class="title">{{ $t('app.title') }}</span>
         </div>
         <div class="right">
             <div :class=" page4 == 1 ? 'menu chengeit' : 'menu'" @click="jumpTo(1)">
-                <span class="text">项目浏览</span>
+                <span class="text">{{ $t('header.projects') }}</span>
             </div>
             <el-divider direction="vertical"></el-divider>
             <div :class=" page5 == 1 ? 'menu chengeit' : 'menu'" @click="jumpTo(2)">
-                <span >专题浏览</span>
+                <span >{{ $t('header.thematic') }}</span>
             </div>
             <el-divider direction="verical"></el-divider>
             <div :class=" page6 == 1 ? 'menu chengeit' : 'menu'" @click="jumpTo(3)">
-                <span>资料服务</span>
+                <span>{{ $t('header.dataCatalog') }}</span>
             </div>
             <el-divider direction="verical"></el-divider>
             <div class="menu" @click="jumpTo(4)">
                 <!-- <img src=""></img> -->
                 <img src="@/assets/img/系统导航.png" alt="">
-                <span>系统导航</span>
+                <span>{{ $t('header.home') }}</span>
             </div>
+            <el-divider direction="verical"></el-divider>
+            <!-- 语言切换 -->
+            <LangSwitch class="lang"></LangSwitch>
             <el-divider direction="verical"></el-divider>
             <div class="user">
                 <img src="@/assets/logos/logo.png"></img>
@@ -32,9 +35,11 @@
 </template>
 <script>
 import { mapActions, mapGetters } from "vuex"
+import LangSwitch from "../LangSwitch.vue"
 
 
 export default{
+    components: { LangSwitch },
     data(){
         return{
             num: null
@@ -104,7 +109,7 @@ export default{
     margin: 0 12px 0 18px
 }
 .left .title{
-    width: 440px;
+    white-space: nowrap;
     height: 30px;
     font-size: 22px;
     font-family: PingFangSC, PingFang SC;
@@ -129,7 +134,8 @@ export default{
     /* margin: 40px; */
     padding:20px;
     cursor: pointer;
-    width: 180px;
+    min-width: 150px;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     text-align: center;
@@ -144,7 +150,7 @@ export default{
   background: #195392;
 }
 .right .menu span{ 
-    width: 72px;
+    white-space: nowrap;
     height: 25px;
     font-size: 18px;
     font-family: PingFangSC, PingFang SC;
@@ -154,6 +160,10 @@ export default{
 }
 .right .menu:hover{
     background: #195392;
+}
+/* 语言切换按钮间距 */
+.right .lang{
+    margin: 0 10px;
 }
 .el-divider{
     width: 2px;

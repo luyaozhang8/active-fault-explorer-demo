@@ -7,6 +7,8 @@
 
     <div class="header">
       <div class="user">
+        <!-- 语言切换 -->
+        <LangSwitch></LangSwitch>
         <el-divider direction="vertical"></el-divider>
         <img class="touxiang" src="@/assets/img/地形图.jpg">
       </div>
@@ -15,7 +17,7 @@
     <div class="body">
       <div class="title">
         <img src="@/assets/logos/logo.png">
-        <span class="text">城市活动断层探测与地震危险性评价信息系统</span>
+        <span class="text">{{ $t('app.title') }}</span>
       </div>
       <div class="content">
         <div class="line">
@@ -25,7 +27,7 @@
                 <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-15v15" />
               </svg>
             </div>
-            <span class="text">城市活动断层探测与地震危险性评价</span>
+            <span class="text">{{ $t('home.modules.faultHazard') }}</span>
           </div>
           <div class="card" @click="jumpTo(2)">
             <div class="pic">
@@ -33,7 +35,7 @@
                 <path d="M23 6l-9.5 9.5-5-5L1 18" /><path d="M17 6h6v6" />
               </svg>
             </div>
-            <span class="text">地震灾害损失预评估</span>
+            <span class="text">{{ $t('home.modules.lossAssessment') }}</span>
           </div>
           <div class="card" @click="jumpTo(3)">
             <div class="pic">
@@ -41,7 +43,7 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
             </div>
-            <span class="text">地震灾害风险普查</span>
+            <span class="text">{{ $t('home.modules.riskSurvey') }}</span>
           </div>
           <div class="card" @click="jumpTo(4)">
             <div class="pic">
@@ -49,7 +51,7 @@
                 <path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" />
               </svg>
             </div>
-            <span class="text">专题制图</span>
+            <span class="text">{{ $t('home.modules.thematicMapping') }}</span>
           </div>
         </div>
         <div class="line">
@@ -59,7 +61,7 @@
                 <path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
               </svg>
             </div>
-            <span class="text">地震信息与应急产出</span>
+            <span class="text">{{ $t('home.modules.emergencyOutput') }}</span>
           </div>
           <div class="card" @click="jumpTo(6)">
             <div class="pic">
@@ -67,7 +69,7 @@
                 <path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
               </svg>
             </div>
-            <span class="text">震后12小时应急服务响应清单</span>
+            <span class="text">{{ $t('home.modules.responseChecklist') }}</span>
           </div>
           <div class="card">
             <div class="pic">
@@ -75,28 +77,28 @@
                 <circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
               </svg>
             </div>
-            <span class="text">系统管理</span>
+            <span class="text">{{ $t('home.modules.systemAdmin') }}</span>
           </div>
         </div>
       </div>
     </div>
 
     <div class="footer">
-      <span>网安备案号</span>
+      <span>{{ $t('home.footer.demo') }}</span>
       <el-divider direction="vertical"></el-divider>
-      <span>ICP备案号</span>
+      <span>{{ $t('home.footer.data') }}</span>
       <el-divider direction="vertical"></el-divider>
-      <span>版权单位：新疆维吾尔自治区地震局</span>
-      <el-divider direction="vertical"></el-divider>
-      <span>技术支持：第四纪数字地球（北京）科技有限公司</span>
+      <span>{{ $t('home.footer.origin') }}</span>
     </div>
   </div>
 </template>
 
 <script>
 import { mapActions, mapGetters } from "vuex"
+import LangSwitch from "@/components/LangSwitch.vue"
 
 export default {
+  components: { LangSwitch },
   data() {
     return {}
   },
