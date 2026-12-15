@@ -4,30 +4,23 @@
     <div class="topNav">
       <div class="top_title">
         <img src="@/assets/logos/logo.png" alt="">
-        <span>城市活动断层探测与地震危险性评价信息系统</span>
+        <span>{{ $t('app.title') }}</span>
       </div>
       <div class="chek_title">
         <div class="guanli">
-          <div  class="head_icon" @click="goAuthority('城市活动断层探测成果图')" :class="pageName=='城市活动断层探测成果图'? 'chengeit':''">
+          <!-- 路由名为英文 ID，显示文字取自 charting.titles -->
+          <div v-for="id in pages" :key="id" class="head_icon" @click="goAuthority(id)" :class="pageName==id? 'chengeit':''">
             <p>
-              城市活动断层探测成果图
-            </p>
-          </div>
-          <div  class="head_icon" @click="goAuthority('地震灾害损失预评估成果图')" :class="pageName=='地震灾害损失预评估成果图'? 'chengeit':''">
-            <p>
-              地震灾害损失预评估成果图
-            </p>
-          </div>
-          <div  class="head_icon" @click="goAuthority('地震灾害风险普查成果图')" :class="pageName=='地震灾害风险普查成果图'? 'chengeit':''">
-            <p>
-              地震灾害风险普查成果图
+              {{ $t(`charting.tabs.${id}`) }}
             </p>
           </div>
           <div @click="goHomepage()" class="head_icon_img">
             <img src="@/assets/img/系统导航.png" alt="">
-            <span>系统导航</span>
+            <span>{{ $t('header.home') }}</span>
           </div>
         </div>
+        <!-- 语言切换 -->
+        <LangSwitch class="lang"></LangSwitch>
         <div class="head_img">
           <img src="@/assets/logos/logo.png" alt="">
         </div>
@@ -39,10 +32,14 @@
 </template>
 
 <script>
+import LangSwitch from "@/components/LangSwitch.vue"
+
 export default {
+  components: { LangSwitch },
   data() {
     return {
-      pageName: "城市活动断层探测成果图",
+      pageName: "activeFaultSurvey",
+      pages: ["activeFaultSurvey", "lossAssessmentMaps", "riskScreeningMaps"],
     };
   },
 
@@ -112,8 +109,9 @@ export default {
   display: flex;
 }
 .guanli > div{
-  /* width: 180px; */
-  width: 260px;
+  /* 宽度随译文自适应 */
+  padding: 0 22px;
+  white-space: nowrap;
   height: 68px;
   display: flex;
   align-items: center;
@@ -169,5 +167,9 @@ export default {
 }
 .head_img:hover{
   cursor: pointer;
+}
+/* 语言切换按钮间距 */
+.lang{
+  margin: 0 12px;
 }
 </style>

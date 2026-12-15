@@ -4,85 +4,85 @@
         <!-- 添加地震dialog -->
         <el-dialog class="earthquake-add" :visible.sync="dialogShow2" @close="closeDialog2()" :close-on-click-modal="false">
             <div slot="title" class="title">
-                <span>添加地震</span>
+                <span>{{ $t('damage.batch.addQuake') }}</span>
             </div>
             <div class="body">
                 <div class="item">
-                    <span>震中经度</span>
-                    <el-input placeholder="请输入震中经度，如78.43"></el-input>
-                    <span style="position: absolute;right: 9px;font-size:14px">度</span>
+                    <span>{{ $t('damage.batch.lon') }}</span>
+                    <el-input :placeholder="$t('damage.picker.lonPlaceholder')"></el-input>
+                    <span style="position: absolute;right: 9px;font-size:14px">°</span>
                 </div>
                 <div class="item">
-                    <span>震中纬度</span>
-                    <el-input placeholder="请输入震中经度，如41.07"></el-input>
-                    <span style="position: absolute;right: 9px;font-size:14px">度</span>
+                    <span>{{ $t('damage.batch.lat') }}</span>
+                    <el-input :placeholder="$t('damage.picker.latPlaceholder')"></el-input>
+                    <span style="position: absolute;right: 9px;font-size:14px">°</span>
                 </div>
                 <div class="item-date"style="position: relative">
-                    <span style="margin-right: 15px">发震时刻</span>
+                    <span style="margin-right: 15px">{{ $t('damage.batch.time') }}</span>
                     <el-date-picker
                     v-model="value"
                     type="date"
-                    placeholder="请选择发震日期"
+                    :placeholder="$t('damage.picker.selectDate')"
                     >
                     </el-date-picker>
                     <i class="el-icon-date" style="position: absolute;right: 72px;top:13px;width:18px"></i>
                 </div>
                 <div class="item">
-                    <span>地震震级</span>
-                    <el-input placeholder="请输入地震震级"></el-input>
+                    <span>{{ $t('damage.picker.magnitude') }}</span>
+                    <el-input :placeholder="$t('damage.picker.enterMag')"></el-input>
                 </div>
                 <div class="item">
-                    <span>震源深度</span>
-                    <el-input placeholder="请输入震源深度"></el-input>
+                    <span>{{ $t('damage.picker.depth') }}</span>
+                    <el-input :placeholder="$t('damage.picker.enterDepth')"></el-input>
                 </div>
             </div>
             <div class="bottom">
-                <el-button class="cancel" @click="closeDialog2">取消</el-button>
-                <el-button class="confirm" type="primary">确定</el-button>
+                <el-button class="cancel" @click="closeDialog2">{{ $t('common.cancel') }}</el-button>
+                <el-button class="confirm" type="primary">{{ $t('common.confirm') }}</el-button>
             </div>
         </el-dialog>
         <!-- 开始计算dialog -->
         <el-dialog class="batch-compute" :visible.sync="dialogShow3" @close="closeDialog3()" :close-on-click-modal="false">
             <div slot="title" class="title" style="width: 200px">
-                <span>开始批量计算任务</span>
+                <span>{{ $t('damage.picker.startBatch') }}</span>
             </div>
             <div class="body">
                 <div class="item">
-                    <span>任务名称</span>
+                    <span>{{ $t('damage.picker.taskName') }}</span>
                     <div class="input-combine">
                         <el-input 
-                        placeholder="请输入任务名称"
+                        :placeholder="$t('damage.picker.enterTaskName')"
                         ></el-input>
                     </div>
                 </div>
                 <div class="tips">
                     <i class="el-icon-warning-outline" style="margin-right: 10px;margin-top: 2px"></i>
-                    <span>任务名称为必填项，用于任务的区分</span>
+                    <span>{{ $t('damage.picker.taskNameHint') }}</span>
                 </div>
                 <div class="item">
-                        <span>备注说明</span>
+                        <span>{{ $t('damage.picker.remarks') }}</span>
                         <el-input 
                         type="textarea" 
-                        placeholder="请输入备注说明"
+                        :placeholder="$t('damage.picker.enterRemarks')"
                         maxlength="100"
                         show-word-limit
                         style="width: 478px"></el-input>
                 </div>
             </div>
             <div class="bottom">
-                <el-button @click="closeDialog3">取消</el-button>
-                <el-button type="primary">开始</el-button>
+                <el-button @click="closeDialog3">{{ $t('common.cancel') }}</el-button>
+                <el-button type="primary">{{ $t('damage.picker.start') }}</el-button>
             </div>
         </el-dialog>
         <!-- 批量添加地震dialog -->
         <el-dialog class="batch-add" :visible.sync="dialogShow4" @close="closeDialog4()" :close-on-click-modal="false">
             <div slot="title" class="title" style="width: 150px">
-                <span>批量添加地震</span>
+                <span>{{ $t('damage.batch.bulkAdd') }}</span>
             </div>
             <div class="body">
                 <div class="body-top">
-                    <span class="left">上传地震目录</span>
-                    <span class="right">下载模板</span>
+                    <span class="left">{{ $t('damage.picker.uploadCatalog') }}</span>
+                    <span class="right">{{ $t('damage.picker.downloadTemplate') }}</span>
                 </div>
                 <div class="body-main">
                     <el-upload
@@ -91,16 +91,16 @@
                     action="https://jsonplaceholder.typicode.com/posts/"
                     multiple>
                     <i class="el-icon-upload"></i>
-                    <div class="el-upload__text">点击上传或将文件直接拖到此处上传</div>
+                    <div class="el-upload__text">{{ $t('damage.picker.uploadText') }}</div>
                     <div class="el-upload__tip" slot="tip">
                         <i class="el-icon-warning-outline"></i>
-                        请依据模板进行上传，支持excel、shp格式文件的上传</div>
+                        {{ $t('damage.picker.uploadHint') }}</div>
                     </el-upload>
                 </div>
             </div>
             <div class="bottom">
-                <el-button @click="closeDialog4" class="cancel">取消</el-button>
-                <el-button type="primary" class="confirm">确定</el-button>
+                <el-button @click="closeDialog4" class="cancel">{{ $t('common.cancel') }}</el-button>
+                <el-button type="primary" class="confirm">{{ $t('common.confirm') }}</el-button>
             </div>
         </el-dialog>
     </div>

@@ -3,26 +3,29 @@
         <div class="left">
             <!-- <img src=""></img> -->
             <img src="@/assets/logos/logo.png"></span>
-            <span class="title">城市活动断层探测与地震危险性评价信息系统</span>
+            <span class="title">{{ $t('app.title') }}</span>
         </div>
         <div class="right">
             <div :class=" page1 == 1 ? 'menu chengeit' : 'menu'" @click="jumpTo(1)">
-                <span class="text">评估成果</span>
+                <span class="text">{{ $t('damage.menu.results') }}</span>
             </div>
             <el-divider direction="vertical"></el-divider>
             <div :class=" page2 == 1 ? 'menu chengeit' : 'menu'" @click="jumpTo(2)">
-                <span >批量计算</span>
+                <span >{{ $t('damage.menu.batch') }}</span>
             </div>
             <el-divider direction="vertical"></el-divider>
             <div :class=" page3 == 1 ? 'menu chengeit' : 'menu'" @click="jumpTo(4)">
-                <span >区域检索与计算</span>
+                <span >{{ $t('damage.menu.area') }}</span>
             </div>
             <el-divider direction="verical"></el-divider>
             <div class="menu" @click="jumpTo(3)" style="display: flex;align-items:center;">
                 <img src="@/assets/img/系统导航.png" alt="">
-                <span>系统导航</span>
+                <span>{{ $t('header.home') }}</span>
             </div>
             <el-divider direction="verical"></el-divider>
+            <!-- 语言切换 -->
+            <LangSwitch class="lang"></LangSwitch>
+            <el-divider direction="vertical"></el-divider>
             <div class="user">
                 <img src="@/assets/logos/logo.png"></img>
                 <!-- <span class="pic">头像</span> -->
@@ -32,9 +35,11 @@
 </template>
 <script>
 import { mapActions, mapGetters } from "vuex"
+import LangSwitch from "@/components/LangSwitch.vue"
 
 
 export default{
+    components: { LangSwitch },
     data(){
         return{
             
@@ -113,7 +118,7 @@ export default{
     align-items: center
 }
 .left .title{
-    width: 440px;
+    white-space: nowrap;
     height: 30px;
     font-size: 22px;
     font-family: PingFangSC, PingFang SC;
@@ -160,5 +165,9 @@ export default{
     height: 21px;
     background: rgba(255,255,255,0.1);
     margin: 0
+}
+/* 语言切换按钮间距 */
+.right .lang{
+    margin: 0 10px;
 }
 </style>

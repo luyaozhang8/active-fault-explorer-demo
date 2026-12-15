@@ -2,14 +2,17 @@
     <div class="header">
         <div class="left">
             <img src="@/assets/logos/logo.png"></img>
-            <span class="title">城市活动断层探测与地震危险性评价信息系统</span>
+            <span class="title">{{ $t('app.title') }}</span>
         </div>
         <div class="right">
             <div class="menu" @click="jumpTo(1)">
                 <img src="@/assets/img/系统导航.png"></img>
-                <span>系统导航</span>
+                <span>{{ $t('header.home') }}</span>
             </div>
             <el-divider direction="verical"></el-divider>
+            <!-- 语言切换 -->
+            <LangSwitch class="lang"></LangSwitch>
+            <el-divider direction="vertical"></el-divider>
             <div class="user">
                 <img src="@/assets/logos/logo.png"></img>
             </div>
@@ -17,7 +20,9 @@
     </div>
 </template>
 <script>
+import LangSwitch from "@/components/LangSwitch.vue"
 export default{
+    components: { LangSwitch },
     data(){
         return{
             
@@ -52,7 +57,7 @@ export default{
     margin: 0 12px 0 18px
 }
 .left .title{
-    width: 440px;
+    white-space: nowrap;
     height: 30px;
     font-size: 22px;
     font-family: PingFangSC, PingFang SC;
@@ -104,5 +109,9 @@ export default{
     width: 2px;
     height: 21px;
     background: rgba(255,255,255,0.1);
+}
+/* 语言切换按钮间距 */
+.right .lang{
+    margin: 0 10px;
 }
 </style>

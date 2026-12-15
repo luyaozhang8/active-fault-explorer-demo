@@ -10,26 +10,26 @@
         <div v-else class="main">
             <div class="batch-compute">
                 <div class="headerr">
-                    <span>地震灾害损失预评估批量计算</span>
+                    <span>{{ $t('damage.batch.title') }}</span>
                     <div class="right" @click="showHistory()">
                         <!-- <img></img> -->
                         <img style="margin-right: 10px" src="@/assets/img/计算记录.png"></img>
-                        <span>计算记录</span>
+                        <span>{{ $t('damage.records') }}</span>
                     </div>
                 </div>
                 <div class="title-s">
                     <img src="@/assets/icon/地震目录@2x.png"></img>
-                    <span>地震目录</span>
+                    <span>{{ $t('damage.batch.catalog') }}</span>
                 </div>
                 <div class="table-container" style="margin-bottom: 20px">
                     <el-table :data="tableData" stripe height="100%" style="width:100%" :header-cell-style="{ backgroundColor: '#D9E2ED', color: '#000000', height: '40px' }">
-                        <el-table-column align="center" width="50px" label="序号" type="index"></el-table-column>
-                        <el-table-column align="center" width="80px" label="震中经度" prop="longitude"></el-table-column>
-                        <el-table-column align="center" width="80px" label="震中纬度" prop="latitude"></el-table-column>
-                        <el-table-column align="center" width="150px" label="发震时刻" prop="earthquaketime"></el-table-column>
-                        <el-table-column align="center" width="60px" label="震级" prop="magnitude"></el-table-column>
-                        <el-table-column align="center" width="100px" label="深度(km)" prop="depth"></el-table-column>
-                        <el-table-column align="center" label="操作">
+                        <el-table-column align="center" width="50px" :label="$t('table.index')" type="index"></el-table-column>
+                        <el-table-column align="center" width="100px" :label="$t('damage.batch.lonShort')" prop="longitude"></el-table-column>
+                        <el-table-column align="center" width="100px" :label="$t('damage.batch.latShort')" prop="latitude"></el-table-column>
+                        <el-table-column align="center" width="150px" :label="$t('damage.batch.time')" prop="earthquaketime"></el-table-column>
+                        <el-table-column align="center" width="60px" :label="$t('damage.batch.mag')" prop="magnitude"></el-table-column>
+                        <el-table-column align="center" width="100px" :label="$t('damage.batch.depth')" prop="depth"></el-table-column>
+                        <el-table-column align="center" :label="$t('table.actions')">
                             <template slot-scope="scope">
                                         <div style="display: flex;justify-content:center">
                                             <div class="cell-inside">
@@ -48,31 +48,31 @@
                         <div class="left">
                             <div class="add" @click="openDialog2">
                                 <img style="height:18px;width:18px" src="@/assets/icon/添加地震@2x.png"></img>
-                                <span>添加地震</span>
+                                <span>{{ $t('damage.batch.addQuake') }}</span>
                             </div>
                             <div class="batch-add" @click="openDialog4">
                                 <img style="height:18px;width:18px" src="@/assets/icon/批量添加地震@2x.png"></img>
-                                <span>批量添加地震</span>
+                                <span>{{ $t('damage.batch.bulkAdd') }}</span>
                             </div>   
                         </div>  
                         <div class="right" @click="handleClear(1)">
                             <img style="height:18px;width:18px" :src="tableData.length === 0 ? require('@/assets/icon/清空地震目录-禁用@2x.png') : require('@/assets/icon/清空地震目录@2x.png')"></img>
-                            <span>清空地震目录</span>
+                            <span>{{ $t('damage.batch.clearCatalog') }}</span>
                         </div>       
                     </div>
                 </div>
                 <div style="display:flex;flex-direction: column">
                     <div class="title-s">
                         <img src="@/assets/icon/计算模型@2x.png"></img>
-                        <span>计算模型</span>
+                        <span>{{ $t('damage.batch.model') }}</span>
                     </div>
                     <div class="select-model">
-                        <span>地震烈度衰减关系模型</span>
-                        <el-select placeholder="选择地震烈度衰减关系模型"></el-select>
+                        <span>{{ $t('damage.batch.attenuation') }}</span>
+                        <el-select :placeholder="$t('damage.batch.selectAttenuation')"></el-select>
                     </div>
                 </div>
                 <div class="compute">
-                    <el-button @click="openDialog3">开始计算</el-button>
+                    <el-button @click="openDialog3">{{ $t('damage.batch.start') }}</el-button>
                 </div>
             </div>
             <!-- <div>
@@ -129,28 +129,31 @@ export default{
             isUseQuery: false,
             isPopOpen: false,
             historyShow: false,     //计算记录组件展示
+            // 示例情景地震（维也纳盆地，假设情景，非真实事件）
             tableData: [
             {
                 index:1,
-                longitude: 78.43,
-                latitude: 41.07,
+                longitude: 16.63,
+                latitude: 48.27,
                 earthquaketime: "2024/1/23 0:00:00",
-                magnitude: 4.5,
-                depth: 10
-            },{
-                index:1,
-                longitude: 78.43,
-                latitude: 41.07,
+                magnitude: 5.5,
+                depth: 8
+            },
+            {
+                index:2,
+                longitude: 16.40,
+                latitude: 48.05,
                 earthquaketime: "2024/1/23 0:00:00",
-                magnitude: 4.5,
+                magnitude: 5.0,
                 depth: 10
-            },{
-                index:1,
-                longitude: 78.43,
-                latitude: 41.07,
+            },
+            {
+                index:3,
+                longitude: 16.25,
+                latitude: 47.85,
                 earthquaketime: "2024/1/23 0:00:00",
-                magnitude: 4.5,
-                depth: 10
+                magnitude: 6.0,
+                depth: 12
             }]
         }
     },
@@ -206,26 +209,26 @@ export default{
         // 清空地震目录
         handleClear(row) {
             if(row == 1){
-                this.$confirm('确定要清空全部数据吗?', '提示', {
-                    confirmButtonText: '确定',
-                    cancelButtonText: '取消',
+                this.$confirm(this.$t('damage.batch.confirmClearAll'), this.$t('damage.notice'), {
+                    confirmButtonText: this.$t('common.confirm'),
+                    cancelButtonText: this.$t('common.cancel'),
                     type: 'warning'
                 }).then(() => {
                     this.tableData = []   //清空数据
                     this.$message({
                         type: 'success',
-                        message: '删除成功!'
+                        message: this.$t('damage.deleted')
                     });
                 }).catch(() => {
                     this.$message({
                         type: 'info',
-                        message: '已取消删除'
+                        message: this.$t('damage.deleteCancelled')
                     });
                 });
             }else{
-                this.$confirm('确定要清空该行数据吗?', '提示', {
-                    confirmButtonText: '确定',
-                    cancelButtonText: '取消',
+                this.$confirm(this.$t('damage.batch.confirmClearRow'), this.$t('damage.notice'), {
+                    confirmButtonText: this.$t('common.confirm'),
+                    cancelButtonText: this.$t('common.cancel'),
                     type: 'warning'
                 }).then(() => {
                     const index = this.tableData.indexOf(row);
@@ -233,13 +236,13 @@ export default{
                         this.tableData.splice(index, 1);
                         this.$message({
                         type: 'success',
-                        message: '删除成功!'
+                        message: this.$t('damage.deleted')
                         });
                     }
                 }).catch(() => {
                     this.$message({
                         type: 'info',
-                        message: '已取消删除'
+                        message: this.$t('damage.deleteCancelled')
                     });
                 });
             }

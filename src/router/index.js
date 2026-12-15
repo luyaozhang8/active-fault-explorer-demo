@@ -111,7 +111,7 @@ const routes = [
       redirect: '/emergencyService/form',
       children: [{
         path: 'form',
-        name: '响应清单',
+        name: 'emergencyForm',
         component: emergencyService,
       },{
         path: 'mergencyhistory',
@@ -129,7 +129,7 @@ const routes = [
       redirect: '/thematicCharting/activeFaultSurvey',
       children: [{
         path: 'activeFaultSurvey',
-        name: '城市活动断层探测成果图',
+        name: 'activeFaultSurvey',
         component: activeFaultSurvey,
       },{
         path: 'mapsRecords',
@@ -137,11 +137,11 @@ const routes = [
         component: mapsRecords,
       },{
         path: 'lossAssessment',
-        name: '地震灾害损失预评估成果图',
+        name: 'lossAssessmentMaps',
         component: lossAssessment,
       },{
         path: 'riskScreening',
-        name: '地震灾害风险普查成果图',
+        name: 'riskScreeningMaps',
         component: riskScreening,
       }]
     },

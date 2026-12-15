@@ -2,57 +2,57 @@
   <div class="m-page">
     <div class="urban_activity">
       <div class="urban_header">
-        <h2>城市活动断层探测成果图</h2>
-        <div @click="gomapsRecords()"><img src="@/assets/img/计算记录.png" alt="">制图记录</div>
+        <h2>{{ $t('charting.titles.activeFaultSurvey') }}</h2>
+        <div @click="gomapsRecords()"><img src="@/assets/img/计算记录.png" alt="">{{ $t('charting.records') }}</div>
       </div>
-      <div class="type_title"><img src="@/assets/img/类型配置.png" alt="">类型配置</div>
-      <label>图件类型</label>
-      <el-select style="width: 100%;" v-model="form.region" placeholder="选择图件类型">
-        <el-option label="地震构造图" value="shanghai"></el-option>
-        <el-option label="活断层分布图" value="beijing"></el-option>
+      <div class="type_title"><img src="@/assets/img/类型配置.png" alt="">{{ $t('charting.typeConfig') }}</div>
+      <label>{{ $t('charting.mapType') }}</label>
+      <el-select style="width: 100%;" v-model="form.region" :placeholder="$t('charting.selectMapType')">
+        <el-option :label="$t('charting.types.seismotectonic')" value="shanghai"></el-option>
+        <el-option :label="$t('charting.types.activeFaults')" value="beijing"></el-option>
       </el-select>
-      <div class="type_title"><img src="@/assets/img/制图范围.png" alt="">制图范围</div>
-      <label>行政区划范围</label>
+      <div class="type_title"><img src="@/assets/img/制图范围.png" alt="">{{ $t('charting.extent') }}</div>
+      <label>{{ $t('charting.adminExtent') }}</label>
       <el-row :gutter="20">
         <el-col :span="12">
-          <el-select style="width: 100%;" v-model="form.region" placeholder="新疆维吾尔自治区">
-            <el-option label="区域一" value="shanghai"></el-option>
-            <el-option label="区域二" value="beijing"></el-option>
+          <el-select style="width: 100%;" v-model="form.region" :placeholder="$t('charting.selectCountry')">
+            <el-option :label="$t('charting.region1')" value="shanghai"></el-option>
+            <el-option :label="$t('charting.region2')" value="beijing"></el-option>
           </el-select>
         </el-col>
         <el-col :span="12">
-          <el-select style="width: 100%;" v-model="form.region" placeholder="选择城市">
-            <el-option label="区域一" value="shanghai"></el-option>
-            <el-option label="区域二" value="beijing"></el-option>
+          <el-select style="width: 100%;" v-model="form.region" :placeholder="$t('charting.selectCity')">
+            <el-option :label="$t('charting.region1')" value="shanghai"></el-option>
+            <el-option :label="$t('charting.region2')" value="beijing"></el-option>
           </el-select>
         </el-col>
       </el-row>
-      <div class="type_title"><img src="@/assets/img/图面信息.png" alt="">图面信息</div>
+      <div class="type_title"><img src="@/assets/img/图面信息.png" alt="">{{ $t('charting.mapInfo') }}</div>
       <el-row :gutter="20">
         <el-col :span="12">
-          <label>图件名称</label>
-          <el-input v-model="form.name" placeholder="输入图件名称"></el-input>
+          <label>{{ $t('charting.mapTitle') }}</label>
+          <el-input v-model="form.name" :placeholder="$t('charting.enterMapTitle')"></el-input>
         </el-col>
         <el-col :span="12">
-          <label>制图日期</label>
+          <label>{{ $t('charting.mapDate') }}</label>
           <el-date-picker
             v-model="form.time"
             type="date"
-            placeholder="选择日期">
+            :placeholder="$t('charting.selectDate')">
           </el-date-picker>
         </el-col>
       </el-row>
       <el-row :gutter="20">
         <el-col :span="12">
-          <label>制图单位</label>
-          <el-input v-model="form.name" placeholder="输入图件名称"></el-input>
+          <label>{{ $t('charting.organisation') }}</label>
+          <el-input v-model="form.name" :placeholder="$t('charting.enterOrganisation')"></el-input>
         </el-col>
         <el-col :span="12">
-          <label>制图人</label>
-          <el-input v-model="form.name" placeholder="输入制图人"></el-input>
+          <label>{{ $t('charting.cartographer') }}</label>
+          <el-input v-model="form.name" :placeholder="$t('charting.enterCartographer')"></el-input>
         </el-col>
       </el-row>
-      <el-button class="disabledbtn" :disabled="whetherDisabled" :type="btnType">开始制图</el-button>
+      <el-button class="disabledbtn" :disabled="whetherDisabled" :type="btnType">{{ $t('charting.start') }}</el-button>
     </div>
     <mapview class="mapview" :isShowCapture="false" ref="mapview">
       <SwitchMap id="swtichMap" ref="switchMap"></SwitchMap>
@@ -83,7 +83,7 @@ export default{
   },
   methods:{
     gomapsRecords(){
-      this.$router.push({name: "mapsRecords",  params:{name: '城市活动断层探测成果图'}})
+      this.$router.push({name: "mapsRecords",  params:{name: 'activeFaultSurvey'}})
     }
   }
 }

@@ -2,8 +2,9 @@
   <div class="m-page">
     <div>
       <el-breadcrumb separator-class="el-icon-arrow-left">
-        <el-breadcrumb-item :to="{ name: $route.params.name }">{{$route.params.name}}</el-breadcrumb-item>
-        <el-breadcrumb-item>制图记录</el-breadcrumb-item>
+        <!-- params.name 为来源页的路由 ID，显示文字取自 charting.titles -->
+        <el-breadcrumb-item :to="{ name: sourcePage }">{{ $t(`charting.titles.${sourcePage}`) }}</el-breadcrumb-item>
+        <el-breadcrumb-item>{{ $t('charting.records') }}</el-breadcrumb-item>
       </el-breadcrumb>
     </div>
     <div>
@@ -16,71 +17,71 @@
         style="width: 100%; margin-top: 10px;background-color: #F9F9F9;box-shadow: 1px 8px 5px #EDEDED;">
         <el-table-column
           prop="xh"
-          label="序号"
+          :label="$t('table.index')"
           width="60">
         </el-table-column>
         <el-table-column
           prop="name"
-          label="图件名称"
+          :label="$t('charting.mapTitle')"
           :show-overflow-tooltip="true">
         </el-table-column>
         <el-table-column
           prop="type"
-          width="100"
-          label="图件类型">
+          width="160"
+          :label="$t('charting.mapType')">
         </el-table-column>
         <el-table-column
           width="300"
-          label="制图范围">
+          :label="$t('charting.extent')">
           <template slot-scope="scope">
             <div class="scopebox">
-              <span>喀什市</span>
-              <div @click="openUplode(scope.$index, scope.row)">查看范围</div>
+              <span>{{ scope.row.extent }}</span>
+              <div @click="openUplode(scope.$index, scope.row)">{{ $t('charting.viewExtent') }}</div>
             </div>
           </template>
         </el-table-column>
         <el-table-column
           prop="unit"
-          label="制图单位">
+          :label="$t('charting.organisation')">
         </el-table-column>
         <el-table-column
           prop="imgpeople"
           width="150"
-          label="出图人">
+          :label="$t('charting.cartographer')">
         </el-table-column>
         <el-table-column
           prop="time"
-          label="制图时间"
+          :label="$t('charting.mapTime')"
           sortable>
         </el-table-column>
         <el-table-column
-          label="出图状态"
-          width="100">
+          :label="$t('charting.status')"
+          width="130">
           <template slot-scope="scope">
             <div class="chartingbox">
-              <span v-if="scope.row.num == 2"><img src="@/assets/img/制图中.png" alt="">制图中</span>
-              <span v-if="scope.row.num == 1"><img src="@/assets/img/已完成.png" alt="">已完成</span>
-              <span v-if="scope.row.num == 3"><img src="@/assets/img/失败.png" alt="">失败</span>
+              <span v-if="scope.row.num == 2"><img src="@/assets/img/制图中.png" alt="">{{ $t('charting.statusRunning') }}</span>
+              <span v-if="scope.row.num == 1"><img src="@/assets/img/已完成.png" alt="">{{ $t('charting.statusDone') }}</span>
+              <span v-if="scope.row.num == 3"><img src="@/assets/img/失败.png" alt="">{{ $t('charting.statusFailed') }}</span>
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="200">
+        <el-table-column :label="$t('table.actions')" width="220">
           <template slot-scope="scope">
             <div class="btnbox">
               <el-link v-if="scope.row.num == 2" :underline="false" disabled>
-                <span  class="operation"><img src="@/assets/img/下载图件禁用.png" alt="">下载图片</span>
+                <span  class="operation"><img src="@/assets/img/下载图件禁用.png" alt="">{{ $t('charting.downloadImage') }}</span>
               </el-link>
               <el-link v-if="scope.row.num == 2" :underline="false" disabled>
-                <span  class="operation"><img src="@/assets/img/删除禁用.png" alt="">删除</span>
+                <span  class="operation"><img src="@/assets/img/删除禁用.png" alt="">{{ $t('charting.delete') }}</span>
               </el-link>
               <el-link v-if="scope.row.num == 3" :underline="false" disabled>
-                <span  class="operation"><img src="@/assets/img/下载图件出图失败.png" alt="">下载图片</span>
+                <span  class="operation"><img src="@/assets/img/下载图件出图失败.png" alt="">{{ $t('charting.downloadImage') }}</span>
               </el-link>
               <el-link  v-if="scope.row.num == 1" @click="handleEdit(scope.$index, scope.row)" :underline="false" type="primary">
-                <span  class="operation"><img src="@/assets/img/下载图件.png" alt="">下载图片</span>
+                <span  class="operation"><img src="@/assets/img/下载图件.png" alt="">{{ $t('charting.downloadImage') }}</span>
               </el-link>
               <el-link  v-if="scope.row.num == 1 || scope.num == 3"  @click="openUplode(scope.$index, scope.row)" :underline="false" type="danger">
-                <span  class="operation"><img src="@/assets/img/删除.png" alt="">删除</span>
+                <span  class="operation"><img src="@/assets/img/删除.png" alt="">{{ $t('charting.delete') }}</span>
               </el-link>
             </div>
           </template>
@@ -88,7 +89,7 @@
       </el-table>
     </div>
     <div class="pagination">
-      <span>共计产出 4 次 城市活动断层探测成果图</span>
+      <span>{{ $t('charting.totalProduced', { n: tableData.length, title: $t(`charting.titles.${sourcePage}`) }) }}</span>
       <el-pagination
         background
         :current-page="currentPage"
@@ -104,14 +105,33 @@ export default{
   data(){
       return{
          form: {},
-         tableData: [
-          {xh: '1', name: '喀什市地震构造图', type: '地震构造图', unit: '新疆维吾尔自治区地震局', imgpeople: '嘉东（示例）', time: '2024-02-09 14:30', num: 1},
-          {xh: '2', name: '喀什市地震构造图', type: '地震构造图', unit: '新疆维吾尔自治区地震局', imgpeople: '嘉东（示例）', time: '2024-02-09 14:30', num: 2},
-          {xh: '3', name: '喀什市地震构造图', type: '地震构造图', unit: '新疆维吾尔自治区地震局', imgpeople: '嘉东（示例）', time: '2024-02-09 14:30', num: 3},
-          {xh: '4', name: '喀什市地震构造图', type: '地震构造图', unit: '新疆维吾尔自治区地震局', imgpeople: '嘉东（示例）', time: '2024-02-09 14:30', num: 1},
-          {xh: '5', name: '喀什市地震构造图', type: '地震构造图', unit: '新疆维吾尔自治区地震局', imgpeople: '嘉东（示例）', time: '2024-02-09 14:30', num: 3},
+         // 示例记录（演示用）
+         rows: [
+          { xh: '1', num: 1 },
+          { xh: '2', num: 2 },
+          { xh: '3', num: 3 },
+          { xh: '4', num: 1 },
+          { xh: '5', num: 3 }
          ]
       }
+  },
+  computed: {
+    // 来源页路由 ID（刷新后 params 丢失时默认活动断层制图）
+    sourcePage() {
+      return this.$route.params.name || 'activeFaultSurvey'
+    },
+    // 示例记录文字随语言切换
+    tableData() {
+      return this.rows.map(row => ({
+        ...row,
+        name: this.$t('charting.sampleMapName'),
+        type: this.$t('charting.types.seismotectonic'),
+        extent: this.$t('catalog.projects.vienna'),
+        unit: this.$t('thematic.sampleInstitution'),
+        imgpeople: this.$t('charting.sampleUser'),
+        time: '2024-02-09 14:30'
+      }))
+    }
   },
   created() {
     

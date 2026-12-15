@@ -2,63 +2,63 @@
     <area-history v-if="picker7 == 1"></area-history>
     <div v-else class="area-retrieval">
         <div class="title">
-            <span>地震灾害损失评估区域查询检索与计算</span>
+            <span>{{ $t('damage.area.title') }}</span>
             <div class="history" @click="showHistory()">
                 <img style="margin-right: 10px" src="@/assets/img/计算记录.png"></img>
-                <span style="font-size:16px">计算记录</span>
+                <span style="font-size:16px">{{ $t('damage.records') }}</span>
             </div>
         </div>
         <div class="title-s">
             <img src="@/assets/icon/检索方式@2x.png"></img>
-            <span>检索方式</span>
+            <span>{{ $t('damage.area.method') }}</span>
         </div>
         <div class="groups">
-            <el-radio v-model="radio">缓冲区</el-radio>
+            <el-radio v-model="radio">{{ $t('damage.area.buffer') }}</el-radio>
             <div class="group">
                 <div class="group-a">
                     <div class="a-item" style="margin-right: 20px" @click="changeHcq(1)">
                         <img :src="hcq == 1 ? require('@/assets/icon/点缓冲区选中状态@2x.png') : require('@/assets/icon/点缓冲区未选中状态@2x.png')"></img>
-                        <span :style=" hcq == 1 ? 'color: #0054A0' : 'color: #181818;'">点缓冲区</span>
+                        <span :style=" hcq == 1 ? 'color: #0054A0' : 'color: #181818;'">{{ $t('tools.pointBuffer') }}</span>
                     </div>
                     <div class="a-item" @click="changeHcq(2)">
                         <img :src="hcq == 2 ? require('@/assets/icon/线缓冲区选中状态@2x.png') : require('@/assets/icon/线缓冲区未选中状态@2x.png')"></img>
-                        <span :style=" hcq == 2 ? 'color: #0054A0' : 'color: #181818;'">线缓冲区</span>
+                        <span :style=" hcq == 2 ? 'color: #0054A0' : 'color: #181818;'">{{ $t('tools.lineBuffer') }}</span>
                     </div>
                 </div>
                 <div class="group-b">
                     <div class="b-item">
                         <!-- <div style="display: flex;justify-content: space-between;align-items: center"> -->
-                            <span>查询点坐标</span>
+                            <span>{{ $t('damage.area.pointCoords') }}</span>
                             <!-- <span style="margin-right: 10px;color: #0344D2;font-size: 14px;cursor: pointer">示例</span> -->
                         <!-- </div> -->
-                        <el-input style="margin: 10px 10px 16px 0" placeholder="输入经纬度，示例 0.00,000"></el-input>
+                        <el-input style="margin: 10px 10px 16px 0" :placeholder="$t('damage.area.coordsPlaceholder')"></el-input>
                     </div>
                     <div class="b-item">
-                        <span>缓冲区距离（千米）</span>
-                        <el-input style="margin: 10px 0 16px" placeholder="输入缓冲区距离"></el-input>
+                        <span>{{ $t('damage.area.bufferDistance') }}</span>
+                        <el-input style="margin: 10px 0 16px" :placeholder="$t('damage.area.enterBufferDistance')"></el-input>
                     </div>
                 </div>
                 <div class="group-c">
                     <el-radio-group v-model="radioo">
-                        <el-radio :label="1">行政区划</el-radio>
-                        <el-radio :label="2">自定义区域</el-radio>
-                        <el-radio :label="3">影响场</el-radio>
+                        <el-radio :label="1">{{ $t('damage.area.admin') }}</el-radio>
+                        <el-radio :label="2">{{ $t('damage.area.custom') }}</el-radio>
+                        <el-radio :label="3">{{ $t('damage.area.shakemap') }}</el-radio>
                     </el-radio-group>
                 </div>
             </div>
         </div>
         <div class="title-s">
             <img src="@/assets/icon/检索内容@2x.png"></img>
-            <span>检索内容</span>
+            <span>{{ $t('damage.area.content') }}</span>
         </div>
         <el-checkbox-group v-model="checkList">
-            <el-checkbox label="人口数据"></el-checkbox>
-            <el-checkbox label="经济数据"></el-checkbox>
-            <el-checkbox label="建筑物数据"></el-checkbox>
+            <el-checkbox label="population">{{ $t('damage.area.population') }}</el-checkbox>
+            <el-checkbox label="economic">{{ $t('damage.area.economic') }}</el-checkbox>
+            <el-checkbox label="buildings">{{ $t('damage.area.buildings') }}</el-checkbox>
         </el-checkbox-group>
         <div class="buttons">
-            <el-button>查询检索</el-button>
-            <el-button>查询检索并计算</el-button>
+            <el-button>{{ $t('damage.area.query') }}</el-button>
+            <el-button>{{ $t('damage.area.queryCompute') }}</el-button>
         </div>
     </div>
 </template>

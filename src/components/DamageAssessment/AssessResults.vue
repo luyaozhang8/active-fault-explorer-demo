@@ -6,35 +6,34 @@
         <div :class="picker5 == 1 || picker7 == 1 ? '' :'main'">
             <div class="left" id="assess-results" v-if="page1 == 1">
                 <div class="headerr">
-                    <span class="title">地震灾害损失预评估</span>
-                    <span>   XXXX年XX月XX日，对XXXXXX、XXXXXX地区进行了地震灾害损失预评估工作，依据《地震灾害风险评估技术规范》（FXPC/DZ P-02）规定，本次地震灾害损失预评估以区域地震灾害损失评估为主，采用普适型数据，以公里网格（或较小的行政单元）承灾体作为评估单元。
-                    </span>
+                    <span class="title">{{ $t('assessment.lossTitle') }}</span>
+                    <span>{{ $t('assessment.intro') }}</span>
                 </div>
                 <div class="item">
                     <div class="title-s">
                         <img src="@/assets/icon/矩形@2x.png"></img>
-                        <span class="title">评估方法</span>
+                        <span class="title">{{ $t('assessment.methodTitle') }}</span>
                     </div>
-                    <span>    采用了地震灾害人员死亡风险评估模型、地震灾害经济损失风险评估模型、建筑物易损性评估模型。</span>
+                    <span>{{ $t('assessment.methodText') }}</span>
                 </div>
                 <div class="item">
                     <div class="title-s">
                         <img src="@/assets/icon/矩形@2x.png"></img>
-                        <span class="title">评估结果</span>
+                        <span class="title">{{ $t('assessment.resultTitle') }}</span>
                     </div>
-                    <span>     结果描述结果描述结果描述结果描述结果描述结果描述结果描述结果描述结果描述结果描述结果描述。</span>
+                    <span>{{ $t('assessment.resultText') }}</span>
                 </div>
                 <div class="item">
                     <div class="title-s">
                         <img src="@/assets/icon/建议措施@2x.png"></img>
-                        <span class="title">建议措施</span>
+                        <span class="title">{{ $t('assessment.measuresTitle') }}</span>
                     </div>
-                    <span>     结果描述结果描述结果描述结果描述结果描述结果描述结果描述结果描述结果描述结果描述结果描述。</span>
+                    <span>{{ $t('assessment.measuresText') }}</span>
                 </div>
                 <div class="item">
                     <div class="title-s">
                         <img src="@/assets/icon/专题图件@2x.png"></img>
-                        <span class="title">专题图件</span>
+                        <span class="title">{{ $t('assessment.mapsTitle') }}</span>
                     </div>
                     <div class="pics">
                         <div class="picss">
@@ -42,7 +41,7 @@
                                 <img src="@/assets/img/地形图.jpg"></img>
                             </div>
                             <div>
-                                <span>致死性水平…</span>
+                                <span>{{ $t('assessment.map1') }}</span>
                             </div>
                         </div>
                         <div class="picss">
@@ -50,7 +49,7 @@
                                 <img src="@/assets/img/地形图.jpg"></img>
                             </div>
                             <div>
-                                <span>危险区预判人…</span>
+                                <span>{{ $t('assessment.map2') }}</span>
                             </div>
                         </div>
                         <div class="picss">
@@ -58,7 +57,7 @@
                                 <img src="@/assets/img/地形图.jpg"></img>
                             </div>
                             <div>
-                                <span>乡镇风险等级…</span>
+                                <span>{{ $t('assessment.map3') }}</span>
                             </div>
                         </div>
                     </div>
@@ -66,7 +65,7 @@
                 <div class="item">
                     <div class="title-s">
                         <img src="@/assets/icon/评估报告@2x.png"></img>
-                        <span class="title">评估报告</span>
+                        <span class="title">{{ $t('assessment.reportTitle') }}</span>
                     </div>
                     <span
                     style="
@@ -79,7 +78,7 @@
                     font-style: normal;
                     cursor: pointer
                     "
-                    >地震风险调查评估报告.pdf</span>
+                    >{{ $t('assessment.reportFile') }}</span>
                 </div>
             </div>
             <!-- <el-divider v-if="page2 == 1" direction="vertical"></el-divider> -->

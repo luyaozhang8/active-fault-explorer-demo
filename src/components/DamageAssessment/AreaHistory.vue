@@ -2,11 +2,11 @@
     <div class="container">
         <div style="cursor: pointer" class="get-back-button" @click="getBack">
             <i class="el-icon-arrow-left"></i>
-            <span>返回</span>
+            <span>{{ $t('damage.history.back') }}</span>
         </div>
         <div class="compute-history">
             <div class="headerr">
-                <span>地震灾害损失预评估区域计算记录</span>
+                <span>{{ $t('damage.history.areaTitle') }}</span>
             </div>
             <div class="main">
                 <div class="top-tools">
@@ -20,42 +20,42 @@
                         ></i>
                         <el-input></el-input>
                         <el-divider direction="vertical"></el-divider>
-                        <el-button style="margin: 0 20px 0 15px" type='text'>搜索</el-button>
+                        <el-button style="margin: 0 20px 0 15px" type='text'>{{ $t('common.search') }}</el-button>
                     </div>
                     <div class="clear">
                         <!-- <img></img> -->
                         <i class="el-icon-delete-solid"></i>
-                        <span style="margin-left: 9px">清空记录</span>
+                        <span style="margin-left: 9px">{{ $t('damage.history.clear') }}</span>
                     </div>
                 </div>
                 <div class="tips">
-                    <span>·共进行过2次地震灾害损失预评估批量计算</span>
+                    <span>· {{ $t('damage.history.total', { n: 2 }) }}</span>
                 </div>
                 <div class="main-body">
                     <div class="info-card">
-                        <span  class="name">任务名称任务名称文本示例</span>
+                        <span  class="name">{{ $t('damage.history.taskName') }}</span>
                         <div>
-                            <span>任务时间：2024年1月23日2时15分</span>
-                            <span>计算地震数据：3个</span>
+                            <span>{{ $t('damage.history.taskTime', { t: '2024-01-23 02:15' }) }}</span>
+                            <span>{{ $t('damage.history.quakeCount', { n: 3 }) }}</span>
                         </div>
                         <div class="tips">
                             <i class="el-icon-loading"></i>
-                            <span>任务计算中，请耐心等待。</span>
+                            <span>{{ $t('damage.history.running') }}</span>
                         </div>
                     </div>
                     <div class="info-card">
-                        <span class="name">任务名称任务名称文本示例</span>
+                        <span class="name">{{ $t('damage.history.taskName') }}</span>
                         <div>
-                            <span>任务时间：2024年1月23日2时15分</span>
-                            <span>计算地震数据：5个</span>
+                            <span>{{ $t('damage.history.taskTime', { t: '2024-01-23 02:15' }) }}</span>
+                            <span>{{ $t('damage.history.quakeCount', { n: 5 }) }}</span>
                         </div>
                         <div style="display: flex">
                             <el-button style="background: #E6F0F9;color:#1F60A7">
                                 <i style="color:#1F60A7" class="el-icon-download"></i>
-                                下载结果</el-button>
+                                {{ $t('damage.history.download') }}</el-button>
                             <el-button>
                                 <i style="color: #777" class="el-icon-delete-solid"></i>
-                                删除记录</el-button>
+                                {{ $t('damage.history.delete') }}</el-button>
                         </div>
                     </div>
                 </div>
