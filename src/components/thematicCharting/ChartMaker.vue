@@ -131,10 +131,9 @@ import { buffer as bufferExtent, getWidth, getHeight, getCenter } from 'ol/exten
 import { Style, Stroke, Fill, Text, RegularShape, Circle as CircleStyle } from 'ol/style'
 import { defaults as defaultControls, ScaleLine } from 'ol/control'
 import DragBox from 'ol/interaction/DragBox'
-import { LAST_SCENARIO_KEY } from '@/components/AnalysisHeader.vue'
 import { loadAnalysisDataCached, siteReport, rankFaults, CASE_AREAS } from '@/utils/faultAnalysis'
 import { MMI_CLASSES, inRange, toRoman, predictMMI } from '@/utils/ipe'
-import { resolveScenario, scenarioQuery, modelOf, fmtMw, loadTowns, computeExposure } from '@/utils/scenario'
+import { resolveScenario, scenarioQuery, modelOf, fmtMw, loadTowns, computeExposure, lastScenarioQuery } from '@/utils/scenario'
 import { computeIntensity } from '@/utils/intensityClient'
 import { renderMap, composeLayout, exportPng, exportPdf } from '@/utils/mapLayout'
 
@@ -286,10 +285,7 @@ export default {
         return
       }
       this.loading = false
-      try {
-        const last = JSON.parse(window.sessionStorage.getItem(LAST_SCENARIO_KEY) || 'null')
-        if (last && last.src) this.lastScenario = last
-      } catch (e) { /* 忽略 */ }
+      this.lastScenario = lastScenarioQuery()
       if (this.kind === 'survey') {
         this.addFaults(f => true)
         const lon = Number(q.lon)

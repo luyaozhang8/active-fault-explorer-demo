@@ -10,6 +10,7 @@
       <div class="menu" :class="{ active: active === 'activity' }" @click="go('/siteCheck', { tab: 'activity' })">{{ $t('site.tabs.activity') }}</div>
       <div class="menu" :class="{ active: active === 'scenario' }" @click="goScenario">{{ $t('site.tabs.scenario') }}</div>
       <div class="menu" @click="goMap">{{ $t('site.tabs.map') }}</div>
+      <div class="menu" :class="{ active: active === 'sources' }" @click="go('/dataSources')">{{ $t('sources.nav') }}</div>
       <div class="menu" @click="go('/')"><i class="el-icon-s-home"></i>{{ $t('header.home') }}</div>
       <LangSwitch class="lang"></LangSwitch>
     </nav>
@@ -18,9 +19,9 @@
 
 <script>
 import LangSwitch from '@/components/LangSwitch.vue'
+import { LAST_SCENARIO_KEY, lastScenarioQuery } from '@/utils/scenario'
 
-// 记住最近一次情景，导航回“情景”时恢复
-export const LAST_SCENARIO_KEY = 'afe-last-scenario'
+export { LAST_SCENARIO_KEY }
 
 export default {
   name: 'AnalysisHeader',
@@ -31,9 +32,7 @@ export default {
       this.$router.push(query ? { path, query } : path)
     },
     goScenario() {
-      let query = {}
-      try { query = JSON.parse(window.sessionStorage.getItem(LAST_SCENARIO_KEY) || '{}') } catch (e) { query = {} }
-      this.$router.push({ path: '/scenario', query })
+      this.$router.push({ path: '/scenario', query: lastScenarioQuery() || {} })
     },
     goMap() {
       this.$store.dispatch('page/changepage0', 1)

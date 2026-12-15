@@ -96,14 +96,18 @@ python scripts/fetch_data.py   # download raw data
 python scripts/build_data.py   # clip to study areas, write public/data/*.geojson
 ```
 
-| Layer | Source | License |
-|---|---|---|
-| Crustal faults – Europe, Vienna Basin, Central Italy | [EFSM20](https://doi.org/10.13127/efsm20), European Fault-Source Model 2020 (EFEHR/INGV) | CC BY 4.0 |
-| Active faults – Gulf of Corinth | [NOAFaults v7.0](https://zenodo.org/records/16728922) (National Observatory of Athens) | CC BY 4.0 |
-| Quaternary faults – Murcia / Lorca | [QAFI v4](https://info.igme.es/qafi/) (IGME) | CC BY-SA 4.0 |
-| Earthquakes | [EMSC](https://www.seismicportal.eu/fdsn-wsevent.html) FDSN event service | CC BY 4.0 ([terms](https://seismicportal.eu/terms.html)) |
-| Towns and population | [GeoNames](https://www.geonames.org) `cities1000` | CC BY 4.0 |
-| Basemap | Esri World Light Gray Canvas (Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community) | Esri terms |
+| Data | Used for | Licence | Attribution / citation |
+|---|---|---|---|
+| [EMSC](https://www.seismicportal.eu/fdsn-wsevent.html) earthquake catalogue (FDSN event service) | Earthquake points, real-earthquake scenarios, fault activity | CC BY 4.0 ([terms](https://seismicportal.eu/terms.html)) | Credit: EMSC-CSEM, https://www.emsc-csem.org |
+| [EFSM20](https://doi.org/10.13127/efsm20), European Fault-Source Model 2020 | Faults (Europe, Vienna Basin, Central Italy), scenario magnitude and depth | CC BY 4.0 | Basili R. et al. (2022), INGV, doi:10.13127/efsm20 |
+| [QAFI v4](https://info.igme.es/QAFI) | Quaternary faults, Murcia / Lorca | CC BY-SA 4.0 (processed data shared under the same licence) | IGME (2022). QAFI: Quaternary Active Faults Database of Iberia |
+| [NOAFaults v7.0](https://doi.org/10.5281/zenodo.16728922) | Active faults, Gulf of Corinth | CC BY 4.0 | Ganas A. (2025), National Observatory of Athens, doi:10.5281/zenodo.16728922 |
+| [GeoNames](https://www.geonames.org) `cities1000` | Towns and population (exposure) | CC BY 4.0 | GeoNames, https://www.geonames.org |
+| Allen, Wald & Worden (2012) IPE | Predicted intensity (MMI) | Academic publication; equations implemented independently | J. Seismol. 16, 409–433, doi:10.1007/s10950-012-9278-7 |
+| Esri World Light Gray Canvas | Basemap | Esri terms of use | Esri, HERE, Garmin, (c) OpenStreetMap contributors, and the GIS user community |
+
+Licences were checked against the providers' own metadata (EMSC terms, DataCite record of EFSM20,
+Zenodo record of NOAFaults, GeoNames download notes). The same list is shown in the app at `/dataSources`.
 
 Earthquake selections: Europe M ≥ 4.5 (catalogue returns events from 1998); Vienna Basin M ≥ 2.0, Gulf of Corinth M ≥ 3.0,
 Murcia M ≥ 2.5 (queried from 1990; earliest returned events are from 1998–99); Central Italy: the 2016 Amatrice–Norcia sequence, M ≥ 3.0

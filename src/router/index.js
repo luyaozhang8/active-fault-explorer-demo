@@ -2,6 +2,7 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 import NavigationPage from '../views/NavigationPage.vue'
 import SiteCheck from '../views/SiteCheck.vue'
+import DataSources from '../views/DataSources.vue'
 import Scenario from '../views/Scenario.vue'
 import ProjectBrowse from '../components/HazardAssessment/ProjectBrowse.vue'
 import ThematicBrowse from '../components/HazardAssessment/ThematicBrowse.vue'
@@ -43,6 +44,12 @@ const routes = [
       path: '/siteCheck',
       name: 'SiteCheck',
       component: SiteCheck
+    },
+    {
+      // 数据来源、方法与局限性
+      path: '/dataSources',
+      name: 'DataSources',
+      component: DataSources
     },
     // 地震情景：真实地震或断层情景，预测烈度分区
     {

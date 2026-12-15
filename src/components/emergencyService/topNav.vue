@@ -7,6 +7,7 @@
       </div>
       <div class="chek_title">
         <div class="guanli">
+          <div class="head_icon" @click="goScenario()"><p>{{ $t('site.tabs.scenario') }}</p></div>
           <div @click="goHomepage()" class="head_icon_img">
             <img src="@/assets/img/系统导航.png" alt="">
             <span>{{ $t('header.home') }}</span>
@@ -26,6 +27,7 @@
 
 <script>
 import LangSwitch from "@/components/LangSwitch.vue"
+import { lastScenarioQuery } from "@/utils/scenario"
 
 export default {
   components: { LangSwitch },
@@ -42,6 +44,9 @@ export default {
   methods: {
     goHomepage(){
       this.$router.push('/');
+    },
+    goScenario() {
+      this.$router.push({ path: '/scenario', query: lastScenarioQuery() || {} })
     }
   },
   mounted() {
@@ -50,6 +55,15 @@ export default {
 </script>
 
 <style scoped>
+/* 窄屏时隐藏右上角重复的 logo，给导航项留出空间（德文最长） */
+@media (max-width: 1440px) {
+  .head_img {
+    display: none !important;
+  }
+  .top_title > img {
+    margin: 0 12px;
+  }
+}
 .topNav{
   position: absolute;
   width: 100%;
@@ -90,6 +104,9 @@ export default {
 }
 .guanli{
   display: flex;
+}
+.head_icon > p{
+  margin: 0;
 }
 .guanli > div{
   /* width: 180px; */

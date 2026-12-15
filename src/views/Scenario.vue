@@ -20,6 +20,7 @@
         <template v-else>
           <div class="kind" :class="scenario.source">{{ $t('scenario.kind.' + scenario.source) }}</div>
           <h2>{{ scenarioName }}</h2>
+          <p class="terms">{{ $t('scenario.terms') }}</p>
 
           <!-- 参数 -->
           <section class="params">
@@ -345,6 +346,12 @@ export default {
 }
 .state.error {
   color: #c0392b;
+}
+.terms {
+  margin: -4px 0 10px;
+  font-size: 12px;
+  color: #909399;
+  line-height: 1.45;
 }
 .kind {
   display: inline-block;

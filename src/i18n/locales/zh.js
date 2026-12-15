@@ -13,8 +13,11 @@ export default {
       responseChecklist: '震后12小时应急服务响应清单',
       systemAdmin: '系统管理',
       siteCheck: '场地查询',
-      faultActivity: '断层活动性排行',
-      faultMap: '断层与地震地图'
+      faultActivity: '断层活动性',
+      faultMap: '断层与地震地图',
+      scenario: '地震情景与影响预评估',
+      checklist: '震后 12 小时清单',
+      thematic: '专题制图'
     },
     footer: {
       demo: '演示版',
@@ -24,9 +27,14 @@ export default {
     desc: {
       siteCheck: '最近的活动断层有多远？周边发生过多少次地震？',
       faultActivity: '哪些断层近期有地震活动？排行榜与逐年时间序列。',
-      faultMap: '图层目录、四个案例区、EFSM20 断层与 EMSC 地震。'
+      faultMap: '浏览数据：图层目录、四个案例区。',
+      scenario: '真实地震或断层情景：预测烈度和受影响城镇。',
+      checklist: '根据情景生成震后 12 小时的行动清单。',
+      thematic: '300 dpi 版面，导出 PNG 或 PDF。'
     },
-    legacy: '原系统的其他模块 — 界面预览，内容为示例'
+    legacy: '原系统其他界面（示例内容）',
+    tagline: '基于欧洲公开数据的城市活动断层风险与震后响应演示系统',
+    preview: '界面预览'
   },
   header: {
     projects: '项目浏览',
@@ -246,9 +254,9 @@ export default {
   },
   charting: {
     tabs: {
-      activeFaultSurvey: '城市活动断层探测成果图',
-      lossAssessmentMaps: '地震影响预评估成果图',
-      riskScreeningMaps: '断层活动性成果图'
+      activeFaultSurvey: '活动断层探测图',
+      lossAssessmentMaps: '地震影响预评估图',
+      riskScreeningMaps: '断层活动性图'
     },
     titles: {
       activeFaultSurvey: '城市活动断层探测成果图',
@@ -731,7 +739,8 @@ export default {
       manual: '手动输入，假设情景'
     },
     manualName: '情景地震 Mw {mw}',
-    toChecklist: '生成震后 12 小时行动清单'
+    toChecklist: '生成震后 12 小时行动清单',
+    terms: 'Mw = 矩震级 · MMI = 修订麦卡利烈度 · IPE = 烈度预测方程'
   },
   exposure: {
     towns: '城镇',
@@ -809,6 +818,51 @@ export default {
       aftershocks: '震中 20 km 内有已知活动断层时',
       compareObs: '最高预测烈度达到 VI 度及以上时',
       lifelines: '有城镇达到 VII 度时'
+    }
+  },
+  sources: {
+    nav: '数据来源',
+    title: '数据来源、方法与局限性',
+    intro: '所有数据均为公开数据，用 scripts/ 中的脚本在本地预处理（脚本中写明了下载地址和处理步骤），应用完全在浏览器中运行。本演示基于此前的城市活动断层信息系统，原始数据已替换为下列欧洲公开数据。',
+    dataTitle: '数据与许可',
+    col: {
+      data: '数据',
+      use: '用途',
+      licence: '许可',
+      credit: '署名 / 引用'
+    },
+    use: {
+      emsc: '地震点、真实地震情景、断层活动性统计',
+      efsm20: '欧洲断层；情景震级（模型最大震级）和深度',
+      qafi: '第四纪断层，穆尔西亚 / 洛尔卡案例区',
+      noafaults: '活动断层，科林斯湾案例区',
+      geonames: '暴露分析的城镇与人口',
+      allen: '情景的预测烈度（MMI）',
+      shakemap: '烈度配色与震感描述',
+      esri: '底图'
+    },
+    licence: {
+      qafi: 'CC BY-SA 4.0（处理后的数据按相同许可共享）',
+      allen: '学术文献；公式自行实现',
+      shakemap: '配色约定',
+      esri: 'Esri 使用条款'
+    },
+    processing: '许可已按各提供方自己的元数据核实：EMSC 使用条款、EFSM20 的 DataCite 记录、NOAFaults 的 Zenodo 记录、GeoNames 下载说明。IPE 系数已与 OpenQuake 引擎的实现及其测试数据表交叉核对。',
+    methodsTitle: '方法',
+    methods: {
+      ipe: '烈度：Allen, Wald & Worden (2012) 活动地壳区烈度预测方程，适用于 Mw 5.0–7.9、距离 300 km 以内。超出范围时不计算。',
+      distance: '距离：真实地震使用震源距（R_hyp）；断层情景的破裂距（R_rup）用到断层迹线的距离结合深度近似。',
+      grid: '烈度分区：震中 300 km 内 2.5 km 网格，在 Web Worker 中按 MMI 分级生成等值面。',
+      exposure: '暴露：300 km 内每个 GeoNames 城镇计算预测烈度 ±1σ，按烈度分级汇总城镇数和人口。',
+      checklist: '清单：独立数据文件中的规则把烈度和受影响城镇转换为四个时段的通用示例行动。',
+      activity: '断层活动性：每条 EFSM20 断层迹线 10、20 或 30 km 内的 EMSC 地震次数（M ≥ 4.5，1998 年以来）。'
+    },
+    limitsTitle: '局限性',
+    limits: {
+      catalogue: '欧洲目录只包含 1998 年以来的中强地震（M ≥ 4.5）；断层附近的地震不一定发生在该断层上。',
+      traces: '断层迹线为区域尺度制图；EFSM20 显示的是模型断层面的上边缘。',
+      exposure: '人口为 GeoNames 城镇人口之和（人口 1000 以上的城镇或行政中心），不是人口格网；GeoNames 有时只给出镇中心的人口。',
+      checklist: '清单措辞为通用示例，不是任何主管部门的官方应急预案。'
     }
   }
 }

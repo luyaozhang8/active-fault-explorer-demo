@@ -14,7 +14,10 @@ export default {
       systemAdmin: 'Systemverwaltung',
       siteCheck: 'Standortcheck',
       faultActivity: 'Störungsaktivität',
-      faultMap: 'Karte: Störungen & Erdbeben'
+      faultMap: 'Karte der Störungen & Erdbeben',
+      scenario: 'Erdbebenszenario & Auswirkungsabschätzung',
+      checklist: '12-Stunden-Checkliste',
+      thematic: 'Thematische Karten'
     },
     footer: {
       demo: 'Demoversion',
@@ -24,9 +27,14 @@ export default {
     desc: {
       siteCheck: 'Wie weit ist die nächste aktive Störung entfernt, und wie viele Erdbeben gab es in der Nähe?',
       faultActivity: 'Welche Störungen zeigen aktuelle Seismizität? Rangliste und Zeitreihe pro Jahr.',
-      faultMap: 'Layerkatalog, vier Fallstudien, EFSM20-Störungen und EMSC-Erdbeben.'
+      faultMap: 'Daten erkunden: Ebenenkatalog, vier Fallstudien.',
+      scenario: 'Reales Erdbeben oder Störungsszenario: vorhergesagte Intensität und betroffene Orte.',
+      checklist: 'Maßnahmen für die ersten 12 Stunden, aus dem Szenario erstellt.',
+      thematic: 'Drucklayouts mit 300 dpi: Export als PNG oder PDF.'
     },
-    legacy: 'Weitere Module des ursprünglichen Systems – Oberflächenvorschau mit Beispielinhalten'
+    legacy: 'Weitere Oberflächen des ursprünglichen Systems (Beispielinhalte)',
+    tagline: 'Demonstrationssystem zu Risiken aktiver Störungen in Städten und zur Reaktion nach Erdbeben – auf Basis offener europäischer Daten',
+    preview: 'Oberflächenvorschau'
   },
   header: {
     projects: 'Projekte',
@@ -246,9 +254,9 @@ export default {
   },
   charting: {
     tabs: {
-      activeFaultSurvey: 'Karte aktiver Störungen',
-      lossAssessmentMaps: 'Karte zur Erdbebenauswirkung',
-      riskScreeningMaps: 'Karte der Störungsaktivität'
+      activeFaultSurvey: 'Aktive Störungen',
+      lossAssessmentMaps: 'Erdbebenauswirkung',
+      riskScreeningMaps: 'Störungsaktivität'
     },
     titles: {
       activeFaultSurvey: 'Karte der aktiven Störungen (Standortabfrage)',
@@ -731,7 +739,8 @@ export default {
       manual: 'Manuelle Eingabe – hypothetisch'
     },
     manualName: 'Szenariobeben Mw {mw}',
-    toChecklist: '12-Stunden-Checkliste erstellen'
+    toChecklist: '12-Stunden-Checkliste erstellen',
+    terms: 'Mw = Momenten-Magnitude · MMI = Modifizierte Mercalli-Intensität · IPE = Intensitätsvorhersagegleichung'
   },
   exposure: {
     towns: 'Orte',
@@ -809,6 +818,51 @@ export default {
       aftershocks: 'wenn eine kartierte aktive Störung höchstens 20 km vom Epizentrum entfernt liegt',
       compareObs: 'wenn die maximale vorhergesagte Intensität VI oder höher ist',
       lifelines: 'wenn ein Ort Intensität VII erreicht'
+    }
+  },
+  sources: {
+    nav: 'Datenquellen',
+    title: 'Datenquellen, Methoden und Grenzen',
+    intro: 'Alle Daten sind offen und werden lokal mit den Skripten in scripts/ aufbereitet (Download-Adressen und Verarbeitungsschritte sind dort dokumentiert); die Anwendung läuft vollständig im Browser. Diese Demo beruht auf einem früheren Informationssystem zu aktiven Störungen in Städten; dessen Originaldaten wurden durch die unten aufgeführten offenen europäischen Daten ersetzt.',
+    dataTitle: 'Daten und Lizenzen',
+    col: {
+      data: 'Daten',
+      use: 'Verwendung',
+      licence: 'Lizenz',
+      credit: 'Namensnennung / Zitat'
+    },
+    use: {
+      emsc: 'Erdbebenpunkte, Szenarien realer Erdbeben, Zählung der Störungsaktivität',
+      efsm20: 'Störungen in ganz Europa; Szenario-Magnitude (Modellmaximum) und Tiefe',
+      qafi: 'Quartäre Störungen, Fallstudie Murcia / Lorca',
+      noafaults: 'Aktive Störungen, Fallstudie Golf von Korinth',
+      geonames: 'Orte und Einwohnerzahlen für die Expositionsanalyse',
+      allen: 'Vorhergesagte Intensität (MMI) für Szenarien',
+      shakemap: 'Intensitätsfarben und Beschreibungen der Erschütterung',
+      esri: 'Grundkarte'
+    },
+    licence: {
+      qafi: 'CC BY-SA 4.0 (aufbereitete Daten unter gleicher Lizenz)',
+      allen: 'Wissenschaftliche Veröffentlichung; Gleichungen eigenständig umgesetzt',
+      shakemap: 'Farbkonvention',
+      esri: 'Nutzungsbedingungen von Esri'
+    },
+    processing: 'Die Lizenzen wurden anhand der Metadaten der Anbieter geprüft: Nutzungsbedingungen des EMSC, DataCite-Eintrag von EFSM20, Zenodo-Eintrag von NOAFaults, Download-Hinweise von GeoNames. Die IPE-Koeffizienten wurden mit der Implementierung und den Testtabellen der OpenQuake-Engine abgeglichen.',
+    methodsTitle: 'Methoden',
+    methods: {
+      ipe: 'Intensität: Intensitätsvorhersagegleichung von Allen, Wald & Worden (2012) für aktive Krustenregionen, gültig für Mw 5,0–7,9 und Entfernungen unter 300 km. Außerhalb dieses Bereichs wird nichts berechnet.',
+      distance: 'Entfernung: Hypozentralentfernung (R_hyp) für reale Erdbeben; bei Störungsszenarien wird die Bruchentfernung (R_rup) aus dem Abstand zur Störungsspur und der Tiefe angenähert.',
+      grid: 'Intensitätszonen: 2,5-km-Raster im Umkreis von 300 km um das Epizentrum, in einem Web Worker in MMI-Klassen konturiert.',
+      exposure: 'Exposition: Jeder GeoNames-Ort im Umkreis von 300 km erhält eine vorhergesagte MMI ± 1σ; Orte und Einwohner werden je Intensitätsklasse summiert.',
+      checklist: 'Checkliste: Regeln in einer separaten Datendatei setzen Intensitäten und betroffene Orte in allgemeine, beispielhafte Maßnahmen in vier Zeitfenstern um.',
+      activity: 'Störungsaktivität: Anzahl der EMSC-Erdbeben (M ≥ 4,5, seit 1998) im Umkreis von 10, 20 oder 30 km um jede EFSM20-Störungsspur.'
+    },
+    limitsTitle: 'Grenzen',
+    limits: {
+      catalogue: 'Der europäische Katalog enthält nur mittlere und stärkere Erdbeben (M ≥ 4,5) seit 1998; ein Erdbeben nahe einer Störung liegt nicht unbedingt auf dieser Störung.',
+      traces: 'Störungsspuren sind im regionalen Maßstab kartiert; EFSM20 zeigt die Oberkante der modellierten Störungsfläche.',
+      exposure: 'Die Einwohnerzahl ist die Summe der GeoNames-Einwohnerzahlen der Orte (über 1.000 Einwohner oder Verwaltungssitze), kein Bevölkerungsraster; GeoNames gibt teils nur die Einwohner des Ortskerns an.',
+      checklist: 'Die Formulierungen der Checkliste sind allgemein und beispielhaft; sie sind kein offizieller Notfallplan einer Behörde.'
     }
   }
 }

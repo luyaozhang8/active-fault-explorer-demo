@@ -12,6 +12,18 @@
 import { findQuake, findFault, traceMidpoint, haversineKm, distToLineKm } from './faultAnalysis'
 import { predictMMI, MMI_CLASSES, IPE_RANGE } from './ipe'
 
+// 记住最近一次情景（sessionStorage），导航回“情景”或进入清单 / 制图时恢复
+export const LAST_SCENARIO_KEY = 'afe-last-scenario'
+
+export function lastScenarioQuery() {
+  try {
+    const q = JSON.parse(window.sessionStorage.getItem(LAST_SCENARIO_KEY) || 'null')
+    return q && q.src ? q : null
+  } catch (e) {
+    return null
+  }
+}
+
 // 情景使用的距离模型：断层情景 R_rup，其余 R_hyp
 export function modelOf(s) {
   if (s.model) return s.model // 应急表单中可指定

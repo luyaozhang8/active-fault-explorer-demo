@@ -12,9 +12,12 @@ export default {
       emergencyOutput: 'Earthquake Information & Emergency Products',
       responseChecklist: '12-hour Post-earthquake Response Checklist',
       systemAdmin: 'System Administration',
-      siteCheck: 'Site Check',
-      faultActivity: 'Fault Activity Ranking',
-      faultMap: 'Fault & Earthquake Map'
+      siteCheck: 'Site check',
+      faultActivity: 'Fault activity',
+      faultMap: 'Fault & earthquake map',
+      scenario: 'Earthquake scenario & impact pre-assessment',
+      checklist: '12-hour response checklist',
+      thematic: 'Thematic maps'
     },
     footer: {
       demo: 'Demo version',
@@ -24,9 +27,14 @@ export default {
     desc: {
       siteCheck: 'How far is the nearest active fault, and how many earthquakes have occurred nearby?',
       faultActivity: 'Which faults show recent seismicity? Ranking and yearly time series.',
-      faultMap: 'Layer catalogue, four case studies, EFSM20 faults and EMSC earthquakes.'
+      faultMap: 'Explore the data: layer catalogue, four case studies.',
+      scenario: 'Real earthquake or fault scenario: predicted intensity and exposed towns.',
+      checklist: 'Actions for the first 12 hours, generated from the scenario.',
+      thematic: 'Print layouts at 300 dpi: export as PNG or PDF.'
     },
-    legacy: 'Other modules of the original system — interface preview with sample content'
+    legacy: 'Other interfaces of the original system (sample content)',
+    tagline: 'A demonstration system for urban active-fault risk and post-earthquake response, built on open European data',
+    preview: 'interface preview'
   },
   header: {
     projects: 'Projects',
@@ -246,9 +254,9 @@ export default {
   },
   charting: {
     tabs: {
-      activeFaultSurvey: 'Active fault survey map',
-      lossAssessmentMaps: 'Earthquake impact pre-assessment map',
-      riskScreeningMaps: 'Fault activity map'
+      activeFaultSurvey: 'Active faults',
+      lossAssessmentMaps: 'Earthquake impact',
+      riskScreeningMaps: 'Fault activity'
     },
     titles: {
       activeFaultSurvey: 'Urban active fault survey map',
@@ -731,7 +739,8 @@ export default {
       manual: 'Manual input — hypothetical'
     },
     manualName: 'Scenario earthquake Mw {mw}',
-    toChecklist: 'Generate 12-hour response checklist'
+    toChecklist: 'Generate 12-hour response checklist',
+    terms: 'Mw = moment magnitude · MMI = Modified Mercalli Intensity · IPE = intensity prediction equation'
   },
   exposure: {
     towns: 'Towns',
@@ -809,6 +818,51 @@ export default {
       aftershocks: 'if a mapped active fault lies within 20 km of the epicentre',
       compareObs: 'if the maximum predicted intensity is VI or higher',
       lifelines: 'if any town reaches intensity VII'
+    }
+  },
+  sources: {
+    nav: 'Data sources',
+    title: 'Data sources, methods and limitations',
+    intro: 'All data are open and processed locally with the scripts in scripts/ (download addresses and processing steps are documented there); the app runs entirely in the browser. This demo is based on an earlier urban active-fault information system; its original data were replaced with the open European data listed below.',
+    dataTitle: 'Data and licences',
+    col: {
+      data: 'Data',
+      use: 'Used for',
+      licence: 'Licence',
+      credit: 'Attribution / citation'
+    },
+    use: {
+      emsc: 'Earthquake points, real-earthquake scenarios, fault activity counts',
+      efsm20: 'Faults across Europe; scenario magnitude (model maximum) and depth',
+      qafi: 'Quaternary faults, Murcia / Lorca case study',
+      noafaults: 'Active faults, Gulf of Corinth case study',
+      geonames: 'Towns and population for the exposure analysis',
+      allen: 'Predicted intensity (MMI) for scenarios',
+      shakemap: 'Intensity colours and shaking descriptions',
+      esri: 'Basemap'
+    },
+    licence: {
+      qafi: 'CC BY-SA 4.0 (processed data shared under the same licence)',
+      allen: 'Academic publication; equations implemented independently',
+      shakemap: 'Colour convention',
+      esri: 'Esri terms of use'
+    },
+    processing: 'Licences were checked against the providers\' own metadata: EMSC terms of use, DataCite record of EFSM20, Zenodo record of NOAFaults, GeoNames download notes. The IPE coefficients were cross-checked against the OpenQuake engine implementation and its test tables.',
+    methodsTitle: 'Methods',
+    methods: {
+      ipe: 'Intensity: Allen, Wald & Worden (2012) intensity prediction equation for active crustal regions, valid for Mw 5.0–7.9 and distances below 300 km. Outside this range nothing is computed.',
+      distance: 'Distance: hypocentral distance (R_hyp) for real earthquakes; for fault scenarios the rupture distance (R_rup) is approximated by the distance to the fault trace combined with the depth.',
+      grid: 'Intensity bands: a 2.5 km grid within 300 km of the epicentre, contoured into MMI classes in a Web Worker.',
+      exposure: 'Exposure: each GeoNames town within 300 km receives a predicted MMI ± 1σ; towns and their populations are summed per intensity class.',
+      checklist: 'Checklist: rules in a separate data file turn intensities and exposed towns into generic, illustrative actions in four time windows.',
+      activity: 'Fault activity: number of EMSC earthquakes (M ≥ 4.5, since 1998) within 10, 20 or 30 km of each EFSM20 fault trace.'
+    },
+    limitsTitle: 'Limitations',
+    limits: {
+      catalogue: 'The European catalogue contains only moderate and larger earthquakes (M ≥ 4.5) since 1998; an earthquake near a fault is not necessarily on that fault.',
+      traces: 'Fault traces are mapped at regional scale; EFSM20 shows the upper edge of the modelled fault plane.',
+      exposure: 'Population is the sum of GeoNames town populations (towns over 1,000 inhabitants or administrative seats), not a population grid; GeoNames sometimes gives the population of the town centre only.',
+      checklist: 'The checklist wording is generic and illustrative; it is not any authority\'s official emergency plan.'
     }
   }
 }

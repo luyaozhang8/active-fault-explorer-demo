@@ -56,6 +56,7 @@
         </div>
       </div>
       <p class="muted small sources">{{ $t('checklist.sources') }}</p>
+      <p class="short-disclaimer"><b>{{ $t('scenario.disclaimerTitle') }}:</b> {{ $t('scenario.disclaimer') }}</p>
     </template>
   </div>
 </template>
@@ -385,6 +386,11 @@ dd {
 }
 .sources {
   margin-top: 20px;
+  line-height: 1.5;
+}
+.short-disclaimer {
+  font-size: 12px;
+  color: #6b5a2b;
   line-height: 1.5;
 }
 

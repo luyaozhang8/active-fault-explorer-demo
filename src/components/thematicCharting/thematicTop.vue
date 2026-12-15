@@ -14,6 +14,7 @@
               {{ $t(`charting.tabs.${id}`) }}
             </p>
           </div>
+          <div class="head_icon" @click="goScenario()"><p>{{ $t('site.tabs.scenario') }}</p></div>
           <div @click="goHomepage()" class="head_icon_img">
             <img src="@/assets/img/系统导航.png" alt="">
             <span>{{ $t('header.home') }}</span>
@@ -34,6 +35,7 @@
 
 <script>
 import LangSwitch from "@/components/LangSwitch.vue"
+import { lastScenarioQuery } from "@/utils/scenario"
 
 export default {
   components: { LangSwitch },
@@ -55,6 +57,9 @@ export default {
     this.pageName = this.$route.matched[1].name;
   },
   methods: {
+    goScenario() {
+      this.$router.push({ path: '/scenario', query: lastScenarioQuery() || {} })
+    },
     goAuthority(val){
       this.$router.push({ name: val})
       this.pageName = val
@@ -69,6 +74,15 @@ export default {
 </script>
 
 <style scoped>
+/* 窄屏时隐藏右上角重复的 logo，给导航项留出空间（德文最长） */
+@media (max-width: 1440px) {
+  .head_img {
+    display: none !important;
+  }
+  .top_title > img {
+    margin: 0 12px;
+  }
+}
 .topNav{
   position: absolute;
   width: 100%;
@@ -104,7 +118,7 @@ export default {
   display: flex;
   align-items: center;
   font-weight: 500;
-  font-size: 18px;
+  font-size: 16px;
   color: #FFFFFF;
 }
 .guanli{
@@ -112,7 +126,7 @@ export default {
 }
 .guanli > div{
   /* 宽度随译文自适应 */
-  padding: 0 22px;
+  padding: 0 16px;
   white-space: nowrap;
   height: 68px;
   display: flex;
@@ -133,7 +147,7 @@ export default {
   right: -3px;
 }
 .head_icon_img{
-  width: 165px !important;
+  width: auto !important;
 }
 .head_icon_img::after{
   content: '|';

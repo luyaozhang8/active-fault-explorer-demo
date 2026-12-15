@@ -25,7 +25,7 @@ export function checklistMarkdown({ title, summary, groups, times, t }) {
     })
     out.push('')
   })
-  out.push('---', t('checklist.sources'))
+  out.push('---', t('checklist.sources'), '', `**${t('scenario.disclaimerTitle')}:** ${t('scenario.disclaimer')}`)
   return out.join('\n')
 }
 

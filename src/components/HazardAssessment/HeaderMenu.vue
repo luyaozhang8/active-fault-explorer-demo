@@ -18,6 +18,10 @@
                 <span>{{ $t('header.dataCatalog') }}</span>
             </div>
             <el-divider direction="verical"></el-divider>
+            <div class="menu" @click="goScenario">
+                <span>{{ $t('site.tabs.scenario') }}</span>
+            </div>
+            <el-divider direction="verical"></el-divider>
             <div class="menu" @click="jumpTo(4)">
                 <!-- <img src=""></img> -->
                 <img src="@/assets/img/系统导航.png" alt="">
@@ -36,6 +40,7 @@
 <script>
 import { mapActions, mapGetters } from "vuex"
 import LangSwitch from "../LangSwitch.vue"
+import { lastScenarioQuery } from "@/utils/scenario"
 
 
 export default{
@@ -53,6 +58,9 @@ export default{
         })
     },
     methods:{
+        goScenario() {
+            this.$router.push({ path: '/scenario', query: lastScenarioQuery() || {} })
+        },
         ...mapActions({
             changepage4: "page/changepage4",
             changepage5: "page/changepage5",
