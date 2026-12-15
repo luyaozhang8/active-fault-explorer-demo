@@ -84,7 +84,7 @@
             <!-- <el-divider v-if="page2 == 1" direction="vertical"></el-divider> -->
             <BatchCompute v-if="page2 == 1"></BatchCompute>
             <AreaRetrieval v-if="page3 == 1"></AreaRetrieval>
-            <div v-show="picker5 !=1 && picker7 !=1">
+            <div class="map-col" v-show="picker5 !=1 && picker7 !=1">
                 <mapview class="mapview" ref="mapview">
                     <SwitchMap id="swtichMap"></SwitchMap>
                     <footinfo class='footinfo'></footinfo>
@@ -267,8 +267,9 @@ export default{
 .left{
     /* margin-top:16px; */
     height: calc(100% - 84px);
-    max-width: calc(100% - 1276px);
-    min-width: 600px;
+    /* 面板宽度随屏幕自适应，地图占满剩余空间 */
+    width: clamp(420px, 34vw, 620px);
+    flex-shrink: 0;
     margin-right: 16px;
     /* margin-left: 16px; */
 }
@@ -290,7 +291,8 @@ export default{
     font-size: 16px;
     color: #000000;
     line-height: 28px;
-    text-align: justify;
+    /* 两端对齐会使德语/英语出现大段空白，改为左对齐 */
+    text-align: left;
     font-style: normal;
 }
 .left .headerr .title{
@@ -368,7 +370,7 @@ export default{
 .mapview {
   /* height: 873px; */
   height: calc( 100vh - 100px);
-  width: 1260px;
+  width: 100%;
   /* top: 16px; */
   border-radius: 6px
   /* width:100vw; */
@@ -422,5 +424,10 @@ export default{
   top: 16px;
   left: 50%;
   transform: translateX(-50%);
+}
+/* 地图列占满剩余宽度 */
+.map-col{
+  flex: 1;
+  min-width: 0;
 }
 </style>

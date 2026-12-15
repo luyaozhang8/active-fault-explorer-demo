@@ -224,7 +224,9 @@ export default {
 }
 
 .title .text {
-  width: 1080px;
+  /* 宽度随标题自适应 */
+  width: auto;
+  max-width: 90vw;
   height: 75px;
   overflow-wrap: break-word;
   color: #ffffff;
@@ -255,11 +257,12 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 340px;
-  height: 240px;
+  /* 卡片尺寸随屏幕宽度缩放，4 张卡片在 1280px 屏幕上也能放下 */
+  width: clamp(220px, 21vw, 340px);
+  height: clamp(170px, 15vw, 240px);
   background: url(https://lanhu.oss-cn-beijing.aliyuncs.com/SketchPng13fdec929bc8c404a654977d5f6cab5b514e16e67dca1d9d4ef6442374c23242) 100% no-repeat;
   background-size: 100% 100%;
-  margin-left: 50px;
+  margin-left: clamp(20px, 3vw, 50px);
   cursor: pointer;
   transition: all 0.3s;
 }
@@ -279,7 +282,7 @@ export default {
   width: 88px;
   height: 88px;
   border-radius: 12px;
-  margin: 48px auto 20px;
+  margin: clamp(24px, 3vw, 48px) auto clamp(12px, 1.3vw, 20px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -293,9 +296,10 @@ export default {
 }
 
 .content .line .card .text {
-  height: 40px;
+  min-height: 40px;
   font-weight: 600;
-  font-size: 17px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.3;
   color: #ffffff;
   text-align: center;
   padding: 0 10px;

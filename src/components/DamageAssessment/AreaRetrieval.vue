@@ -104,7 +104,10 @@ export default{
     display: flex;
     flex-direction: column;
     padding: 12px 16px 0 8px;
-    width: 100%
+    /* 宽度随屏幕自适应 */
+    width: clamp(440px, 34vw, 600px);
+    flex-shrink: 0;
+    box-sizing: border-box;
 }
 .area-retrieval .title{
     display: flex;
@@ -172,10 +175,19 @@ export default{
 }
 .area-retrieval .groups .group .group-b{
     display: flex;
-    justify-content: center
+    /* 输入框按面板宽度平分，避免溢出 */
+    gap: 10px;
+    margin-right: 16px;
+}
+.area-retrieval .groups .group .group-b .b-item{
+    flex: 1;
+    min-width: 0;
+}
+.area-retrieval .groups .group .group-b .b-item .el-input{
+    margin-right: 0 !important;
 }
 .area-retrieval .groups .group .group-b /deep/.el-input__inner{
-    width: 274px;
+    width: 100%;
     height: 40px;
     background: #F9F9F9;
     border-radius: 6px;

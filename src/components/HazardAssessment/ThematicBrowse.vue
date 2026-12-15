@@ -120,7 +120,7 @@
                                 </el-dropdown-menu>
                             </el-dropdown> -->
                             <el-button class="advanced-search" @click="openDialog">
-                                <div style="display: flex;align-items: center;width:24px">
+                                <div style="display: flex;align-items: center;">
                                     <img src="@/assets/icon/高级检索@2x.png"
                                         style="height: 18px;width: 18px;margin-right:2px">
                                     </img>
@@ -455,7 +455,9 @@ export default{
     align-items: center;
 }
 .top-group-right .advanced-search{
-    width: 124px;
+    /* 宽度随译文自适应 */
+    min-width: 124px;
+    padding: 0 14px;
     height: 40px;
     background: #EEEEEE;
     border-radius: 6px;

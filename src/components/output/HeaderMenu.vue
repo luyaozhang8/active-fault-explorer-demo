@@ -93,7 +93,8 @@ export default{
     background: #195392;
 }
 .right .menu span{ 
-    width: 72px;
+    /* 宽度随译文自适应 */
+    white-space: nowrap;
     height: 25px;
     font-size: 18px;
     font-family: PingFangSC, PingFang SC;

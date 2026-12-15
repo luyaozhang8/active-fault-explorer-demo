@@ -350,18 +350,22 @@ export default{
     /* max-width: calc(100% - 1276px); */
     /* margin: 16px 16px 0; */
     margin: 16px 16px 0 0;
-    width:600px;
+    /* 宽度随屏幕自适应 */
+    width: clamp(440px, 34vw, 600px);
+    flex-shrink: 0;
     /* min-width: 600px; */
     /* padding: 28px 24px */
 }
 .batch-compute .headerr{
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
     /* margin: 28px 24px */
 }
 .batch-compute .headerr span{
-    width: 260px;
-    height: 28px;
+    /* 宽度随译文自适应 */
+    min-height: 28px;
     font-family: PingFangSC, PingFang SC;
     font-weight: 500;
     font-size: 20px;
@@ -383,11 +387,14 @@ export default{
 .batch-compute .headerr .right{
     display: flex;
     align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+    cursor: pointer;
     margin-bottom: 25px
 }
 .batch-compute .headerr .right span{
     text-align: center;
-    width: 64px;
+    width: auto;
     height: 22px;
     font-family: PingFangSC, PingFang SC;
     font-weight: 500;
@@ -529,4 +536,19 @@ export default{
 
 
 
+/* 目录操作按钮宽度随译文自适应 */
+.batch-compute .buttons .left .add,
+.batch-compute .buttons .left .batch-add,
+.batch-compute .buttons .right{
+    width: auto;
+    height: auto;
+    white-space: nowrap;
+    gap: 4px;
+}
+.batch-compute .buttons .left .batch-add{
+    margin-left: 18px;
+}
+.batch-compute .buttons .right span{
+    width: auto;
+}
 </style>

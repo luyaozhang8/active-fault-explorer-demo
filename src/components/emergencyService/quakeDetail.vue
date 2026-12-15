@@ -615,8 +615,11 @@ export default {
   background-color: #F9F9F9 !important;
 }
 .duty_partition{
-  width: 1468px;
+  /* 占满剩余宽度，避免窄屏横向滚动 */
+  flex: 1;
+  min-width: 0;
   padding: 20px;
+  box-sizing: border-box;
 }
 .duty_title{
   width: 100%;

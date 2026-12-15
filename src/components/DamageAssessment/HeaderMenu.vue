@@ -132,9 +132,12 @@ export default{
 }
 .right .menu{
     /* margin: 40px; */
-    padding:20px;
+    /* 宽度随译文自适应，不被压缩 */
+    padding: 20px 22px;
     cursor: pointer;
-    width: 180px;
+    min-width: 120px;
+    flex-shrink: 0;
+    white-space: nowrap;
     display: flex;
     align-items: center;
     text-align: center;

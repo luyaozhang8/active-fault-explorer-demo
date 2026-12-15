@@ -132,11 +132,16 @@ export default{
   justify-content: space-between;
 }
 .urban_header > h2{
-  font-size: 20px;
+  font-size: 18px;
+  line-height: 1.3;
   color: #000000;
   font-weight: 550;
 }
 .urban_header > div{
+  /* 不换行、不被压缩 */
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin-left: 12px;
   display: flex;
   align-items: center;
   font-weight: 550;

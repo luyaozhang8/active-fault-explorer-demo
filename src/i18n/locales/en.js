@@ -1,6 +1,6 @@
 export default {
   app: {
-    title: 'Active Fault & Seismic Hazard Explorer',
+    title: 'Urban Active Fault DB — Demo',
     language: 'Language'
   },
   home: {
@@ -246,7 +246,7 @@ export default {
       lossAssessmentMaps: 'Loss pre-assessment maps',
       riskScreeningMaps: 'Seismic risk survey maps'
     },
-    records: 'Mapping records',
+    records: 'Records',
     typeConfig: 'Map type settings',
     mapType: 'Map type',
     selectMapType: 'Select map type',
@@ -257,10 +257,10 @@ export default {
     selectCity: 'Select city',
     region1: 'Region 1',
     region2: 'Region 2',
-    topLat: 'Top latitude, e.g. 0.00',
-    leftLon: 'Left longitude, e.g. 0.00',
-    rightLon: 'Right longitude, e.g. 0.00',
-    bottomLat: 'Bottom latitude, e.g. 0.00',
+    topLat: 'Top lat.',
+    leftLon: 'Left lon.',
+    rightLon: 'Right lon.',
+    bottomLat: 'Bottom lat.',
     adjust: 'Adjust',
     mapInfo: 'Map information',
     mapTitle: 'Map title',
@@ -318,7 +318,7 @@ export default {
     menu: {
       results: 'Results',
       batch: 'Batch computation',
-      area: 'Area query & computation'
+      area: 'Area query'
     },
     records: 'Computation records',
     notice: 'Notice',

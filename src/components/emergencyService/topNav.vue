@@ -83,6 +83,7 @@ export default {
 .chek_title{
   height: 68px;
   display: flex;
+  align-items: center;
   font-weight: 500;
   font-size: 18px;
   color: #FFFFFF;

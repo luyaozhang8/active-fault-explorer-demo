@@ -101,6 +101,7 @@ export default {
 .chek_title{
   height: 68px;
   display: flex;
+  align-items: center;
   font-weight: 500;
   font-size: 18px;
   color: #FFFFFF;
@@ -118,7 +119,7 @@ export default {
   justify-content: center;
 }
 .head_icon > p{
-  width: 260px;
+  /* 宽度随译文自适应 */
   line-height: 68px;
   text-align: center;
 }

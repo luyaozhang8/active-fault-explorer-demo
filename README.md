@@ -1,4 +1,4 @@
-# Active Fault Explorer (Demo)
+# Urban Active Fault DB — Demo
 
 Public demo version of my earlier project, the **Xinjiang Urban Active Fault Detection &
 Seismic Hazard Assessment DB** (Vue 2, OpenLayers, Element UI). The front end is the same

@@ -1,6 +1,6 @@
 export default {
   app: {
-    title: '活动断层与地震危险性浏览系统',
+    title: '城市活动断层数据库 — 演示版',
     language: '语言'
   },
   home: {

@@ -2,6 +2,8 @@ import Vue from 'vue'
 import App from './App.vue'
 import ElementUI from 'element-ui'
 import 'element-ui/lib/theme-chalk/index.css'
+// 多语言排版修正（需在 Element 样式之后引入）
+import '@/styles/i18n-layout.css'
 import router from './router'
 import store from './store/index.js'
 import Vuex from 'vuex'

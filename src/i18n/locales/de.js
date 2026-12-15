@@ -1,6 +1,6 @@
 export default {
   app: {
-    title: 'Explorer für aktive Störungen & Erdbebengefährdung',
+    title: 'Urban Active Fault DB — Demo',
     language: 'Sprache'
   },
   home: {
@@ -246,7 +246,7 @@ export default {
       lossAssessmentMaps: 'Karten zur Schadensprognose',
       riskScreeningMaps: 'Karten zur Erdbebenrisikoerhebung'
     },
-    records: 'Kartierungsprotokoll',
+    records: 'Protokoll',
     typeConfig: 'Kartentyp',
     mapType: 'Kartentyp',
     selectMapType: 'Kartentyp wählen',
@@ -257,10 +257,10 @@ export default {
     selectCity: 'Stadt wählen',
     region1: 'Region 1',
     region2: 'Region 2',
-    topLat: 'Obere Breite, z. B. 0,00',
-    leftLon: 'Linke Länge, z. B. 0,00',
-    rightLon: 'Rechte Länge, z. B. 0,00',
-    bottomLat: 'Untere Breite, z. B. 0,00',
+    topLat: 'Breite oben',
+    leftLon: 'Länge links',
+    rightLon: 'Länge rechts',
+    bottomLat: 'Breite unten',
     adjust: 'Anpassen',
     mapInfo: 'Karteninformationen',
     mapTitle: 'Kartentitel',
@@ -318,7 +318,7 @@ export default {
     menu: {
       results: 'Ergebnisse',
       batch: 'Stapelberechnung',
-      area: 'Gebietsabfrage & Berechnung'
+      area: 'Gebietsabfrage'
     },
     records: 'Berechnungsprotokoll',
     notice: 'Hinweis',
