@@ -38,10 +38,7 @@ export default {
 
 <style scoped>
 .cat-status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 6px;
+  display: block;
   margin: 6px 0;
   padding: 5px 8px;
   border-radius: 4px;
@@ -58,7 +55,11 @@ export default {
   background: #fdf0e6;
   color: #8a5a2b;
 }
+.cat-status i {
+  margin-right: 4px;
+}
 .toggle {
+  margin-left: 6px;
   color: #1F60A7;
   cursor: pointer;
   white-space: nowrap;
