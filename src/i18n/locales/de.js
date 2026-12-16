@@ -53,6 +53,7 @@ export default {
     spatialQuery: 'Räumliche Abfrage',
     switchBasemap: 'Basiskarte wechseln',
     labels: 'Beschriftung',
+    labelsBuiltIn: 'Die topografische Karte enthält ihre Beschriftung bereits; sie lässt sich nicht separat ausblenden',
     basemaps: {
       imagery: 'Satellit',
       terrain: 'Gelände',
@@ -204,14 +205,72 @@ export default {
   thematic: {
     selectTheme: 'Thema wählen',
     batchList: 'Sammelansicht',
-    searchPlaceholder: 'Suche nach Projektname, Projekt-ID, Stadt oder Blattschnitt-ID',
-    totalRecords: 'Insgesamt {n} Datensätze: {category}',
-    sample: 'Beispiel',
-    sampleBands: 'Beispiel-Bandinfo',
-    sampleProcessing: 'Beispiel-Verarbeitung',
-    sampleProject: 'Beispielprojekt 01',
-    sampleInstitution: 'Beispielinstitution',
-    sampleProjectType: 'Erkundung aktiver Störungen in Städten',
+    searchPlaceholder: {
+      faults: 'Suche nach Störungscode, Name, Einheit oder Datenbank',
+      quakes: 'Suche nach Region, Ereignis-ID oder Datum (z. B. 2016-10-30)',
+      towns: 'Suche nach Ortsname oder Ländercode (z. B. AT)'
+    },
+    totalRecords: '{n} Datensätze in „{category}“',
+    ofTotal: '(von {n})',
+    sourceLabel: 'Quelle: ',
+    batchEmpty: 'Die Liste ist leer. Klicken Sie in der Tabelle auf „Zur Liste“, um Störungen, Erdbeben oder Orte zu sammeln und gemeinsam auf der Karte anzuzeigen.',
+    remove: 'Aus der Liste entfernen',
+    clearList: 'Liste leeren',
+    viewOnMap: 'Auf der Karte zeigen',
+    added: 'Hinzugefügt',
+    noMatch: 'Keine passenden Datensätze',
+    liveTag: 'Echtzeit',
+    legacyGroup: 'Themen des Originalsystems (nicht in der Demo)',
+    legacyNote: 'Im Originalsystem enthielt dieses Thema interne Erkundungsunterlagen der Projekte (z. B. Schurfprofile, Bohrprotokolle, Laborergebnisse von Proben). Sie dürfen nicht veröffentlicht werden und sind daher nicht in der Demo enthalten. Bitte nutzen Sie die offenen Themen oben: aktive Störungen, Erdbeben und Orte.',
+    mapTitle: 'Auf der Karte ({n})',
+    mapNote: 'Klick auf einen Eintrag rechts zoomt dorthin; ◎ öffnet den Ort in der Standortabfrage (Störungen: Mittelpunkt der Spur). Grundkarte: Esri Light Gray.',
+    zoomTo: 'Zu diesem Datensatz zoomen',
+    openSiteCheck: 'In der Standortabfrage öffnen',
+    reset: 'Filter löschen',
+    themes: {
+      faults: 'Aktive Störungen',
+      quakes: 'Erdbeben',
+      towns: 'Orte'
+    },
+    sub: {
+      faults_EFSM20: 'EFSM20 (Europa)',
+      faults_NOAFaults: 'NOAFaults (Griechenland)',
+      faults_QAFI: 'QAFI (Iberien)',
+      quakes_eu: 'Europäischer Katalog (M ≥ 4,5)',
+      quakes_vienna: 'Wiener Becken (M ≥ 2,0)',
+      quakes_italy: 'Mittelitalien (M ≥ 3,0)',
+      quakes_corinth: 'Golf von Korinth (M ≥ 3,0)',
+      quakes_murcia: 'Murcia (M ≥ 2,5)'
+    },
+    col: {
+      db: 'Datenbank',
+      live: 'Katalog',
+      country: 'Land',
+      pop: 'Einwohner'
+    },
+    sort: {
+      code: 'Nach Code',
+      lengthDesc: 'Nach Länge (längste zuerst)',
+      mwDesc: 'Nach Maximalmagnitude (größte zuerst)',
+      slipDesc: 'Nach Versatzrate (höchste zuerst)',
+      timeDesc: 'Nach Zeit (neueste zuerst)',
+      magDesc: 'Nach Magnitude (größte zuerst)',
+      popDesc: 'Nach Einwohnerzahl (größte zuerst)',
+      name: 'Nach Name'
+    },
+    adv: {
+      lenMin: 'Länge mindestens (km)',
+      lenMax: 'Länge höchstens (km)',
+      mwMin: 'Max. Magnitude mindestens (Mw)',
+      slipMin: 'Versatzrate mindestens (mm/a)',
+      magMin: 'Magnitude mindestens',
+      magMax: 'Magnitude höchstens',
+      depthMax: 'Tiefe höchstens (km)',
+      from: 'Von',
+      to: 'Bis',
+      popMin: 'Einwohner mindestens',
+      cc: 'Ländercodes'
+    },
     categories: {
       remoteSensing: 'Fernerkundung',
       seismoGeology: 'Seismogeologische Kartierung',
@@ -297,6 +356,20 @@ export default {
     statusFailed: 'Fehlgeschlagen',
     downloadImage: 'Bild herunterladen',
     delete: 'Löschen',
+    rec: {
+      showAll: 'Alle Kartentypen anzeigen',
+      allTypes: 'Karten',
+      clear: 'Einträge löschen',
+      clearConfirm: 'Alle hier aufgeführten Karteneinträge löschen?',
+      deleteConfirm: 'Diesen Karteneintrag löschen?',
+      preview: 'Vorschau',
+      regenerate: 'Neu erstellen',
+      regenerateTip: 'A4-Layout mit denselben Einstellungen neu erstellen; PNG / PDF in der Vorschau herunterladen',
+      open: 'Einstellungen öffnen',
+      openTip: 'Dieselben Einstellungen im Kartenersteller öffnen und vorher anpassen',
+      empty: 'Noch keine Karten. Bei jedem Klick auf „Karte erstellen“ wird hier ein Eintrag angelegt.',
+      note: 'Einträge werden nur in diesem Browser gespeichert (die Demo hat keinen Server), höchstens 30. „Neu erstellen“ erzeugt das Layout aus den gespeicherten Einstellungen; ist der Katalog nicht auf „Nur Snapshot“ festgelegt, können spätere Erdbeben erscheinen.'
+    },
     totalProduced: '{n} Karten erstellt · {title}',
     sampleMapName: 'Seismotektonische Karte Wiener Becken (Beispiel)',
     sampleUser: 'Demo-Nutzer',
@@ -788,7 +861,7 @@ export default {
       responseLevel: 'Einsatzstufe anhand der vorhergesagten Intensität empfehlen: Maximum {roman}; {n} Orte mit Intensität VI oder höher.',
       rapidAssessment: 'Schnelle Auswirkungsabschätzung durchführen (Intensitätskarte und betroffene Orte); {n} Orte mit Intensität V oder höher.',
       criticalFacilities: 'Vorrangig Schulen, Krankenhäuser und andere kritische Einrichtungen prüfen in: {towns}.',
-      shelter: 'Bedarf an Notunterkünften prüfen: In Gebieten ab Intensität VI leben etwa {pop} Menschen ({basis}).',
+      shelter: 'Bedarf an Notunterkünften prüfen: In Gebieten ab Intensität VII leben etwa {pop} Menschen ({basis}).',
       searchRescue: 'Unterstützung für Suche und Rettung in Orten mit Intensität VIII oder höher vorbereiten: {towns}.',
       aftershocks: 'Nachbeben beobachten: Die kartierte aktive Störung {fault} liegt {d} km vom Epizentrum entfernt.',
       publicInfo: 'Die Bevölkerung über Nachbeben und das sichere Wiederbetreten von Gebäuden informieren.',
@@ -816,7 +889,7 @@ export default {
     conditions: {
       responseLevel: 'wenn die maximale vorhergesagte Intensität VI oder höher ist',
       criticalFacilities: 'wenn ein Ort Intensität VII erreicht',
-      shelter: 'wenn in Gebieten ab Intensität VI mehr als 10.000 Menschen leben',
+      shelter: 'wenn in Gebieten ab Intensität VII Menschen leben',
       searchRescue: 'wenn ein Ort Intensität VIII erreicht',
       aftershocks: 'wenn eine kartierte aktive Störung höchstens 20 km vom Epizentrum entfernt liegt',
       compareObs: 'wenn die maximale vorhergesagte Intensität VI oder höher ist',
@@ -825,6 +898,22 @@ export default {
     popNoteGhs: 'Bevölkerung: GHS-POP R2023A, Raster 2020 (5 km); Zellen nach der vorhergesagten Intensität im Zellmittelpunkt eingeordnet.',
     basisGhs: 'GHS-POP-Raster 2020; {n} Orte',
     basisTowns: 'Summe der Einwohner von {n} Orten',
+    suggested: 'Vorschlag',
+    basisLabel: 'Grundlage',
+    basisText: {
+      always: 'Allgemeiner Schritt, in jedem Szenario enthalten',
+      mmi6: 'Höchste vorhergesagte Intensität {roman}, also mindestens VI (USGS ShakeMap: starke Erschütterung, leichte mögliche Schäden)',
+      mmi7: '{n} Orte und etwa {pop} Menschen in Gebieten mit vorhergesagter Intensität ab VII (ShakeMap: mäßige mögliche Schäden)',
+      mmi8: '{n} Orte und etwa {pop} Menschen in Gebieten mit vorhergesagter Intensität ab VIII (ShakeMap: mäßige bis schwere mögliche Schäden)',
+      faults: 'Bekannte aktive Störung {fault} in {d} km Entfernung vom Epizentrum (die Demo sucht im Umkreis von 20 km)'
+    },
+    method: {
+      title: 'Grundlage und Grenzen dieser Checkliste',
+      structure: 'Der Aufbau folgt der allgemeinen Checkliste des Originalsystems: Zeitfenster → Maßnahme → zuständige Gruppe. Formulierungen und vorgeschlagene Zeitpunkte sind Beispiele für diese Demo und stammen aus keinem offiziellen Plan.',
+      triggers: 'Ob eine Maßnahme erscheint, hängt von den Szenarioergebnissen ab: vorhergesagte Intensität (Intensitätsgleichung von Allen et al. 2012), Orte und Bevölkerung je Intensitätszone sowie aktive Störungen nahe dem Epizentrum. Unter jeder Maßnahme stehen die auslösenden Daten.',
+      intensity: 'Die Intensitätsstufen werden mit der Legende der USGS ShakeMap beschrieben (VI leichte, VII mäßige, VIII mäßige bis schwere mögliche Schäden). Die vorhergesagte Intensität berücksichtigt weder die Verletzbarkeit der Gebäude noch die Standortbedingungen; die tatsächlichen Schäden können deutlich abweichen.',
+      use: 'Zweck: die Szenarioergebnisse in einen prüfbaren, druckbaren Erstentwurf überführen und zeigen, wie Daten Entscheidungen in den ersten Stunden unterstützen können. Er ersetzt weder offizielle Pläne noch Informationen aus dem Einsatzgebiet.'
+    },
     toScenario: 'Im Szenario öffnen'
   },
   sources: {

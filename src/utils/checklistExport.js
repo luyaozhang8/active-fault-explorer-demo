@@ -20,12 +20,15 @@ export function checklistMarkdown({ title, summary, groups, times, t }) {
     if (!g.items.length) out.push(`- ${t('checklist.noItems')}`)
     g.items.forEach(i => {
       const tm = times(i)
-      out.push(`- [ ] **${offsetText(i.offsetMin)}** (${tm.utc} UTC · ${tm.local}) — ${t('checklist.rules.' + i.id, i.params)}`)
+      out.push(`- [ ] **${offsetText(i.offsetMin)}** (${t('checklist.suggested')}; ${tm.utc} UTC · ${tm.local}) — ${t('checklist.rules.' + i.id, i.params)}`)
       out.push(`  - ${t('emergency.group')}: ${t('emergency.groups.' + i.group)}`)
+      if (i.basis) out.push(`  - ${t('checklist.basisLabel')}: ${t('checklist.basisText.' + i.basis, i.basisParams)}`)
     })
     out.push('')
   })
-  out.push('---', t('checklist.sources'), '', `**${t('scenario.disclaimerTitle')}:** ${t('scenario.disclaimer')}`)
+  out.push(`## ${t('checklist.method.title')}`, '')
+  ;['structure', 'triggers', 'intensity', 'use'].forEach(k => out.push(`- ${t('checklist.method.' + k)}`))
+  out.push('', '---', t('checklist.sources'), '', `**${t('scenario.disclaimerTitle')}:** ${t('scenario.disclaimer')}`)
   return out.join('\n')
 }
 

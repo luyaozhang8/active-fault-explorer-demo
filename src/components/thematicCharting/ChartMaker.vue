@@ -10,7 +10,7 @@
     <aside class="cm-panel">
       <div class="cm-head">
         <h2>{{ $t('charting.titles.' + routeId) }}</h2>
-        <span class="records" @click="$router.push({ name: 'mapsRecords', params: { name: routeId } })">
+        <span class="records" @click="$router.push({ name: 'mapsRecords', query: { from: routeId } })">
           <img src="@/assets/img/计算记录.png" alt="">{{ $t('charting.records') }}
         </span>
       </div>
@@ -138,6 +138,7 @@ import { MMI_CLASSES, inRange, toRoman, predictMMI } from '@/utils/ipe'
 import { resolveScenario, scenarioQuery, modelOf, fmtMw, loadTowns, computeExposure, lastScenarioQuery } from '@/utils/scenario'
 import { computeIntensity } from '@/utils/intensityClient'
 import { renderMap, composeLayout, exportPng, exportPdf } from '@/utils/mapLayout'
+import { addRecord, thumbnailOf } from '@/utils/mapRecords'
 
 const NORCIA_ID = '20161030_0000029'
 const EUROPE = [-25, 34, 45, 72]
@@ -305,6 +306,12 @@ export default {
         this.computeActivity()
       }
       this.applyExtent(true)
+      // 从制图记录“重新出图”：URL 带 gen=1，加载完成后直接生成版面
+      if (q.gen === '1') {
+        const { gen, ...rest } = this.$route.query // eslint-disable-line no-unused-vars
+        this.$router.replace({ query: rest }).catch(() => {})
+        this.$nextTick(() => this.generate())
+      }
     },
     restoreQuery(q) {
       if (q.ext && ['view', 'content', 'box'].includes(q.ext)) this.extMode = q.ext
@@ -738,11 +745,35 @@ export default {
         this.layoutCanvas = canvas
         this.previewUrl = canvas.toDataURL('image/jpeg', 0.85)
         this.preview = true
+        this.saveRecord('done', main.info.extent, thumbnailOf(canvas))
       } catch (e) {
         console.error(e)
         this.error = e && e.name === 'SecurityError' ? this.$t('charting.maker.corsError') : this.$t('charting.maker.renderError')
+        this.saveRecord('failed', null, '')
       }
       this.rendering = false
+    },
+    // 写一条制图记录（见 utils/mapRecords.js）
+    saveRecord(status, extent3857, thumb) {
+      let bbox = this.bbox
+      try {
+        const e = extent3857 || this.targetExtent()
+        if (e) bbox = transformExtent(e, 'EPSG:3857', 'EPSG:4326').map(v => Math.round(v * 1000) / 1000)
+      } catch (err) {
+        // 范围无法计算时保留用户框选的范围
+      }
+      const { gen, ...query } = this.$route.query // eslint-disable-line no-unused-vars
+      addRecord({
+        routeId: this.routeId,
+        status,
+        title: this.info.title || this.defaultTitle,
+        bbox: bbox || null,
+        org: this.info.org,
+        author: this.info.author,
+        mapDate: this.info.date,
+        query,
+        thumb
+      })
     },
     fileName(ext) {
       const base = (this.info.title || this.defaultTitle).replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '_').slice(0, 80)

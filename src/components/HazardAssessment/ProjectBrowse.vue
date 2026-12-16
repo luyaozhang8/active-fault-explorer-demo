@@ -123,12 +123,19 @@ export default{
 
         })
     },
+    created() {
+        this.syncView()
+    },
     mounted() {
         this.$nextTick(() => {
-            this.map = this.$refs.mapview.getMap();
+            // 直接打开专题浏览 / 资料服务时地图未渲染
+            if (this.$refs.mapview) this.map = this.$refs.mapview.getMap();
         })
     },
     watch: {
+        '$route.query.view'() {
+            this.syncView()
+        },
         radio: {
             handler(val) {
                 // 删除之前的底图
@@ -152,6 +159,13 @@ export default{
             changepage5: "page/changepage5",
             changepage6: "page/changepage6"
         }),
+        // 由 URL 的 view 参数决定显示哪一页（项目浏览 / 专题浏览 / 资料服务）
+        syncView() {
+            const v = this.$route.query.view
+            this.changepage4(v === 'thematic' || v === 'catalog' ? 0 : 1)
+            this.changepage5(v === 'thematic' ? 1 : 0)
+            this.changepage6(v === 'catalog' ? 1 : 0)
+        },
 
         // 侧边栏点击项目：地图定位到研究区
         handleFocusView(view) {

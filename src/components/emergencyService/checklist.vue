@@ -46,6 +46,7 @@
         <div v-for="i in g.items" :key="i.id" class="item">
           <div class="when">
             <b>{{ offset(i.offsetMin) }}</b>
+            <span class="suggested">{{ $t('checklist.suggested') }}</span>
             <span>{{ timesOf(i).utc }} UTC</span>
             <span class="muted">{{ timesOf(i).local }}</span>
           </div>
@@ -53,8 +54,17 @@
             <p>{{ $t('checklist.rules.' + i.id, i.params) }}
               <a v-if="i.link" class="link no-print" @click="$router.push(i.link)">{{ $t('checklist.openFault') }}</a></p>
             <span class="group">{{ $t('emergency.group') }}: {{ $t('emergency.groups.' + i.group) }}</span>
+            <!-- 触发这条行动的数据 -->
+            <span class="basis"><i class="el-icon-data-analysis"></i> {{ $t('checklist.basisLabel') }}: {{ $t('checklist.basisText.' + i.basis, i.basisParams) }}</span>
           </div>
         </div>
+      </div>
+      <!-- 清单的依据与局限 -->
+      <div class="method">
+        <h3>{{ $t('checklist.method.title') }}</h3>
+        <ul>
+          <li v-for="k in ['structure', 'triggers', 'intensity', 'use']" :key="k">{{ $t('checklist.method.' + k) }}</li>
+        </ul>
       </div>
       <p class="muted small sources">{{ $t('checklist.sources') }}</p>
       <p class="short-disclaimer"><b>{{ $t('scenario.disclaimerTitle') }}:</b> {{ $t('scenario.disclaimer') }}</p>
@@ -68,7 +78,7 @@ import { loadAnalysisDataCached, siteReport } from '@/utils/faultAnalysis'
 import { MMI_CLASSES, inRange, toRoman } from '@/utils/ipe'
 import { resolveScenario, fmtMw, loadTowns, computeExposure, atLeast, nearestTown, timeZoneOf, formatTimes, parseUtc, modelOf, loadPopCells, kindKey } from '@/utils/scenario'
 import { computeIntensity } from '@/utils/intensityClient'
-import { buildChecklist, SHELTER_POP_THRESHOLD } from '@/data/checklistRules'
+import { buildChecklist } from '@/data/checklistRules'
 import { checklistMarkdown, offsetText } from '@/utils/checklistExport'
 
 export default {
@@ -165,7 +175,6 @@ export default {
         ge7: atLeast(this.exposure, 7),
         ge8: atLeast(this.exposure, 8),
         nearFaults: this.nearFaults,
-        popThreshold: SHELTER_POP_THRESHOLD,
         fmtPop: p => this.fmtPop(p),
         // 人口口径说明（用于“临时安置”一条）
         popBasisText: g => g.basis === 'ghs' ? this.$t('checklist.basisGhs', { n: g.count }) : this.$t('checklist.basisTowns', { n: g.count }),
@@ -424,6 +433,34 @@ dd {
   .minimap {
     height: 260px;
   }
+}
+.suggested {
+  font-size: 11px;
+  color: #999;
+}
+.basis {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #5a6b7d;
+}
+.method {
+  margin: 28px 0 12px;
+  padding: 14px 18px;
+  background: #f5f8fb;
+  border-left: 3px solid #1f60a7;
+  border-radius: 4px;
+}
+.method h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.method ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.7;
+  font-size: 13px;
+  color: #333;
 }
 </style>
 

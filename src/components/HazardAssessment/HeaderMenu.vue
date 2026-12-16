@@ -67,6 +67,17 @@ export default{
             changepage6: "page/changepage6"
         }),
         jumpTo(num){
+            // 项目浏览 / 专题浏览 / 资料服务 记在 URL（view 参数），刷新或分享链接时停在同一页
+            const views = { 1: undefined, 2: 'thematic', 3: 'catalog' }
+            if (num in views) {
+                const view = views[num]
+                const target = { path: '/projectBrowse', query: view ? { view } : {} }
+                const same = this.$route.path === '/projectBrowse' && this.$route.query.view === view
+                if (!same) {
+                    const nav = this.$route.path === '/projectBrowse' ? this.$router.replace(target) : this.$router.push(target)
+                    nav.catch(() => {})
+                }
+            }
             switch(num){
                 case 1: 
                     this.changepage4(1)

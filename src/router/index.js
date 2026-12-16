@@ -6,7 +6,6 @@ import DataSources from '../views/DataSources.vue'
 import Guide from '../views/Guide.vue'
 import Scenario from '../views/Scenario.vue'
 import ProjectBrowse from '../components/HazardAssessment/ProjectBrowse.vue'
-import ThematicBrowse from '../components/HazardAssessment/ThematicBrowse.vue'
 import DataServe from '../components/HazardAssessment/DataServe.vue'
 // import HazardSysNavigation from '../components/HazardAssessment/SysNavigation.vue'
 // import DamageSysNavigation from '../components/DamageAssessment/SysNavigation.vue'
@@ -71,9 +70,9 @@ const routes = [
       component: ProjectBrowse,
     },
     {
+      // 旧地址：专题浏览嵌在项目浏览页里（顶部菜单切换）
       path: '/thematicBrowse',
-      name: 'ThematicBrowse',
-      component: ThematicBrowse,
+      redirect: to => ({ path: '/projectBrowse', query: { ...to.query, view: 'thematic' } }),
     },
     {
       path: '/dataServe',

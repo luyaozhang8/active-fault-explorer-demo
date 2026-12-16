@@ -53,6 +53,7 @@ export default {
     spatialQuery: 'Spatial query',
     switchBasemap: 'Switch basemap',
     labels: 'Labels',
+    labelsBuiltIn: 'The topographic map has its labels built in; they cannot be turned off separately',
     basemaps: {
       imagery: 'Imagery',
       terrain: 'Terrain',
@@ -204,14 +205,72 @@ export default {
   thematic: {
     selectTheme: 'Select theme',
     batchList: 'Batch view list',
-    searchPlaceholder: 'Search by project name, project ID, city or index sheet ID',
-    totalRecords: '{n} {category} records in total',
-    sample: 'Sample',
-    sampleBands: 'Sample band info',
-    sampleProcessing: 'Sample processing',
-    sampleProject: 'Sample project 01',
-    sampleInstitution: 'Sample institution',
-    sampleProjectType: 'Urban active fault detection',
+    searchPlaceholder: {
+      faults: 'Search by fault code, name, setting or database',
+      quakes: 'Search by region, event ID or date (e.g. 2016-10-30)',
+      towns: 'Search by town name or country code (e.g. AT)'
+    },
+    totalRecords: '{n} records in “{category}”',
+    ofTotal: '(of {n})',
+    sourceLabel: 'Source: ',
+    batchEmpty: 'The list is empty. Click “Add to list” in the table to collect faults, earthquakes or towns, then view them together on a map.',
+    remove: 'Remove from list',
+    clearList: 'Clear list',
+    viewOnMap: 'View on map',
+    added: 'Added',
+    noMatch: 'No matching records',
+    liveTag: 'Real-time',
+    legacyGroup: 'Original system themes (not in the demo)',
+    legacyNote: 'In the original system this theme held internal survey material from the projects (e.g. trench logs, borehole records, sample test results). It cannot be published, so the demo does not include it. Please browse the open-data themes above: active faults, earthquakes and towns.',
+    mapTitle: 'View on map ({n})',
+    mapNote: 'Click an entry on the right to zoom to it; ◎ opens the location in Site check (faults: midpoint of the trace). Basemap: Esri Light Gray.',
+    zoomTo: 'Zoom to this record',
+    openSiteCheck: 'Open in Site check',
+    reset: 'Clear filters',
+    themes: {
+      faults: 'Active faults',
+      quakes: 'Earthquakes',
+      towns: 'Towns'
+    },
+    sub: {
+      faults_EFSM20: 'EFSM20 (Europe)',
+      faults_NOAFaults: 'NOAFaults (Greece)',
+      faults_QAFI: 'QAFI (Iberia)',
+      quakes_eu: 'European catalogue (M ≥ 4.5)',
+      quakes_vienna: 'Vienna Basin (M ≥ 2.0)',
+      quakes_italy: 'Central Italy (M ≥ 3.0)',
+      quakes_corinth: 'Gulf of Corinth (M ≥ 3.0)',
+      quakes_murcia: 'Murcia (M ≥ 2.5)'
+    },
+    col: {
+      db: 'Database',
+      live: 'Catalogue',
+      country: 'Country',
+      pop: 'Population'
+    },
+    sort: {
+      code: 'By code',
+      lengthDesc: 'By length (longest first)',
+      mwDesc: 'By max. magnitude (largest first)',
+      slipDesc: 'By slip rate (fastest first)',
+      timeDesc: 'By time (newest first)',
+      magDesc: 'By magnitude (largest first)',
+      popDesc: 'By population (largest first)',
+      name: 'By name'
+    },
+    adv: {
+      lenMin: 'Length at least (km)',
+      lenMax: 'Length at most (km)',
+      mwMin: 'Max. magnitude at least (Mw)',
+      slipMin: 'Slip rate at least (mm/yr)',
+      magMin: 'Magnitude at least',
+      magMax: 'Magnitude at most',
+      depthMax: 'Depth at most (km)',
+      from: 'From',
+      to: 'To',
+      popMin: 'Population at least',
+      cc: 'Country codes'
+    },
     categories: {
       remoteSensing: 'Remote sensing',
       seismoGeology: 'Seismogeological survey',
@@ -297,6 +356,20 @@ export default {
     statusFailed: 'Failed',
     downloadImage: 'Download image',
     delete: 'Delete',
+    rec: {
+      showAll: 'Show all map types',
+      allTypes: 'maps',
+      clear: 'Clear records',
+      clearConfirm: 'Clear all map records listed here?',
+      deleteConfirm: 'Delete this map record?',
+      preview: 'Preview',
+      regenerate: 'Regenerate',
+      regenerateTip: 'Rebuild the A4 layout with the same settings; download PNG / PDF from the preview',
+      open: 'Open settings',
+      openTip: 'Open the same settings in the map maker to change them first',
+      empty: 'No maps yet. Each time you click “Create map” on a map page, a record is added here.',
+      note: 'Records are kept in this browser only (the demo has no server), up to 30. Regenerate rebuilds the layout from the saved settings; unless the catalogue is locked to “Snapshot only”, later earthquakes may appear on the map.'
+    },
     totalProduced: '{n} maps produced · {title}',
     sampleMapName: 'Vienna Basin seismotectonic map (sample)',
     sampleUser: 'Demo user',
@@ -788,7 +861,7 @@ export default {
       responseLevel: 'Recommend a response level based on the predicted intensity: maximum {roman}; {n} towns at intensity VI or higher.',
       rapidAssessment: 'Run the rapid impact assessment (intensity map and exposed towns); {n} towns with intensity V or higher.',
       criticalFacilities: 'Prioritise checks of schools, hospitals and other critical facilities in: {towns}.',
-      shelter: 'Assess temporary shelter needs: about {pop} people live in areas at intensity VI or higher ({basis}).',
+      shelter: 'Assess temporary shelter needs: about {pop} people live in areas at intensity VII or higher ({basis}).',
       searchRescue: 'Prepare search-and-rescue support for towns at intensity VIII or higher: {towns}.',
       aftershocks: 'Watch for aftershocks: the mapped active fault {fault} lies {d} km from the epicentre.',
       publicInfo: 'Brief the public on aftershocks and on safety when re-entering buildings.',
@@ -816,7 +889,7 @@ export default {
     conditions: {
       responseLevel: 'if the maximum predicted intensity is VI or higher',
       criticalFacilities: 'if any town reaches intensity VII',
-      shelter: 'if more than 10,000 people live in areas at intensity VI or higher',
+      shelter: 'if anyone lives in areas at intensity VII or higher',
       searchRescue: 'if any town reaches intensity VIII',
       aftershocks: 'if a mapped active fault lies within 20 km of the epicentre',
       compareObs: 'if the maximum predicted intensity is VI or higher',
@@ -825,6 +898,22 @@ export default {
     popNoteGhs: 'Population: GHS-POP R2023A 2020 grid (5 km), cells classified by predicted intensity at the cell centre.',
     basisGhs: 'GHS-POP 2020 grid; {n} towns',
     basisTowns: 'sum of {n} town populations',
+    suggested: 'suggested',
+    basisLabel: 'Why',
+    basisText: {
+      always: 'General step, included for every scenario',
+      mmi6: 'Highest predicted intensity {roman}, i.e. VI or more (USGS ShakeMap: strong shaking, light potential damage)',
+      mmi7: '{n} towns and about {pop} people in areas of predicted intensity VII or more (ShakeMap: moderate potential damage)',
+      mmi8: '{n} towns and about {pop} people in areas of predicted intensity VIII or more (ShakeMap: moderate/heavy potential damage)',
+      faults: 'Known active fault {fault} {d} km from the epicentre (the demo searches within 20 km)'
+    },
+    method: {
+      title: 'Basis and limitations of this checklist',
+      structure: 'The structure follows the generic checklist of the original system: time window → action → responsible group. The wording and suggested times are examples for this demo; they are not taken from any official plan.',
+      triggers: 'Whether an action appears depends on the scenario results: predicted intensity (Allen et al. 2012 intensity prediction equation), the towns and people in each intensity zone, and active faults near the epicentre. The data behind each action is shown under it.',
+      intensity: 'Intensity levels are described with the USGS ShakeMap legend (VI light, VII moderate, VIII moderate/heavy potential damage). Predicted intensity does not account for local building vulnerability or site conditions, so actual damage can differ considerably.',
+      use: 'Purpose: turn the scenario results into a first draft that can be checked and printed, showing how data can support decisions in the first hours. It does not replace official plans or information from the field.'
+    },
     toScenario: 'Open in scenario page'
   },
   sources: {

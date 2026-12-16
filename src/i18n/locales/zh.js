@@ -53,6 +53,7 @@ export default {
     spatialQuery: '空间查询',
     switchBasemap: '切换底图',
     labels: '注记',
+    labelsBuiltIn: '地形图的注记已包含在底图中，无法单独关闭',
     basemaps: {
       imagery: '影像',
       terrain: '地形',
@@ -204,14 +205,72 @@ export default {
   thematic: {
     selectTheme: '选择专题',
     batchList: '批量查看列表',
-    searchPlaceholder: '输入项目名称、项目编号、城市、索引面编号查询',
-    totalRecords: '共计 {n} 条{category}数据',
-    sample: '示例',
-    sampleBands: '波段信息示例',
-    sampleProcessing: '处理过程示例',
-    sampleProject: '示例项目01',
-    sampleInstitution: '示例提交单位名称',
-    sampleProjectType: '城市活动断层探测',
+    searchPlaceholder: {
+      faults: '输入断层编号、名称、构造单元或数据库',
+      quakes: '输入地区、事件编号或日期（如 2016-10-30）',
+      towns: '输入城镇名称或国家代码（如 AT）'
+    },
+    totalRecords: '共 {n} 条“{category}”记录',
+    ofTotal: '（全部 {n} 条）',
+    sourceLabel: '数据来源：',
+    batchEmpty: '列表为空。在表格中点“加入列表”，把断层、地震或城镇放进来，再一起在地图上查看。',
+    remove: '移出列表',
+    clearList: '清空列表',
+    viewOnMap: '在地图上查看',
+    added: '已加入',
+    noMatch: '没有符合条件的记录',
+    liveTag: '实时补齐',
+    legacyGroup: '原系统专题（演示版不含）',
+    legacyNote: '原系统中这一专题存放的是项目内部的调查资料（如探槽剖面、钻孔记录、样品测试结果），不能公开，因此演示版不包含。请浏览上方基于开放数据的“活动断层”“历史地震”“城镇”专题。',
+    mapTitle: '在地图上查看（{n} 条）',
+    mapNote: '点击右侧条目可缩放到该记录；◎ 在“场地查询”中打开该位置（断层取迹线中点）。底图：Esri Light Gray。',
+    zoomTo: '缩放到此记录',
+    openSiteCheck: '在场地查询中打开',
+    reset: '清除筛选',
+    themes: {
+      faults: '活动断层',
+      quakes: '历史地震',
+      towns: '城镇'
+    },
+    sub: {
+      faults_EFSM20: 'EFSM20（欧洲）',
+      faults_NOAFaults: 'NOAFaults（希腊）',
+      faults_QAFI: 'QAFI（伊比利亚）',
+      quakes_eu: '欧洲目录（M ≥ 4.5）',
+      quakes_vienna: '维也纳盆地（M ≥ 2.0）',
+      quakes_italy: '意大利中部（M ≥ 3.0）',
+      quakes_corinth: '科林斯湾（M ≥ 3.0）',
+      quakes_murcia: '穆尔西亚（M ≥ 2.5）'
+    },
+    col: {
+      db: '数据库',
+      live: '目录状态',
+      country: '国家',
+      pop: '人口'
+    },
+    sort: {
+      code: '按编号',
+      lengthDesc: '按长度（从长到短）',
+      mwDesc: '按最大震级（从大到小）',
+      slipDesc: '按滑动速率（从大到小）',
+      timeDesc: '按时间（最新在前）',
+      magDesc: '按震级（从大到小）',
+      popDesc: '按人口（从多到少）',
+      name: '按名称'
+    },
+    adv: {
+      lenMin: '长度不小于（km）',
+      lenMax: '长度不大于（km）',
+      mwMin: '最大震级不小于（Mw）',
+      slipMin: '滑动速率不小于（mm/yr）',
+      magMin: '震级不小于',
+      magMax: '震级不大于',
+      depthMax: '深度不大于（km）',
+      from: '开始日期',
+      to: '结束日期',
+      popMin: '人口不少于',
+      cc: '国家代码'
+    },
     categories: {
       remoteSensing: '遥感',
       seismoGeology: '地震地质调查',
@@ -297,6 +356,20 @@ export default {
     statusFailed: '失败',
     downloadImage: '下载图片',
     delete: '删除',
+    rec: {
+      showAll: '显示全部成果图类型',
+      allTypes: '成果图',
+      clear: '清空记录',
+      clearConfirm: '清空这里列出的全部制图记录？',
+      deleteConfirm: '删除这条制图记录？',
+      preview: '缩略图',
+      regenerate: '重新出图',
+      regenerateTip: '用当时的参数重新生成 A4 版面，可在预览中下载 PNG / PDF',
+      open: '打开参数',
+      openTip: '在制图页打开当时的参数，可修改后再出图',
+      empty: '还没有制图记录。在成果图页面点击“开始制图”后，这里会自动记下一条。',
+      note: '记录只保存在当前浏览器中（演示版没有服务器），最多 30 条。重新出图按记录里的参数重新生成版面；若历史地震目录未锁定为“仅用快照”，图上可能出现之后的新地震。'
+    },
     totalProduced: '共计产出 {n} 次 {title}',
     sampleMapName: '维也纳盆地地震构造图（示例）',
     sampleUser: '演示用户',
@@ -788,7 +861,7 @@ export default {
       responseLevel: '根据预测烈度提出响应级别建议：最高 {roman} 度，{n} 个城镇达到 VI 度及以上。',
       rapidAssessment: '开展快速影响评估（烈度分布图与受影响城镇），共 {n} 个城镇达到 V 度及以上。',
       criticalFacilities: '优先核查以下城镇的学校、医院等关键设施：{towns}。',
-      shelter: '评估临时安置需求：VI 度及以上区域约有 {pop} 人居住（{basis}）。',
+      shelter: '评估临时安置需求：VII 度及以上区域约有 {pop} 人居住（{basis}）。',
       searchRescue: '为 VIII 度及以上城镇准备搜救力量：{towns}。',
       aftershocks: '关注余震：已知活动断层 {fault} 距震中 {d} km。',
       publicInfo: '向公众说明余震情况和返回建筑物的安全注意事项。',
@@ -816,7 +889,7 @@ export default {
     conditions: {
       responseLevel: '最高预测烈度达到 VI 度及以上时',
       criticalFacilities: '有城镇达到 VII 度时',
-      shelter: 'VI 度及以上区域人口超过 10000 时',
+      shelter: 'VII 度及以上区域有人居住时',
       searchRescue: '有城镇达到 VIII 度时',
       aftershocks: '震中 20 km 内有已知活动断层时',
       compareObs: '最高预测烈度达到 VI 度及以上时',
@@ -825,6 +898,22 @@ export default {
     popNoteGhs: '人口口径：GHS-POP R2023A 2020 年人口格网（5 km），按格子中心的预测烈度归类。',
     basisGhs: 'GHS-POP 2020 人口格网；涉及 {n} 个城镇',
     basisTowns: '{n} 个城镇的人口之和',
+    suggested: '建议',
+    basisLabel: '依据',
+    basisText: {
+      always: '通用步骤，所有情景都包含',
+      mmi6: '预测最高烈度 {roman}，达到 VI 度（USGS ShakeMap：震感强烈，潜在破坏轻微）',
+      mmi7: '{n} 个城镇、约 {pop} 人位于预测烈度 VII 度及以上区域（ShakeMap：潜在破坏中等）',
+      mmi8: '{n} 个城镇、约 {pop} 人位于预测烈度 VIII 度及以上区域（ShakeMap：潜在破坏中等至严重）',
+      faults: '震中 {d} km 处有已知活动断层 {fault}（本演示检索震中 20 km 范围）'
+    },
+    method: {
+      title: '清单的依据与局限',
+      structure: '结构沿用原系统的通用清单：时段 → 行动 → 负责小组。行动措辞和建议时间点是本演示的示例，不来自任何官方预案。',
+      triggers: '是否列出某条行动，由情景计算结果决定：预测烈度（Allen 等 2012 年的烈度衰减关系）、各烈度区内的城镇和人口、震中附近的活动断层。每条行动下方写明了触发它的数据。',
+      intensity: '烈度等级的含义参考 USGS ShakeMap 图例（VI 潜在破坏轻微，VII 中等，VIII 中等至严重）。预测烈度没有考虑当地房屋的抗震能力和场地条件，实际破坏可能有明显差异。',
+      use: '用途：把情景结果整理成一份可以核对、打印的初稿，演示数据怎样支持震后头几个小时的决策；它不能代替主管部门的预案和现场信息。'
+    },
     toScenario: '在情景页打开'
   },
   sources: {
